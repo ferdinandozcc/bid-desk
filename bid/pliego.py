@@ -143,7 +143,10 @@ def check(p: Pliego, reqs: list[dict] | None = None) -> dict:
             continue
         digits = set(re.findall(r"\d+", quote.replace(".", "")))
         values = [x for v in r.get("params", {}).values() for x in (v if isinstance(v, list) else [v])]
-        for v in values:
-            if isinstance(v, int | float) and str(int(v)) not in digits:
-                bad.append({"id": r.get("id"), "motivo": f"el número {v} no está en la cita"})
+        missing = [v for v in values if isinstance(v, int | float) and str(int(v)) not in digits]
+        for v in missing:
+            bad.append({"id": r.get("id"), "motivo": f"el número {v} no está en la cita"})
+        rule = next(((rx, fn) for t, rx, fn in RULES if t == r.get("tipo")), None)
+        if rule and not missing and (m := rule[0].search(quote)) and rule[1](m) != r.get("params"):
+            bad.append({"id": r.get("id"), "motivo": "los valores no corresponden a lo que dice la cita"})
     return {"aprobado": not bad, "rechazados": bad, "revisados": len(reqs)}

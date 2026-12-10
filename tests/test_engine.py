@@ -113,3 +113,8 @@ def test_watch_matches_by_cpv_and_description():
     _, s, e = seg("formacion")
     assert [x["id"] for x in watch.match(t, s)] == ["FOR-2027-014", "FOR-2027-019"]
     assert watch.afinidad(t, e["descripcion"], s)[0]["por_cpv"]
+
+
+def test_evals_catch_every_invention():
+    from evals.run import main
+    assert main(live=False) == 0

@@ -16,5 +16,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: python -m pytest -q
+      - name: Evals of the tender reader (recorded proposals, including an adversarial one)
+        run: python -m evals.run
       - name: Build, with the citation check as a gate
         run: python build.py

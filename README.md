@@ -157,6 +157,7 @@ gantt
 | Vigilar | Feed de la Plataforma por CPV y por afinidad con la descripción; convocatorias de la BDNS por palabras clave | [`bid/watch.py`](bid/watch.py) | Funciona con muestra; en vivo desde la Action |
 | Leer el pliego | Requisitos, criterios, presupuesto, plazo, garantía, pago, subrogación, obligaciones y penalidades, cada uno con su cita | [`bid/pliego.py`](bid/pliego.py) | Funciona; control de citas en CI |
 | Lectura con agente | Un modelo propone los requisitos y el código decide cuáles acepta | [`bid/agent.py`](bid/agent.py) | Opcional, necesita clave |
+| Evals del lector | El control de citas acepta una lectura fiel y rechaza una cifra cambiada, un valor que no corresponde, una página equivocada y un requisito inventado | [`evals/`](evals) | En CI; en vivo con la Action [`evals-live.yml`](.github/workflows/evals-live.yml) |
 | Encaje | Matriz de cumplimiento, brechas con días y coste, y go, go con condiciones o no-go | [`bid/matrix.py`](bid/matrix.py) | Funciona |
 | ★ Socios | Empresas que cubren la brecha, con los contratos que lo prueban | [`bid/market.py`](bid/market.py) | Funciona con muestra |
 | ★ Radar | Ofertas recibidas y baja media por órgano | [`bid/market.py`](bid/market.py) | Funciona con muestra |
@@ -193,6 +194,7 @@ pip install -e ".[dev]"
 python build.py              # reconstruye data/build.json y docs/index.html con la muestra
 BID_LIVE=1 python build.py   # feed real de la Plataforma y de la BDNS, si son accesibles
 python -m pytest             # tests del motor
+python -m evals.run          # evals del lector de pliegos, con un caso adversarial
 ```
 
 La Action diaria [`watch.yml`](.github/workflows/watch.yml) lee las fuentes en vivo y deja el resultado en el resumen del job.

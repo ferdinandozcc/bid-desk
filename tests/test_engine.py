@@ -117,4 +117,11 @@ def test_watch_matches_by_cpv_and_description():
 
 def test_evals_catch_every_invention():
     from evals.run import main
-    assert main(live=False) == 0
+    assert main(live_run=False) == 0
+
+
+def test_a_malformed_proposal_is_rejected_not_a_crash():
+    p, _, _ = seg("formacion")
+    r = check(p, [{"id": "M1", "tipo": "certificado", "cita": "x", "pagina": 2, "params": ["ISO 9001"]},
+                  {"id": "M2", "cita": "x", "pagina": "dos", "params": {}}])
+    assert [x["motivo"] for x in r["rechazados"]] == ["formato no válido", "página no válida"]

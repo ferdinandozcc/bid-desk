@@ -18,7 +18,11 @@ PROMPT = """Eres el agente que lee pliegos para una mesa de licitaciones.
 Devuelve SOLO un JSON: una lista de requisitos de solvencia o de admisión, cada uno con
 "id", "tipo" (volumen_negocio, contratos_similares, certificado, acreditacion, clasificacion, personal u otro),
 "cita" (la frase EXACTA del pliego, copiada sin cambiar nada), "pagina" (el número de la marca <!-- página N -->)
-y "params" (solo números o nombres que aparezcan en la cita).
+y "params", un objeto JSON con solo números o nombres que aparezcan en la cita. Usa estas claves:
+volumen_negocio {{"minimo": número}}; contratos_similares {{"numero", "anios", "importe_minimo"}};
+certificado {{"nombre": "ISO 9001" o "Esquema Nacional de Seguridad, categoría media"}};
+acreditacion {{"registro": texto}}; clasificacion {{"codigo": "U1"}}; personal {{"rol", "anios"}}.
+Los importes van como número sin puntos de miles (225000).
 Si no puedes citar una frase exacta, no incluyas el requisito.
 
 PLIEGO:

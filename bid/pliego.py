@@ -136,7 +136,14 @@ def check(p: Pliego, reqs: list[dict] | None = None) -> dict:
     reqs = reqs if reqs is not None else [r.as_dict() for r in p.requisitos] + p.obligaciones
     bad = []
     for r in reqs:
-        page = p.paginas.get(int(r.get("pagina", -1)), "")
+        if not isinstance(r, dict) or not isinstance(r.get("params", {}), dict) or not isinstance(r.get("cita", ""), str):
+            bad.append({"id": r.get("id") if isinstance(r, dict) else None, "motivo": "formato no válido"})
+            continue
+        try:
+            page = p.paginas.get(int(r.get("pagina", -1)), "")
+        except (TypeError, ValueError):
+            bad.append({"id": r.get("id"), "motivo": "página no válida"})
+            continue
         quote = r.get("cita", "")
         if not quote or quote not in page:
             bad.append({"id": r.get("id"), "motivo": "la cita no aparece en esa página"})

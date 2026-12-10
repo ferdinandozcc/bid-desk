@@ -1,6 +1,6 @@
 # bid-desk
 
-**Licitaciones y subvenciones con agentes, carpetas y skills.** Encuentra las oportunidades, lee las reglas citando cada frase, dice si encajan, calcula la oferta y, después de ganar, sigue cada obligación y cada euro.
+**Licitaciones y subvenciones con agentes, carpetas y skills.** Encuentra las oportunidades, lee las reglas citando cada frase, dice si encajan, calcula la oferta, comprueba que la caja aguanta hasta el primer cobro y, después de ganar, sigue cada obligación y cada euro.
 
 [![bid-desk en ocho pantallas: el caso, vigilar, leer el pliego, socios de solvencia, precio, ejecución, gasto y formación dentro de otras licitaciones](docs/hero.gif)](https://ferdinandozcc.github.io/bid-desk/)
 
@@ -15,8 +15,10 @@ Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, 
 1. Abre **[El caso](https://ferdinandozcc.github.io/bid-desk/)**. Arriba están las cifras del mercado, en el centro el plan y la decisión, y abajo el despliegue con su criterio para parar.
 2. Cambia el sector de arriba a **Limpieza** y abre **4 Precio**. Cada sector es una carpeta, como lo sería cada cliente. Aquí aparece un contrato que la empresa podría ganar, pero tendría que quedarse con los 14 trabajadores actuales y perdería 170.000 €.
 3. Vuelve a **Formación** y abre **★ Socios de solvencia**. Cuando a la empresa le falta un requisito, salen las empresas que lo tienen y los contratos que lo prueban.
+4. Abre **★ Caja y cobro**. El contrato lo paga una administración que tarda unos 53 días en pagar, así que hacen falta 54.054 € hasta el primer cobro y a la empresa le faltan 4.054 €. Con 28 administraciones distintas, el mismo contrato solo cabe en la caja con dos.
+5. Vuelve a **El caso** y baja hasta **A qué sector venderle primero**. Los datos de adjudicaciones ponen primero a arquitectura e ingeniería, no a los sectores de ejemplo de la demo.
 
-*In English:* a business case and working MVP for an AI-assisted public tender desk. It covers what the market already does, and competes on two things the market leaves open. One is winning with a partner when you lack the solvency. The other is not losing money after you win.
+*In English:* a business case and working MVP for an AI-assisted public tender desk. It covers what the market already does, and competes on two things the market leaves open. One is winning with a partner when you lack the solvency. The other is not losing money after you win, from the cash you need until the administration pays to every obligation and euro of the contract. It also ranks which sector to sell to first, from public award data.
 
 ---
 
@@ -42,6 +44,7 @@ Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, 
 | Importe licitado en 2025 | 143.921,76 M€, un 27,81% más que en 2024<sup>[3]</sup> | El mercado crece |
 | Licitadores por procedimiento | Media de 2,94 y mediana de 2<sup>[1]</sup> | Presentarse bien ya es media victoria |
 | Concentración | El 0,2% de las empresas se lleva el 53% del importe<sup>[2]</sup> | La pyme pierde por solvencia y por capacidad de preparar ofertas |
+| Plazo de pago de las comunidades autónomas, agosto de 2026 | 27,05 días de media, de 17,50 en Aragón a 53,42 en Illes Balears<sup>[13]</sup> | Ganar no basta. Hay que financiar el contrato hasta el primer cobro, y eso depende de quién paga |
 | Crédito de formación usado por las empresas en 2024 | 644,6 M€, el 53% del asignado<sup>[5]</sup> | Unos 572 M€ quedaron sin usar *(estimación propia)*. Es una oportunidad aparte para una empresa de formación, en la sección 5 |
 
 ---
@@ -122,14 +125,18 @@ flowchart TD
   V --> E
   E -- no --> N2[No-go: ganar sería perder dinero]
   E -- sí --> B{¿Se puede bajar tanto como la baja media histórica?}
-  B -- sí --> G[Go]
+  B -- sí --> K{¿La caja aguanta hasta el primer cobro?}
   B -- no --> GT[Go solo por la parte técnica]
+  K -- sí --> M{¿Financiar el cobro se come el margen?}
+  K -- no --> KC[Go con condiciones: financiación pactada antes de presentar]
+  M -- no --> G[Go]
+  M -- sí --> N3[No-go: cobrar tarde se come el margen]
 ```
 
 Las tres decisiones de la demo salen de este árbol.
-- **Formación:** go con condiciones, porque falta un contrato similar y hay cinco socios posibles.
+- **Formación:** go con condiciones, porque falta un contrato similar y hay cinco socios posibles. Además, hay que cubrir 4.054 € de caja hasta el primer cobro, porque la Comunidad Autónoma de Canarias paga a unos 23 días y se cobra a unos 53.
 - **Limpieza:** no-go. Falta la ISO 14001 y no da tiempo a conseguirla. Además, la subrogación de 14 trabajadores hace que el coste mínimo supere en 170.000 € el presupuesto.
-- **Software:** go solo si se gana por la calidad técnica. Sin perder dinero el precio solo puede bajar un 5,5%, y las ofertas del sector bajan de media un 14,8%.
+- **Software:** go solo si se gana por la calidad técnica. Sin perder dinero el precio solo puede bajar un 5,5%, y las ofertas del sector bajan de media un 14,8%. Además, cobrar a 56 días se come el 20% del margen.
 
 ---
 
@@ -182,6 +189,8 @@ gantt
 | Las reglas legales son más finas que las del PoC (integración de solvencia, baja anormal, topes de gasto) | Alto | Cada regla está en la carpeta del sector, a la vista, y la validación jurídica es parte de la fase 0 |
 | Los supuestos de precio están mal calibrados | Medio | Se calibran con las adjudicaciones del sector y se muestran como supuestos, nunca como datos |
 | Un socio propuesto es competidor directo | Medio | El socio es una sugerencia; el acuerdo siempre es humano |
+| El plazo de pago de un órgano concreto difiere de la media de su administración | Medio | La media de Hacienda es la primera aproximación, y se sustituye por el historial real de cobros del cliente en cuanto lo hay |
+| Los datos por sector vienen de un agregador privado | Medio | Se contrastan con las tablas de la OIReScon y, en vivo, se calculan desde las adjudicaciones de la Plataforma |
 | Datos de clientes y alumnado | Alto | Nada personal sale hacia un modelo; las evidencias se guardan en la carpeta del cliente |
 
 ---
@@ -221,7 +230,7 @@ segments/
   leer-pliego/ · matriz-cumplimiento/ · justificacion-gasto/ · nuevo-sector/
 ```
 
-- **Un sector o un cliente es una carpeta.** Lleva sus CPV, sus brechas típicas con coste y plazo, su modelo de costes y sus reglas de gasto. El motor no cambia.
+- **Un sector o un cliente es una carpeta.** Lleva sus CPV, sus brechas típicas con coste y plazo, su modelo de costes, sus reglas de gasto y sus supuestos de caja. La tesorería disponible va en la carpeta de la empresa. El motor no cambia.
 - **Las skills son el procedimiento.** Explican a un agente de IA cómo leer un pliego real, montar la matriz y revisar la justificación, siempre pasando por el control de citas.
 - **El agente lee y redacta. Las cifras, los umbrales y las decisiones salen de código.**
 
@@ -252,6 +261,9 @@ La Action diaria [`watch.yml`](.github/workflows/watch.yml) lee las fuentes en v
 | CPV | Código europeo que clasifica el objeto de cada contrato; sirve para filtrar por sector |
 | Baja | Cuánto rebaja la oferta respecto al presupuesto. Una baja anormal hay que justificarla o la oferta queda fuera |
 | DEUC | Declaración estándar europea con la que la empresa declara que cumple los requisitos |
+| Certificación | El documento con el que la administración da por bueno el trabajo de un periodo, normalmente un mes, y que abre el plazo para pagarlo |
+| PMP | Periodo medio de pago. Los días que tarda una administración en pagar a sus proveedores, publicado cada mes por Hacienda |
+| Garantía definitiva | El 5% del precio que el adjudicatario deja depositado o avalado durante el contrato y el plazo de garantía |
 | PLACSP y BDNS | La Plataforma de Contratación del Sector Público y la Base de Datos Nacional de Subvenciones, las dos fuentes públicas |
 
 ---

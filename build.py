@@ -14,12 +14,15 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from bid import caja, execution, ledger, market, matrix, offer, sectores, watch
+from bid import acredita, caja, execution, finalizacion, fundae, ledger, market, matrix, offer, sectores, watch
 from bid.pliego import check, extract
 
 HOY = date.fromisoformat(os.getenv("BID_HOY", "2026-12-10"))
 ROOT = Path(__file__).parent
 PMP = caja.cargar_pmp()
+ACR = acredita.reglas()
+FUN = fundae.reglas()
+VENTA = json.loads((ROOT / "segments/formacion/segmento.json").read_text(encoding="utf-8"))["venta_fundae"]
 BDNS_URL = os.getenv("BDNS_URL", "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda?page=0&pageSize=50")
 
 
@@ -60,9 +63,22 @@ def pliego_view(p, emp: dict, seg: dict, awards: list[dict], segname: str, ejec:
                              date.fromisoformat(ejec["hoy_ejecucion"]) if ejec else None)
     vc = execution.venta_cruzada(p, precio_ref) if segname != "formacion" else []
     sub = next((o for o in p.obligaciones if o["tipo"] == "subrogacion"), None)
+    plantilla = sub["params"]["trabajadores"] if sub else len(emp.get("auxiliares", []))
     for v in vc:
-        if v.get("horas") and sub:
-            v["horas_totales"] = v["horas"] * sub["params"]["trabajadores"] * max(1, meses // 12)
+        if v.get("horas") and plantilla:
+            v["horas_totales"] = v["horas"] * plantilla * max(1, meses // 12)
+            v["trabajadores"] = plantilla
+            v["fundae"] = fundae.plan(v, plantilla, meses, VENTA, FUN)
+    acr = [acredita.plan(f, emp, ACR, seg.get("acredita", {}).get("meses_hasta_resolver", 9), mat["dias_plazo"])
+           for f in mat["filas"] if f["tipo"] == "cualificacion_plantilla" and not f["cumple"]]
+    fin = None
+    if ejec and ejec.get("_asist") and seg.get("finalizacion"):
+        ob = next((o for o in p.obligaciones if "tasa de finalización" in o["cita"].lower()), None)
+        tasa = next((v for v in (ob["params"]["valores"] if ob else []) if 50 <= v <= 100), 75)
+        alumnos = sum(len(a["alumnos"]) for a in ejec["_asist"]["acciones"])
+        fin = {**finalizacion.acciones(ejec["_asist"], seg["finalizacion"]["minimo_asistencia_pct"], tasa,
+                                       ejec["importe_adjudicado"] / max(1, alumnos)),
+               "obligacion": ob, "nota_regla": seg["finalizacion"]["nota"], "hoy": ejec.get("hoy_ejecucion")}
     if ejec:
         precio, origen_precio = ejec["importe_adjudicado"], "el importe adjudicado"
     elif precio_ref >= esc["precio_minimo"]:
@@ -82,18 +98,20 @@ def pliego_view(p, emp: dict, seg: dict, awards: list[dict], segname: str, ejec:
                  "por": f"sin perder dinero el precio solo puede bajar un {es(esc['baja_maxima_sin_perder_pct'])}%, "
                         f"y las ofertas del sector bajan de media un {es(media)}%"}
     elif mat["decision"] == "Go con condiciones":
-        final = {"decision": mat["decision"], "por": ("la brecha de solvencia se cubre con un socio, y el precio deja margen"
+        via = ("la brecha de solvencia se cubre con un socio" if any("UTE" in x or "solvencia" in x for x in mat["alternativas"])
+               else "la brecha de plantilla se cubre adscribiendo personal que ya tiene el certificado")
+        final = {"decision": mat["decision"], "por": (via + ", y el precio deja margen"
                                                       if mat["alternativas"] else
                                                       "las brechas se cierran antes del plazo, y el precio deja margen")}
     else:
         final = {"decision": mat["decision"], "por": "cumple la solvencia y el precio deja margen"}
-    quien = cj["pagador"]["nombre"] if cj["pagador"] else "esta administración"
+    quien = _de(cj["pagador"]["nombre"]) if cj["pagador"] else "de esta administración"
     if final["decision"] != "No-go" and cj["margen"] > 0 and cj["coste_caja"] >= cj["margen"]:
-        final = {"decision": "No-go", "por": f"con lo que tarda en pagar {quien}, financiar el cobro se come todo el margen"}
+        final = {"decision": "No-go", "por": f"con lo que tarda en pagar {quien[3:] if quien.startswith('de ') else quien}, financiar el cobro se come todo el margen"}
     elif final["decision"] != "No-go" and cj["hueco"]:
         final = {"decision": "Go con condiciones" if final["decision"] == "Go" else final["decision"],
                  "por": final["por"] + f". Antes de firmar hay que cubrir {_eur(cj['hueco'])} de caja hasta el primer cobro, "
-                        f"porque con el plazo de pago de {quien} se cobra a unos {cj['dias_cobro']} días"}
+                        f"porque con el plazo de pago {quien} se cobra a unos {cj['dias_cobro']} días"}
     elif final["decision"] != "No-go" and cj["pct_margen"] and cj["pct_margen"] >= 10:
         final = {**final, "por": final["por"] + f". Además, cobrar a {cj['dias_cobro']} días se come "
                                                 f"el {cj['pct_margen']:.0f}% del margen"}
@@ -107,9 +125,17 @@ def pliego_view(p, emp: dict, seg: dict, awards: list[dict], segname: str, ejec:
         "supuestos_precio": {"baja media histórica (%)": media, "baja del percentil 75 (%)": rival,
                              "contratos en la muestra": comp["contratos"]},
         "baja_pts": p.baja_pts, "memoria": offer.memoria(p), "escandallo": esc, "registro": reg,
-        "venta_cruzada": vc, "caja": cj, "presentacion": execution.presentacion(p, emp, mat),
+        "venta_cruzada": vc, "caja": cj, "acredita": acr[0] if acr else None, "finalizacion": fin, "presentacion": execution.presentacion(p, emp, mat),
         "deuc": [{"apartado": "Parte IV, criterios de selección", "requisito": f["cita"], "declaracion": f["detalle"]}
                  for f in mat["filas"] if f["cumple"]]}
+
+
+def _de(nombre: str) -> str:
+    if nombre.startswith(("Ayuntamiento", "Gobierno", "Principado")):
+        return "del " + nombre
+    if nombre.startswith(("Administración", "Comunidad", "Región", "Junta", "Xunta", "Generalitat")):
+        return "de la " + nombre
+    return "de " + nombre
 
 
 def _eur(n: float) -> str:
@@ -130,6 +156,8 @@ def main() -> int:
             ejec = _json(d / "ejecucion/contrato.json")
             if (d / "ejecucion/evidencias.json").exists():
                 ejec["_evid"] = _json(d / "ejecucion/evidencias.json")
+            if (d / "ejecucion/asistencia.json").exists():
+                ejec["_asist"] = _json(d / "ejecucion/asistencia.json")
         entry: dict = {"segmento": seg, "empresa": emp["empresa"], "descripcion": emp.get("descripcion", ""),
                        "licitaciones": watch.afinidad(tenders, emp.get("descripcion", ""), seg)[:6],
                        "subvenciones": watch.match_bdns(calls, seg), "competencia": market.competencia(awards, seg["cpv"]),
@@ -141,7 +169,7 @@ def main() -> int:
             failed |= not view["control_citas"]["aprobado"]
             entry["pliegos"].append(view)
         if seg.get("gasto") and (d / "ejecucion/gastos.csv").exists() and ejec:
-            entry["gasto"] = {"contrato": {k: v for k, v in ejec.items() if k != "_evid"},
+            entry["gasto"] = {"contrato": {k: v for k, v in ejec.items() if not k.startswith("_")},
                               **ledger.revisar(ledger.cargar(d / "ejecucion/gastos.csv"), ejec, seg["gasto"])}
         out["segmentos"][d.name] = entry
     (ROOT / "data").mkdir(exist_ok=True)

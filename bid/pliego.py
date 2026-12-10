@@ -16,7 +16,7 @@ PAGE = re.compile(r"<!-- página (\d+) -->")
 @dataclass
 class Req:
     id: str
-    tipo: str            # volumen_negocio | contratos_similares | certificado | acreditacion | clasificacion | personal
+    tipo: str            # volumen_negocio | contratos_similares | certificado | acreditacion | clasificacion | personal | cualificacion_plantilla
     cita: str            # the exact sentence from the document
     pagina: int
     params: dict = field(default_factory=dict)
@@ -66,6 +66,10 @@ def sentences(page: str) -> list[str]:
 
 
 RULES = [
+    ("cualificacion_plantilla", re.compile(
+        r"Al menos el (\d+)% de (?:las|los) (\w+) adscrit\w+ al servicio deberá estar en posesión del "
+        r"(certificado de profesionalidad de [^.]+)", re.I),
+     lambda m: {"pct": int(m.group(1)), "rol": m.group(2), "certificado": m.group(3)}),
     ("volumen_negocio", re.compile(r"volumen anual de negocios.*?igual o superior a ([\d.]+) euros", re.I),
      lambda m: {"minimo": _num(m.group(1))}),
     ("contratos_similares", re.compile(
@@ -115,7 +119,7 @@ def extract(path: str | Path) -> Pliego:
                 p.garantia_pct = float(m.group(1))
             if (m := re.search(r"El pago se realizará mediante (.+?)\.$", s)):
                 p.pago = m.group(1)
-            if re.match(r"^El órgano de contratación pertenece a ", s):
+            if re.match(r"^El órgano de contratación pertenece a(?:l)? ", s):
                 p.pagador, p.pagina_pagador = s, num
             if (m := re.search(r"^(.+?) se penalizará con el ([\d,]+)% del precio del contrato por cada (.+?)\.$", s)):
                 p.penalidades.append({"id": f"P{len(p.penalidades) + 1}", "hecho": m.group(1), "pct": _num(m.group(2)),

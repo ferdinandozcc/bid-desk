@@ -213,6 +213,9 @@ gantt
 | ★ Gasto | Cada gasto contra partidas, periodo, documentos, requisito y topes | [`bid/ledger.py`](bid/ledger.py) | Funciona |
 | ★ Formación en otras licitaciones | Formación puntuable u obligatoria en pliegos de otros sectores, con las horas | [`bid/execution.py`](bid/execution.py) | Funciona |
 | ★ Caja y cobro | Pagador citado del pliego, días hasta cobrar con el plazo medio de pago real, caja hasta el primer cobro, coste de financiarla y del aval, y el mismo contrato con 28 administraciones | [`bid/caja.py`](bid/caja.py), [`data/pmp.json`](data/pmp.json) | Funciona con datos reales de agosto de 2026 |
+| ★ Alumnos que terminan | Tasa de finalización prevista por acción formativa contra la que exige el contrato, alumnos en riesgo y a quién llamar esta semana | [`bid/finalizacion.py`](bid/finalizacion.py) | Funciona con asistencia ficticia |
+| ★ Formación pagada con FUNDAE | La formación que exige un contrato de otro sector, con el crédito de formación del adjudicatario que la paga y el ingreso para la empresa de formación | [`bid/fundae.py`](bid/fundae.py), [`data/fundae.json`](data/fundae.json) | Funciona con reglas reales y supuestos del adjudicatario |
+| ★ Acreditar a la plantilla | Cuando el pliego exige personal con certificado, quién puede acreditar su experiencia con el procedimiento oficial y si así se cierra la brecha | [`bid/acredita.py`](bid/acredita.py), [`data/acredita.json`](data/acredita.json) | Funciona con requisitos reales y plantilla ficticia |
 | A qué sector vender | Ranking de sectores con datos de adjudicaciones, pesos a la vista y prueba de sensibilidad | [`bid/sectores.py`](bid/sectores.py), [`data/sectores.json`](data/sectores.json) | Funciona |
 
 Tres de estos pasos (leer el pliego, comprobar el encaje y revisar la justificación) también existen como agentes evaluados en la biblioteca [Agents](https://github.com/ferdinandozcc/Agents), cada uno con un caso adversarial.
@@ -226,6 +229,7 @@ segments/
   formacion/   segmento.json · empresa/evidencias.json · pliegos/ · ejecucion/
   limpieza/    segmento.json · empresa/evidencias.json · pliegos/
   tic/         segmento.json · empresa/evidencias.json · pliegos/
+  dependencia/ segmento.json · empresa/evidencias.json · pliegos/
 .claude/skills/
   leer-pliego/ · matriz-cumplimiento/ · justificacion-gasto/ · nuevo-sector/
 ```

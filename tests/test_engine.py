@@ -173,3 +173,41 @@ def test_sector_ranking_excludes_the_home_sector_and_reports_its_sensitivity():
     assert all(set(s["puntos"]) == set(sectores.CRIT) for s in inf["ranking"])
     data = json.loads(sectores.FILE.read_text())
     assert sectores.ranking(data, {"clientes": 1, "fragmentacion": 0, "ticket": 0, "presion_precio": 0})[0]["cpv"] == "79"
+
+
+def test_staff_qualification_is_read_with_its_quote_and_checked_against_the_staff():
+    p, s, e = seg("dependencia")
+    req = next(r for r in p.requisitos if r.tipo == "cualificacion_plantilla")
+    assert req.params["pct"] == 80 and check(p)["aprobado"]
+    m = matrix.matriz(p, e, s, HOY)
+    fila = next(f for f in m["filas"] if f["tipo"] == "cualificacion_plantilla")
+    assert not fila["cumple"] and "8 de 14" in fila["detalle"] and m["decision"] == "Go con condiciones"
+
+
+def test_accrediting_experience_closes_the_staff_gap_but_not_before_this_deadline():
+    from bid import acredita
+    p, s, e = seg("dependencia")
+    m = matrix.matriz(p, e, s, HOY)
+    fila = next(f for f in m["filas"] if f["tipo"] == "cualificacion_plantilla")
+    plan = acredita.plan(fila, e, acredita.reglas(), 9, m["dias_plazo"])
+    assert (plan["exigidas"], plan["con_certificado"], plan["pueden_acreditar"]) == (12, 8, 4)
+    assert plan["cierra"] and not plan["a_tiempo"]
+    assert {f["id"] for f in plan["filas"] if not f["puede"]} == {"A13", "A14"}
+
+
+def test_completion_flags_students_at_risk_and_lost():
+    from bid import finalizacion
+    assert finalizacion.alumno([1] * 10, 20, 0.75)["estado"] == "termina"
+    assert finalizacion.alumno([1] * 6 + [0] * 4, 20, 0.75)["estado"] == "en riesgo"
+    assert finalizacion.alumno([0] * 6, 20, 0.75)["estado"] == "perdido"
+    d = json.loads((ROOT / "data/build.json").read_text())
+    f = d["segmentos"]["formacion"]["pliegos"][0]["finalizacion"]
+    assert f["tasa_exigida_pct"] == 75 and f["en_riesgo"] > 0 and f["rescatables"]
+
+
+def test_fundae_credit_follows_the_size_bands_and_the_minimum():
+    from bid import fundae
+    r = fundae.reglas()
+    assert fundae.credito(9, 20000, r)["pct"] == 100 and fundae.credito(10, 20000, r)["pct"] == 75
+    assert fundae.credito(60, 20000, r)["pct"] == 60 and fundae.credito(300, 20000, r)["pct"] == 50
+    assert fundae.credito(2, 1000, r)["credito"] == 420

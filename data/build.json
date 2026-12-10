@@ -6,6 +6,1349 @@
   "adjudicaciones": "muestra ficticia con la forma de los resultados de la PLACSP"
  },
  "segmentos": {
+  "dependencia": {
+   "segmento": {
+    "nombre": "Atención a la dependencia",
+    "descripcion": "Empresas de ayuda a domicilio y residencias que licitan servicios sociales.",
+    "cpv": [
+     "853"
+    ],
+    "palabras_bdns": [
+     "dependencia",
+     "ayuda a domicilio",
+     "sociosanitaria"
+    ],
+    "brechas": {
+     "certificado": {
+      "ISO 9001": {
+       "dias": 90,
+       "coste": 6000
+      }
+     },
+     "contratos_similares": {
+      "alternativa": "Integrar la solvencia con medios externos o ir en UTE con una entidad que la tenga"
+     },
+     "volumen_negocio": {
+      "alternativa": "Integrar la solvencia con medios externos o ir en UTE"
+     },
+     "personal": {
+      "dias": 30,
+      "coste": 0,
+      "alternativa": "Incorporar o subcontratar el perfil antes de presentar"
+     },
+     "cualificacion_plantilla": {
+      "dias": 300,
+      "coste": 0,
+      "alternativa": "Adscribir a esta licitación auxiliares que ya tengan el certificado, y acreditar la experiencia de la plantilla para las siguientes"
+     }
+    },
+    "escandallo": {
+     "costes": [
+      {
+       "concepto": "Auxiliares de ayuda a domicilio, coste anual por persona",
+       "cantidad": 14,
+       "unitario": 21000,
+       "periodos": 2
+      },
+      {
+       "concepto": "Coordinación del servicio, coste anual",
+       "cantidad": 1,
+       "unitario": 34000,
+       "periodos": 2
+      },
+      {
+       "concepto": "Desplazamientos y material, por año",
+       "cantidad": 1,
+       "unitario": 21000,
+       "periodos": 2
+      }
+     ],
+     "gastos_generales_pct": 8,
+     "beneficio_pct": 6
+    },
+    "nota_escandallo": "Costes unitarios ilustrativos: cada empresa pone los suyos en su carpeta.",
+    "meses_contrato": 24,
+    "caja": {
+     "dias_aprobacion": 30,
+     "interes_anual_pct": 6,
+     "aval_anual_pct": 1,
+     "meses_garantia_tras_fin": 12
+    },
+    "nota_caja": "Supuestos ilustrativos: 30 días para aprobar cada certificación (el máximo legal), un 6% anual de interés por financiar el circulante y un 1% anual por el aval de la garantía durante el contrato y 12 meses más. Cada empresa pone los suyos.",
+    "acredita": {
+     "meses_hasta_resolver": 9,
+     "nota": "Plazo ilustrativo desde la solicitud hasta la resolución. Cada comunidad publica sus listados y plazos."
+    }
+   },
+   "empresa": "Cuidados Atlántico SL (ficticia)",
+   "descripcion": "Servicio de ayuda a domicilio y atención a personas mayores y en situación de dependencia",
+   "licitaciones": [
+    {
+     "id": "FOR-2027-019",
+     "titulo": "Formación en atención sociosanitaria a personas dependientes",
+     "organo": "Ayuntamiento ficticio A",
+     "importe": 96000.0,
+     "cpv": [
+      "80530000"
+     ],
+     "plazo": "2027-02-05",
+     "estado": "PUB",
+     "enlace": "https://example.org/licitacion/FOR-2027-019",
+     "afinidad": 60,
+     "por_cpv": false
+    },
+    {
+     "id": "LIM-2027-031",
+     "titulo": "Servicio de limpieza de edificios administrativos",
+     "organo": "Diputación ficticia",
+     "importe": 640000.0,
+     "cpv": [
+      "90910000"
+     ],
+     "plazo": "2027-01-22",
+     "estado": "PUB",
+     "enlace": "https://example.org/licitacion/LIM-2027-031",
+     "afinidad": 25,
+     "por_cpv": false
+    },
+    {
+     "id": "FOR-2027-014",
+     "titulo": "Formación para el empleo en competencias digitales para personas desempleadas",
+     "organo": "Consejería de Empleo (ficticia)",
+     "importe": 150000.0,
+     "cpv": [
+      "80500000"
+     ],
+     "plazo": "2027-01-29",
+     "estado": "PUB",
+     "enlace": "https://example.org/licitacion/FOR-2027-014",
+     "afinidad": 17,
+     "por_cpv": false
+    },
+    {
+     "id": "LIM-2027-036",
+     "titulo": "Limpieza de colegios públicos",
+     "organo": "Ayuntamiento ficticio B",
+     "importe": 380000.0,
+     "cpv": [
+      "90919200"
+     ],
+     "plazo": "2027-02-02",
+     "estado": "PUB",
+     "enlace": "https://example.org/licitacion/LIM-2027-036",
+     "afinidad": 0,
+     "por_cpv": false
+    },
+    {
+     "id": "TIC-2027-008",
+     "titulo": "Desarrollo y mantenimiento de la sede electrónica",
+     "organo": "Ayuntamiento ficticio C",
+     "importe": 320000.0,
+     "cpv": [
+      "72000000"
+     ],
+     "plazo": "2027-02-12",
+     "estado": "PUB",
+     "enlace": "https://example.org/licitacion/TIC-2027-008",
+     "afinidad": 0,
+     "por_cpv": false
+    },
+    {
+     "id": "TIC-2027-011",
+     "titulo": "Soporte a usuarios y microinformática",
+     "organo": "Universidad ficticia",
+     "importe": 210000.0,
+     "cpv": [
+      "72611000"
+     ],
+     "plazo": "2027-01-30",
+     "estado": "PUB",
+     "enlace": "https://example.org/licitacion/TIC-2027-011",
+     "afinidad": 0,
+     "por_cpv": false
+    }
+   ],
+   "subvenciones": [],
+   "competencia": {
+    "contratos": 6,
+    "ofertas_mediana": 2.0,
+    "baja_media": 6.5,
+    "baja_p75": 7.4,
+    "organos": [
+     {
+      "organo": "Diputación provincial (ficticia)",
+      "contratos": 2,
+      "ofertas_media": 1,
+      "un_solo_licitador_pct": 100,
+      "baja_media": 4.3,
+      "importe": 640000
+     },
+     {
+      "organo": "Consejería de Inclusión (ficticia)",
+      "contratos": 1,
+      "ofertas_media": 2,
+      "un_solo_licitador_pct": 0,
+      "baja_media": 8.4,
+      "importe": 870000
+     },
+     {
+      "organo": "Ayuntamiento de Sevilla (ficticio)",
+      "contratos": 3,
+      "ofertas_media": 2.3,
+      "un_solo_licitador_pct": 0,
+      "baja_media": 7.3,
+      "importe": 1799000
+     }
+    ]
+   },
+   "pliegos": [
+    {
+     "decision_final": {
+      "decision": "Go con condiciones",
+      "por": "la brecha de plantilla se cubre adscribiendo personal que ya tiene el certificado, y el precio deja margen. Antes de firmar hay que cubrir 24.617 € de caja hasta el primer cobro, porque con el plazo de pago del Ayuntamiento de Sevilla se cobra a unos 60 días"
+     },
+     "expediente": "DEP-2027-019",
+     "presupuesto": 820000.0,
+     "plazo": "2027-02-15",
+     "requisitos": [
+      {
+       "id": "R1",
+       "tipo": "volumen_negocio",
+       "cita": "Se acreditará mediante un volumen anual de negocios, referido al mejor ejercicio dentro de los tres últimos concluidos, igual o superior a 600.000 euros.",
+       "pagina": 2,
+       "params": {
+        "minimo": 600000.0
+       }
+      },
+      {
+       "id": "R2",
+       "tipo": "contratos_similares",
+       "cita": "Haber ejecutado al menos 2 contratos de igual o similar naturaleza en los últimos 3 años, cada uno por importe igual o superior a 150.000 euros.",
+       "pagina": 2,
+       "params": {
+        "numero": 2,
+        "anios": 3,
+        "importe_minimo": 150000.0
+       }
+      },
+      {
+       "id": "R3",
+       "tipo": "certificado",
+       "cita": "Se exige certificado ISO 9001 en vigor.",
+       "pagina": 2,
+       "params": {
+        "nombre": "ISO 9001"
+       }
+      },
+      {
+       "id": "R4",
+       "tipo": "personal",
+       "cita": "El coordinador del servicio deberá acreditar una experiencia mínima de 3 años en gestión de servicios sociales.",
+       "pagina": 2,
+       "params": {
+        "rol": "coordinador",
+        "anios": 3
+       }
+      },
+      {
+       "id": "R5",
+       "tipo": "cualificacion_plantilla",
+       "cita": "Al menos el 80% de las auxiliares adscritas al servicio deberá estar en posesión del certificado de profesionalidad de Atención sociosanitaria a personas en el domicilio.",
+       "pagina": 2,
+       "params": {
+        "pct": 80,
+        "rol": "auxiliares",
+        "certificado": "certificado de profesionalidad de Atención sociosanitaria a personas en el domicilio"
+       }
+      }
+     ],
+     "criterios": [
+      {
+       "criterio": "Precio",
+       "puntos": 50,
+       "tipo": "automático",
+       "precio": true,
+       "pagina": 3,
+       "cita": "Precio: hasta 50 puntos, fórmula proporcional."
+      },
+      {
+       "criterio": "Proyecto técnico de atención",
+       "puntos": 25,
+       "tipo": "juicio de valor",
+       "precio": false,
+       "pagina": 3,
+       "cita": "Proyecto técnico de atención: hasta 25 puntos, juicio de valor."
+      },
+      {
+       "criterio": "Plan de calidad y de atención a incidencias",
+       "puntos": 15,
+       "tipo": "juicio de valor",
+       "precio": false,
+       "pagina": 3,
+       "cita": "Plan de calidad y de atención a incidencias: hasta 15 puntos, juicio de valor."
+      },
+      {
+       "criterio": "Horas anuales de formación adicional del personal",
+       "puntos": 10,
+       "tipo": "automático",
+       "precio": false,
+       "pagina": 3,
+       "cita": "Horas anuales de formación adicional del personal: hasta 10 puntos, evaluación automática."
+      }
+     ],
+     "obligaciones": [
+      {
+       "id": "O1",
+       "tipo": "ejecucion",
+       "cita": "El adjudicatario presentará un informe mensual de ejecución en los cinco primeros días de cada mes.",
+       "pagina": 4,
+       "frecuencia": "mensual",
+       "params": {
+        "valores": []
+       }
+      },
+      {
+       "id": "O2",
+       "tipo": "ejecucion",
+       "cita": "El adjudicatario deberá impartir al personal auxiliar un plan de formación continua de al menos 15 horas anuales por trabajador.",
+       "pagina": 4,
+       "frecuencia": "anual",
+       "params": {
+        "valores": [
+         15
+        ]
+       }
+      }
+     ],
+     "penalidades": [
+      {
+       "id": "P1",
+       "hecho": "El retraso en la entrega del informe mensual",
+       "pct": 1.0,
+       "por": "incumplimiento",
+       "cita": "El retraso en la entrega del informe mensual se penalizará con el 1% del precio del contrato por cada incumplimiento.",
+       "pagina": 4
+      }
+     ],
+     "garantia_pct": 5.0,
+     "pago": "certificaciones mensuales del servicio prestado",
+     "control_citas": {
+      "aprobado": true,
+      "rechazados": [],
+      "revisados": 7
+     },
+     "matriz": {
+      "expediente": "DEP-2027-019",
+      "dias_plazo": 67,
+      "filas": [
+       {
+        "id": "R1",
+        "tipo": "volumen_negocio",
+        "cita": "Se acreditará mediante un volumen anual de negocios, referido al mejor ejercicio dentro de los tres últimos concluidos, igual o superior a 600.000 euros.",
+        "pagina": 2,
+        "params": {
+         "minimo": 600000.0
+        },
+        "cumple": true,
+        "detalle": "Mejor ejercicio 905.000 € frente a 600.000 € exigidos"
+       },
+       {
+        "id": "R2",
+        "tipo": "contratos_similares",
+        "cita": "Haber ejecutado al menos 2 contratos de igual o similar naturaleza en los últimos 3 años, cada uno por importe igual o superior a 150.000 euros.",
+        "pagina": 2,
+        "params": {
+         "numero": 2,
+         "anios": 3,
+         "importe_minimo": 150000.0
+        },
+        "cumple": true,
+        "detalle": "2 de 2 contratos de al menos 150.000 €"
+       },
+       {
+        "id": "R3",
+        "tipo": "certificado",
+        "cita": "Se exige certificado ISO 9001 en vigor.",
+        "pagina": 2,
+        "params": {
+         "nombre": "ISO 9001"
+        },
+        "cumple": true,
+        "detalle": "Certificado en vigor"
+       },
+       {
+        "id": "R4",
+        "tipo": "personal",
+        "cita": "El coordinador del servicio deberá acreditar una experiencia mínima de 3 años en gestión de servicios sociales.",
+        "pagina": 2,
+        "params": {
+         "rol": "coordinador",
+         "anios": 3
+        },
+        "cumple": true,
+        "detalle": "Coordinador con 7 años frente a 3 exigidos"
+       },
+       {
+        "id": "R5",
+        "tipo": "cualificacion_plantilla",
+        "cita": "Al menos el 80% de las auxiliares adscritas al servicio deberá estar en posesión del certificado de profesionalidad de Atención sociosanitaria a personas en el domicilio.",
+        "pagina": 2,
+        "params": {
+         "pct": 80,
+         "rol": "auxiliares",
+         "certificado": "certificado de profesionalidad de Atención sociosanitaria a personas en el domicilio"
+        },
+        "cumple": false,
+        "detalle": "8 de 14 auxiliares con el certificado; el pliego exige 12",
+        "brecha": {
+         "dias": 300,
+         "coste": 0,
+         "alternativa": "Adscribir a esta licitación auxiliares que ya tengan el certificado, y acreditar la experiencia de la plantilla para las siguientes",
+         "a_tiempo": false,
+         "via": "Adscribir a esta licitación auxiliares que ya tengan el certificado, y acreditar la experiencia de la plantilla para las siguientes"
+        }
+       }
+      ],
+      "decision": "Go con condiciones",
+      "motivos": [],
+      "cumple": 4,
+      "total": 5,
+      "coste_brechas": 0,
+      "alternativas": [
+       "Adscribir a esta licitación auxiliares que ya tengan el certificado, y acreditar la experiencia de la plantilla para las siguientes"
+      ]
+     },
+     "socios": [],
+     "brechas_socio": [],
+     "precio": [
+      {
+       "presupuesto": 820000.0,
+       "oferta": 779000.0,
+       "baja_pct": 5.0,
+       "puntos_max": 50,
+       "puntos": 48.7,
+       "umbral_baja_anormal": 690030,
+       "riesgo_baja_anormal": false,
+       "supuestos": {
+        "baja media esperada (%)": 6.5,
+        "baja del mejor rival (%)": 7.4
+       }
+      },
+      {
+       "presupuesto": 820000.0,
+       "oferta": 738000.0,
+       "baja_pct": 10.0,
+       "puntos_max": 50,
+       "puntos": 50.0,
+       "umbral_baja_anormal": 690030,
+       "riesgo_baja_anormal": false,
+       "supuestos": {
+        "baja media esperada (%)": 6.5,
+        "baja del mejor rival (%)": 7.4
+       }
+      },
+      {
+       "presupuesto": 820000.0,
+       "oferta": 697000.0,
+       "baja_pct": 15.0,
+       "puntos_max": 50,
+       "puntos": 50.0,
+       "umbral_baja_anormal": 690030,
+       "riesgo_baja_anormal": false,
+       "supuestos": {
+        "baja media esperada (%)": 6.5,
+        "baja del mejor rival (%)": 7.4
+       }
+      },
+      {
+       "presupuesto": 820000.0,
+       "oferta": 656000.0,
+       "baja_pct": 20.0,
+       "puntos_max": 50,
+       "puntos": 50.0,
+       "umbral_baja_anormal": 690030,
+       "riesgo_baja_anormal": true,
+       "supuestos": {
+        "baja media esperada (%)": 6.5,
+        "baja del mejor rival (%)": 7.4
+       }
+      },
+      {
+       "presupuesto": 820000.0,
+       "oferta": 615000.0,
+       "baja_pct": 25.0,
+       "puntos_max": 50,
+       "puntos": 50.0,
+       "umbral_baja_anormal": 690030,
+       "riesgo_baja_anormal": true,
+       "supuestos": {
+        "baja media esperada (%)": 6.5,
+        "baja del mejor rival (%)": 7.4
+       }
+      }
+     ],
+     "supuestos_precio": {
+      "baja media histórica (%)": 6.5,
+      "baja del percentil 75 (%)": 7.4,
+      "contratos en la muestra": 6
+     },
+     "baja_pts": 10.0,
+     "memoria": {
+      "limite_paginas": 30,
+      "reserva": 3,
+      "secciones": [
+       {
+        "criterio": "Proyecto técnico de atención",
+        "puntos": 25,
+        "paginas": 17
+       },
+       {
+        "criterio": "Plan de calidad y de atención a incidencias",
+        "puntos": 15,
+        "paginas": 10
+       }
+      ],
+      "automaticos": [
+       {
+        "criterio": "Horas anuales de formación adicional del personal",
+        "puntos": 10,
+        "tipo": "automático",
+        "precio": false,
+        "pagina": 3,
+        "cita": "Horas anuales de formación adicional del personal: hasta 10 puntos, evaluación automática."
+       }
+      ]
+     },
+     "escandallo": {
+      "lineas": [
+       {
+        "concepto": "Auxiliares de ayuda a domicilio, coste anual por persona",
+        "cantidad": 14,
+        "unitario": 21000,
+        "periodos": 2,
+        "importe": 588000,
+        "fuente": "supuesto"
+       },
+       {
+        "concepto": "Coordinación del servicio, coste anual",
+        "cantidad": 1,
+        "unitario": 34000,
+        "periodos": 2,
+        "importe": 68000,
+        "fuente": "supuesto"
+       },
+       {
+        "concepto": "Desplazamientos y material, por año",
+        "cantidad": 1,
+        "unitario": 21000,
+        "periodos": 2,
+        "importe": 42000,
+        "fuente": "supuesto"
+       }
+      ],
+      "directo": 698000.0,
+      "gastos_generales": 55840.0,
+      "precio_minimo": 753840,
+      "precio_objetivo": 799070,
+      "presupuesto": 820000.0,
+      "margen_a_presupuesto_pct": 8.1,
+      "baja_maxima_sin_perder_pct": 8.1,
+      "rentable": true
+     },
+     "registro": {
+      "filas": [
+       {
+        "id": "O1",
+        "tipo": "ejecucion",
+        "cita": "El adjudicatario presentará un informe mensual de ejecución en los cinco primeros días de cada mes.",
+        "pagina": 4,
+        "frecuencia": "mensual",
+        "params": {
+         "valores": []
+        },
+        "penalidad": {
+         "id": "P1",
+         "hecho": "El retraso en la entrega del informe mensual",
+         "pct": 1.0,
+         "por": "incumplimiento",
+         "cita": "El retraso en la entrega del informe mensual se penalizará con el 1% del precio del contrato por cada incumplimiento.",
+         "pagina": 4
+        },
+        "ocurrencias": 24,
+        "exposicion_max": 184008,
+        "evidencias": [],
+        "vencidas": 0,
+        "en_riesgo": 0
+       },
+       {
+        "id": "O2",
+        "tipo": "ejecucion",
+        "cita": "El adjudicatario deberá impartir al personal auxiliar un plan de formación continua de al menos 15 horas anuales por trabajador.",
+        "pagina": 4,
+        "frecuencia": "anual",
+        "params": {
+         "valores": [
+          15
+         ]
+        },
+        "penalidad": null,
+        "ocurrencias": 2,
+        "exposicion_max": 0,
+        "evidencias": [],
+        "vencidas": 0,
+        "en_riesgo": 0
+       }
+      ],
+      "sin_obligacion": [],
+      "exposicion_max": 184008,
+      "en_riesgo": 0,
+      "garantia": 38335,
+      "pago": "certificaciones mensuales del servicio prestado"
+     },
+     "venta_cruzada": [
+      {
+       "tipo": "criterio puntuable",
+       "texto": "Horas anuales de formación adicional del personal: hasta 10 puntos, evaluación automática.",
+       "pagina": 3,
+       "puntos": 10,
+       "valor": "10 puntos de 100"
+      },
+      {
+       "tipo": "obligación",
+       "texto": "El adjudicatario deberá impartir al personal auxiliar un plan de formación continua de al menos 15 horas anuales por trabajador.",
+       "pagina": 4,
+       "horas": 15,
+       "valor": "obligatoria durante toda la ejecución",
+       "horas_totales": 420,
+       "trabajadores": 14,
+       "fundae": {
+        "horas_anio": 210,
+        "coste_anio": 1890,
+        "cuota_fp": 7980,
+        "pct": 60,
+        "credito": 4788,
+        "cubre_pct": 100,
+        "sobra": 2898,
+        "anios": 2,
+        "ingreso_contrato": 3780,
+        "supuestos": {
+         "tarifa_hora_participante": 9,
+         "plantilla": 60,
+         "base_media": 19000,
+         "nota": "Supuestos ilustrativos del adjudicatario tipo: 60 trabajadores con una base de cotización media de 19.000 € al año, y una tarifa de 9 € por hora y participante."
+        },
+        "fuente": "FUNDAE, preguntas frecuentes sobre el crédito de formación",
+        "url": "https://fundae.es/atencionusuario/faq"
+       }
+      }
+     ],
+     "caja": {
+      "caben": [],
+      "total_pagadores": 28,
+      "pagador": {
+       "nombre": "Ayuntamiento de Sevilla",
+       "tipo": "Ayuntamiento",
+       "pmp": 30.37,
+       "alias": []
+      },
+      "cita_pagador": "El órgano de contratación pertenece al Ayuntamiento de Sevilla.",
+      "pagina_pagador": 4,
+      "precio": 766700,
+      "meses": 24,
+      "dias_cobro": 60,
+      "coste_mensual": 31410,
+      "pico_caja": 94617,
+      "coste_financiacion": 8108,
+      "garantia": 38335,
+      "coste_aval": 1150,
+      "coste_caja": 9258,
+      "margen": 12860,
+      "pct_margen": 72.0,
+      "tesoreria": 70000,
+      "hueco": 24617,
+      "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+      "color": "a",
+      "corto": "Falta caja",
+      "supuestos": {
+       "dias_aprobacion": 30,
+       "interes_anual_pct": 6,
+       "aval_anual_pct": 1,
+       "meses_garantia_tras_fin": 12
+      },
+      "si_pagara_otro": [
+       {
+        "nombre": "Ayuntamiento de Barcelona",
+        "tipo": "Ayuntamiento",
+        "pmp": 11.73,
+        "dias_cobro": 42,
+        "coste_mensual": 31410,
+        "pico_caja": 75101,
+        "coste_financiacion": 5471,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 6621,
+        "margen": 12860,
+        "pct_margen": 51.5,
+        "tesoreria": 70000,
+        "hueco": 5101,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Ayuntamiento de Madrid",
+        "tipo": "Ayuntamiento",
+        "pmp": 16.34,
+        "dias_cobro": 46,
+        "coste_mensual": 31410,
+        "pico_caja": 79928,
+        "coste_financiacion": 6112,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 7262,
+        "margen": 12860,
+        "pct_margen": 56.5,
+        "tesoreria": 70000,
+        "hueco": 9928,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Aragón",
+        "tipo": "Comunidad autónoma",
+        "pmp": 17.5,
+        "dias_cobro": 48,
+        "coste_mensual": 31410,
+        "pico_caja": 81142,
+        "coste_financiacion": 6274,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 7425,
+        "margen": 12860,
+        "pct_margen": 57.7,
+        "tesoreria": 70000,
+        "hueco": 11142,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Galicia",
+        "tipo": "Comunidad autónoma",
+        "pmp": 18.89,
+        "dias_cobro": 49,
+        "coste_mensual": 31410,
+        "pico_caja": 82598,
+        "coste_financiacion": 6470,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 7620,
+        "margen": 12860,
+        "pct_margen": 59.3,
+        "tesoreria": 70000,
+        "hueco": 12598,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Comunidad de Madrid",
+        "tipo": "Comunidad autónoma",
+        "pmp": 18.53,
+        "dias_cobro": 49,
+        "coste_mensual": 31410,
+        "pico_caja": 82221,
+        "coste_financiacion": 6419,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 7569,
+        "margen": 12860,
+        "pct_margen": 58.9,
+        "tesoreria": 70000,
+        "hueco": 12221,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Ayuntamiento de Zaragoza",
+        "tipo": "Ayuntamiento",
+        "pmp": 19.38,
+        "dias_cobro": 49,
+        "coste_mensual": 31410,
+        "pico_caja": 83111,
+        "coste_financiacion": 6539,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 7689,
+        "margen": 12860,
+        "pct_margen": 59.8,
+        "tesoreria": 70000,
+        "hueco": 13111,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Extremadura",
+        "tipo": "Comunidad autónoma",
+        "pmp": 20.25,
+        "dias_cobro": 50,
+        "coste_mensual": 31410,
+        "pico_caja": 84022,
+        "coste_financiacion": 6662,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 7812,
+        "margen": 12860,
+        "pct_margen": 60.7,
+        "tesoreria": 70000,
+        "hueco": 14022,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Ayuntamiento de Málaga",
+        "tipo": "Ayuntamiento",
+        "pmp": 19.98,
+        "dias_cobro": 50,
+        "coste_mensual": 31410,
+        "pico_caja": 83739,
+        "coste_financiacion": 6623,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 7773,
+        "margen": 12860,
+        "pct_margen": 60.4,
+        "tesoreria": 70000,
+        "hueco": 13739,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Andalucía",
+        "tipo": "Comunidad autónoma",
+        "pmp": 22.08,
+        "dias_cobro": 52,
+        "coste_mensual": 31410,
+        "pico_caja": 85938,
+        "coste_financiacion": 6921,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8071,
+        "margen": 12860,
+        "pct_margen": 62.8,
+        "tesoreria": 70000,
+        "hueco": 15938,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Canarias",
+        "tipo": "Comunidad autónoma",
+        "pmp": 23.02,
+        "dias_cobro": 53,
+        "coste_mensual": 31410,
+        "pico_caja": 86922,
+        "coste_financiacion": 7054,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8204,
+        "margen": 12860,
+        "pct_margen": 63.8,
+        "tesoreria": 70000,
+        "hueco": 16922,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Castilla-La Mancha",
+        "tipo": "Comunidad autónoma",
+        "pmp": 24.06,
+        "dias_cobro": 54,
+        "coste_mensual": 31410,
+        "pico_caja": 88011,
+        "coste_financiacion": 7202,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8352,
+        "margen": 12860,
+        "pct_margen": 64.9,
+        "tesoreria": 70000,
+        "hueco": 18011,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Comunidad Foral de Navarra",
+        "tipo": "Comunidad autónoma",
+        "pmp": 25.18,
+        "dias_cobro": 55,
+        "coste_mensual": 31410,
+        "pico_caja": 89183,
+        "coste_financiacion": 7362,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8512,
+        "margen": 12860,
+        "pct_margen": 66.2,
+        "tesoreria": 70000,
+        "hueco": 19183,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "País Vasco",
+        "tipo": "Comunidad autónoma",
+        "pmp": 24.94,
+        "dias_cobro": 55,
+        "coste_mensual": 31410,
+        "pico_caja": 88932,
+        "coste_financiacion": 7328,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8478,
+        "margen": 12860,
+        "pct_margen": 65.9,
+        "tesoreria": 70000,
+        "hueco": 18932,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Administración General del Estado",
+        "tipo": "Estado",
+        "pmp": 26.46,
+        "dias_cobro": 56,
+        "coste_mensual": 31410,
+        "pico_caja": 90524,
+        "coste_financiacion": 7545,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8695,
+        "margen": 12860,
+        "pct_margen": 67.6,
+        "tesoreria": 70000,
+        "hueco": 20524,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "La Rioja",
+        "tipo": "Comunidad autónoma",
+        "pmp": 26.58,
+        "dias_cobro": 57,
+        "coste_mensual": 31410,
+        "pico_caja": 90649,
+        "coste_financiacion": 7562,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8712,
+        "margen": 12860,
+        "pct_margen": 67.7,
+        "tesoreria": 70000,
+        "hueco": 20649,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Ayuntamiento de Valencia",
+        "tipo": "Ayuntamiento",
+        "pmp": 27.17,
+        "dias_cobro": 57,
+        "coste_mensual": 31410,
+        "pico_caja": 91267,
+        "coste_financiacion": 7647,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8797,
+        "margen": 12860,
+        "pct_margen": 68.4,
+        "tesoreria": 70000,
+        "hueco": 21267,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Castilla y León",
+        "tipo": "Comunidad autónoma",
+        "pmp": 28.44,
+        "dias_cobro": 58,
+        "coste_mensual": 31410,
+        "pico_caja": 92597,
+        "coste_financiacion": 7830,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8980,
+        "margen": 12860,
+        "pct_margen": 69.8,
+        "tesoreria": 70000,
+        "hueco": 22597,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Comunitat Valenciana",
+        "tipo": "Comunidad autónoma",
+        "pmp": 28.29,
+        "dias_cobro": 58,
+        "coste_mensual": 31410,
+        "pico_caja": 92440,
+        "coste_financiacion": 7808,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 8958,
+        "margen": 12860,
+        "pct_margen": 69.7,
+        "tesoreria": 70000,
+        "hueco": 22440,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Ayuntamiento de Sevilla",
+        "tipo": "Ayuntamiento",
+        "pmp": 30.37,
+        "dias_cobro": 60,
+        "coste_mensual": 31410,
+        "pico_caja": 94617,
+        "coste_financiacion": 8108,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 9258,
+        "margen": 12860,
+        "pct_margen": 72.0,
+        "tesoreria": 70000,
+        "hueco": 24617,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Ayuntamiento de A Coruña",
+        "tipo": "Ayuntamiento",
+        "pmp": 30.64,
+        "dias_cobro": 61,
+        "coste_mensual": 31410,
+        "pico_caja": 94900,
+        "coste_financiacion": 8147,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 9297,
+        "margen": 12860,
+        "pct_margen": 72.3,
+        "tesoreria": 70000,
+        "hueco": 24900,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Cataluña",
+        "tipo": "Comunidad autónoma",
+        "pmp": 32.0,
+        "dias_cobro": 62,
+        "coste_mensual": 31410,
+        "pico_caja": 96324,
+        "coste_financiacion": 8345,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 9495,
+        "margen": 12860,
+        "pct_margen": 73.8,
+        "tesoreria": 70000,
+        "hueco": 26324,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Principado de Asturias",
+        "tipo": "Comunidad autónoma",
+        "pmp": 32.86,
+        "dias_cobro": 63,
+        "coste_mensual": 31410,
+        "pico_caja": 97224,
+        "coste_financiacion": 8470,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 9620,
+        "margen": 12860,
+        "pct_margen": 74.8,
+        "tesoreria": 70000,
+        "hueco": 27224,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Ayuntamiento de Murcia",
+        "tipo": "Ayuntamiento",
+        "pmp": 36.38,
+        "dias_cobro": 66,
+        "coste_mensual": 31410,
+        "pico_caja": 100910,
+        "coste_financiacion": 8984,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 10134,
+        "margen": 12860,
+        "pct_margen": 78.8,
+        "tesoreria": 70000,
+        "hueco": 30910,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Cantabria",
+        "tipo": "Comunidad autónoma",
+        "pmp": 38.51,
+        "dias_cobro": 69,
+        "coste_mensual": 31410,
+        "pico_caja": 103140,
+        "coste_financiacion": 9298,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 10448,
+        "margen": 12860,
+        "pct_margen": 81.2,
+        "tesoreria": 70000,
+        "hueco": 33140,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Región de Murcia",
+        "tipo": "Comunidad autónoma",
+        "pmp": 42.38,
+        "dias_cobro": 72,
+        "coste_mensual": 31410,
+        "pico_caja": 107192,
+        "coste_financiacion": 9871,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 11021,
+        "margen": 12860,
+        "pct_margen": 85.7,
+        "tesoreria": 70000,
+        "hueco": 37192,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Ayuntamiento de Las Palmas de Gran Canaria",
+        "tipo": "Ayuntamiento",
+        "pmp": 48.4,
+        "dias_cobro": 78,
+        "coste_mensual": 31410,
+        "pico_caja": 113495,
+        "coste_financiacion": 10773,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 11923,
+        "margen": 12860,
+        "pct_margen": 92.7,
+        "tesoreria": 70000,
+        "hueco": 43495,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Ayuntamiento de Palma",
+        "tipo": "Ayuntamiento",
+        "pmp": 51.69,
+        "dias_cobro": 82,
+        "coste_mensual": 31410,
+        "pico_caja": 116939,
+        "coste_financiacion": 11271,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 12422,
+        "margen": 12860,
+        "pct_margen": 96.6,
+        "tesoreria": 70000,
+        "hueco": 46939,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       },
+       {
+        "nombre": "Illes Balears",
+        "tipo": "Comunidad autónoma",
+        "pmp": 53.42,
+        "dias_cobro": 83,
+        "coste_mensual": 31410,
+        "pico_caja": 118751,
+        "coste_financiacion": 11535,
+        "garantia": 38335,
+        "coste_aval": 1150,
+        "coste_caja": 12685,
+        "margen": 12860,
+        "pct_margen": 98.6,
+        "tesoreria": 70000,
+        "hueco": 48751,
+        "veredicto": "Rentable, pero la caja no llega hasta el primer cobro",
+        "color": "a",
+        "corto": "Falta caja"
+       }
+      ],
+      "fuente": "Ministerio de Hacienda, nota de prensa del 22 de octubre de 2026 sobre el periodo medio de pago a proveedores (PMP global en días)",
+      "url": "https://www.hacienda.gob.es/en-gb/prensa/noticias/paginas/2026/20261022-np-pmp-agosto.aspx",
+      "mes_datos": "agosto de 2026",
+      "origen_precio": "el presupuesto menos la baja media del sector"
+     },
+     "acredita": {
+      "exigidas": 12,
+      "plantilla": 14,
+      "con_certificado": 8,
+      "faltan": 4,
+      "pueden_acreditar": 4,
+      "tras_acreditar": 12,
+      "cierra": true,
+      "meses": 9,
+      "a_tiempo": false,
+      "horas_formacion": 120,
+      "nivel": "2",
+      "requisitos": {
+       "edad": 20,
+       "anios": 3,
+       "horas": 2000
+      },
+      "ventana": 15,
+      "filas": [
+       {
+        "id": "A09",
+        "certificado": false,
+        "anios": 12,
+        "horas_15_anios": 16000,
+        "edad": 51,
+        "puede": true,
+        "motivo": ""
+       },
+       {
+        "id": "A10",
+        "certificado": false,
+        "anios": 6,
+        "horas_15_anios": 8200,
+        "edad": 46,
+        "puede": true,
+        "motivo": ""
+       },
+       {
+        "id": "A11",
+        "certificado": false,
+        "anios": 4,
+        "horas_15_anios": 5200,
+        "edad": 34,
+        "puede": true,
+        "motivo": ""
+       },
+       {
+        "id": "A12",
+        "certificado": false,
+        "anios": 3,
+        "horas_15_anios": 2300,
+        "edad": 29,
+        "puede": true,
+        "motivo": ""
+       },
+       {
+        "id": "A13",
+        "certificado": false,
+        "anios": 2,
+        "horas_15_anios": 2900,
+        "edad": 41,
+        "puede": false,
+        "motivo": "2 años de experiencia y se piden 3"
+       },
+       {
+        "id": "A14",
+        "certificado": false,
+        "anios": 5,
+        "horas_15_anios": 1700,
+        "edad": 23,
+        "puede": false,
+        "motivo": "1.700 horas y se piden 2.000"
+       }
+      ],
+      "fuente": "Real Decreto 659/2023, Título VI, requisitos de acceso al procedimiento de acreditación publicados por las comunidades autónomas (por ejemplo, Comunidad de Madrid)",
+      "url": "https://sede.comunidad.madrid/autorizaciones-licencias-permisos-carnes/acreditacion-competencias-profesionales"
+     },
+     "finalizacion": null,
+     "presentacion": [
+      {
+       "control": "DEUC preparado con la solvencia declarada",
+       "ok": true,
+       "detalle": "4 de 5 requisitos acreditados con evidencias"
+      },
+      {
+       "control": "Garantía definitiva prevista",
+       "ok": true,
+       "detalle": "5% del precio final, a constituir tras la adjudicación"
+      },
+      {
+       "control": "Memoria técnica dentro del límite de páginas",
+       "ok": true,
+       "detalle": "Máximo 30 páginas"
+      },
+      {
+       "control": "Oferta económica en su sobre, separada de la memoria",
+       "ok": true,
+       "detalle": "Los criterios automáticos van con el precio; mezclarlos puede excluir la oferta"
+      },
+      {
+       "control": "Certificados en vigor en la fecha de presentación",
+       "ok": true,
+       "detalle": "Comprobar fechas de caducidad frente al plazo 2027-02-15"
+      },
+      {
+       "control": "Firma electrónica del representante y apoderamiento",
+       "ok": null,
+       "detalle": "Revisión humana: el código no lo puede comprobar"
+      }
+     ],
+     "deuc": [
+      {
+       "apartado": "Parte IV, criterios de selección",
+       "requisito": "Se acreditará mediante un volumen anual de negocios, referido al mejor ejercicio dentro de los tres últimos concluidos, igual o superior a 600.000 euros.",
+       "declaracion": "Mejor ejercicio 905.000 € frente a 600.000 € exigidos"
+      },
+      {
+       "apartado": "Parte IV, criterios de selección",
+       "requisito": "Haber ejecutado al menos 2 contratos de igual o similar naturaleza en los últimos 3 años, cada uno por importe igual o superior a 150.000 euros.",
+       "declaracion": "2 de 2 contratos de al menos 150.000 €"
+      },
+      {
+       "apartado": "Parte IV, criterios de selección",
+       "requisito": "Se exige certificado ISO 9001 en vigor.",
+       "declaracion": "Certificado en vigor"
+      },
+      {
+       "apartado": "Parte IV, criterios de selección",
+       "requisito": "El coordinador del servicio deberá acreditar una experiencia mínima de 3 años en gestión de servicios sociales.",
+       "declaracion": "Coordinador con 7 años frente a 3 exigidos"
+      }
+     ]
+    }
+   ]
+  },
   "formacion": {
    "segmento": {
     "nombre": "Formación para el empleo",
@@ -98,7 +1441,17 @@
      "aval_anual_pct": 1,
      "meses_garantia_tras_fin": 12
     },
-    "nota_caja": "Supuestos ilustrativos: 30 días para aprobar cada certificación (el máximo legal), un 6% anual de interés por financiar el circulante y un 1% anual por el aval de la garantía durante el contrato y 12 meses más. Cada empresa pone los suyos."
+    "nota_caja": "Supuestos ilustrativos: 30 días para aprobar cada certificación (el máximo legal), un 6% anual de interés por financiar el circulante y un 1% anual por el aval de la garantía durante el contrato y 12 meses más. Cada empresa pone los suyos.",
+    "finalizacion": {
+     "minimo_asistencia_pct": 75,
+     "nota": "Un alumno termina si asiste al menos al 75% de las sesiones, la regla habitual en formación subvencionada."
+    },
+    "venta_fundae": {
+     "tarifa_hora_participante": 9,
+     "plantilla": 60,
+     "base_media": 19000,
+     "nota": "Supuestos ilustrativos del adjudicatario tipo: 60 trabajadores con una base de cotización media de 19.000 € al año, y una tarifa de 9 € por hora y participante."
+    }
    },
    "empresa": "Campus Delta SL (ficticia)",
    "descripcion": "Centro de formación para el empleo: formación digital, sociosanitaria e idiomas para personas desempleadas y personal público, presencial y online.",
@@ -1543,6 +2896,357 @@
       "mes_datos": "agosto de 2026",
       "origen_precio": "el importe adjudicado"
      },
+     "acredita": null,
+     "finalizacion": {
+      "acciones": [
+       {
+        "accion": "Acción 1",
+        "sesiones": 20,
+        "hechas": 20,
+        "alumnos": 15,
+        "termina": 13,
+        "en_riesgo": [],
+        "perdidos": 2,
+        "tasa_proyectada": 87,
+        "tasa_si_rescata": 87,
+        "estado": "cumple",
+        "importe_en_juego": 0,
+        "detalle_riesgo": []
+       },
+       {
+        "accion": "Acción 2",
+        "sesiones": 20,
+        "hechas": 20,
+        "alumnos": 15,
+        "termina": 12,
+        "en_riesgo": [],
+        "perdidos": 3,
+        "tasa_proyectada": 80,
+        "tasa_si_rescata": 80,
+        "estado": "cumple",
+        "importe_en_juego": 0,
+        "detalle_riesgo": []
+       },
+       {
+        "accion": "Acción 3",
+        "sesiones": 20,
+        "hechas": 20,
+        "alumnos": 15,
+        "termina": 12,
+        "en_riesgo": [],
+        "perdidos": 3,
+        "tasa_proyectada": 80,
+        "tasa_si_rescata": 80,
+        "estado": "cumple",
+        "importe_en_juego": 0,
+        "detalle_riesgo": []
+       },
+       {
+        "accion": "Acción 4",
+        "sesiones": 20,
+        "hechas": 20,
+        "alumnos": 15,
+        "termina": 12,
+        "en_riesgo": [],
+        "perdidos": 3,
+        "tasa_proyectada": 80,
+        "tasa_si_rescata": 80,
+        "estado": "cumple",
+        "importe_en_juego": 0,
+        "detalle_riesgo": []
+       },
+       {
+        "accion": "Acción 5",
+        "sesiones": 20,
+        "hechas": 20,
+        "alumnos": 15,
+        "termina": 12,
+        "en_riesgo": [],
+        "perdidos": 3,
+        "tasa_proyectada": 80,
+        "tasa_si_rescata": 80,
+        "estado": "cumple",
+        "importe_en_juego": 0,
+        "detalle_riesgo": []
+       },
+       {
+        "accion": "Acción 6",
+        "sesiones": 20,
+        "hechas": 20,
+        "alumnos": 15,
+        "termina": 12,
+        "en_riesgo": [],
+        "perdidos": 3,
+        "tasa_proyectada": 80,
+        "tasa_si_rescata": 80,
+        "estado": "cumple",
+        "importe_en_juego": 0,
+        "detalle_riesgo": []
+       },
+       {
+        "accion": "Acción 7",
+        "sesiones": 20,
+        "hechas": 14,
+        "alumnos": 15,
+        "termina": 12,
+        "en_riesgo": [
+         "A07-14"
+        ],
+        "perdidos": 2,
+        "tasa_proyectada": 80,
+        "tasa_si_rescata": 87,
+        "estado": "en camino",
+        "importe_en_juego": 733,
+        "detalle_riesgo": [
+         {
+          "id": "A07-14",
+          "asistidas": 9,
+          "hechas": 14,
+          "proyectada_pct": 45,
+          "estado": "en riesgo",
+          "faltas_seguidas": 4
+         }
+        ]
+       },
+       {
+        "accion": "Acción 8",
+        "sesiones": 20,
+        "hechas": 10,
+        "alumnos": 15,
+        "termina": 9,
+        "en_riesgo": [
+         "A08-13",
+         "A08-15",
+         "A08-08"
+        ],
+        "perdidos": 3,
+        "tasa_proyectada": 60,
+        "tasa_si_rescata": 80,
+        "estado": "rescatable",
+        "importe_en_juego": 2200,
+        "detalle_riesgo": [
+         {
+          "id": "A08-08",
+          "asistidas": 7,
+          "hechas": 10,
+          "proyectada_pct": 68,
+          "estado": "en riesgo",
+          "faltas_seguidas": 1
+         },
+         {
+          "id": "A08-13",
+          "asistidas": 6,
+          "hechas": 10,
+          "proyectada_pct": 47,
+          "estado": "en riesgo",
+          "faltas_seguidas": 0
+         },
+         {
+          "id": "A08-15",
+          "asistidas": 6,
+          "hechas": 10,
+          "proyectada_pct": 63,
+          "estado": "en riesgo",
+          "faltas_seguidas": 0
+         }
+        ]
+       },
+       {
+        "accion": "Acción 9",
+        "sesiones": 20,
+        "hechas": 8,
+        "alumnos": 15,
+        "termina": 8,
+        "en_riesgo": [
+         "A09-09",
+         "A09-08",
+         "A09-15",
+         "A09-10",
+         "A09-11",
+         "A09-12",
+         "A09-14"
+        ],
+        "perdidos": 0,
+        "tasa_proyectada": 53,
+        "tasa_si_rescata": 100,
+        "estado": "rescatable",
+        "importe_en_juego": 5133,
+        "detalle_riesgo": [
+         {
+          "id": "A09-08",
+          "asistidas": 6,
+          "hechas": 8,
+          "proyectada_pct": 50,
+          "estado": "en riesgo",
+          "faltas_seguidas": 1
+         },
+         {
+          "id": "A09-09",
+          "asistidas": 5,
+          "hechas": 8,
+          "proyectada_pct": 45,
+          "estado": "en riesgo",
+          "faltas_seguidas": 1
+         },
+         {
+          "id": "A09-10",
+          "asistidas": 5,
+          "hechas": 8,
+          "proyectada_pct": 65,
+          "estado": "en riesgo",
+          "faltas_seguidas": 0
+         },
+         {
+          "id": "A09-11",
+          "asistidas": 5,
+          "hechas": 8,
+          "proyectada_pct": 65,
+          "estado": "en riesgo",
+          "faltas_seguidas": 0
+         },
+         {
+          "id": "A09-12",
+          "asistidas": 5,
+          "hechas": 8,
+          "proyectada_pct": 65,
+          "estado": "en riesgo",
+          "faltas_seguidas": 0
+         },
+         {
+          "id": "A09-14",
+          "asistidas": 6,
+          "hechas": 8,
+          "proyectada_pct": 70,
+          "estado": "en riesgo",
+          "faltas_seguidas": 0
+         },
+         {
+          "id": "A09-15",
+          "asistidas": 4,
+          "hechas": 8,
+          "proyectada_pct": 60,
+          "estado": "en riesgo",
+          "faltas_seguidas": 1
+         }
+        ]
+       },
+       {
+        "accion": "Acción 10",
+        "sesiones": 20,
+        "hechas": 6,
+        "alumnos": 15,
+        "termina": 10,
+        "en_riesgo": [
+         "A10-15",
+         "A10-13",
+         "A10-01",
+         "A10-14",
+         "A10-11"
+        ],
+        "perdidos": 0,
+        "tasa_proyectada": 67,
+        "tasa_si_rescata": 100,
+        "estado": "rescatable",
+        "importe_en_juego": 3667,
+        "detalle_riesgo": [
+         {
+          "id": "A10-01",
+          "asistidas": 4,
+          "hechas": 6,
+          "proyectada_pct": 67,
+          "estado": "en riesgo",
+          "faltas_seguidas": 0
+         },
+         {
+          "id": "A10-11",
+          "asistidas": 5,
+          "hechas": 6,
+          "proyectada_pct": 72,
+          "estado": "en riesgo",
+          "faltas_seguidas": 0
+         },
+         {
+          "id": "A10-13",
+          "asistidas": 3,
+          "hechas": 6,
+          "proyectada_pct": 38,
+          "estado": "en riesgo",
+          "faltas_seguidas": 2
+         },
+         {
+          "id": "A10-14",
+          "asistidas": 4,
+          "hechas": 6,
+          "proyectada_pct": 67,
+          "estado": "en riesgo",
+          "faltas_seguidas": 0
+         },
+         {
+          "id": "A10-15",
+          "asistidas": 2,
+          "hechas": 6,
+          "proyectada_pct": 33,
+          "estado": "en riesgo",
+          "faltas_seguidas": 2
+         }
+        ]
+       },
+       {
+        "accion": "Acción 11",
+        "sesiones": 20,
+        "hechas": 0,
+        "alumnos": 15,
+        "termina": 15,
+        "en_riesgo": [],
+        "perdidos": 0,
+        "tasa_proyectada": 100,
+        "tasa_si_rescata": 100,
+        "estado": "sin empezar",
+        "importe_en_juego": 0,
+        "detalle_riesgo": []
+       },
+       {
+        "accion": "Acción 12",
+        "sesiones": 20,
+        "hechas": 0,
+        "alumnos": 15,
+        "termina": 15,
+        "en_riesgo": [],
+        "perdidos": 0,
+        "tasa_proyectada": 100,
+        "tasa_si_rescata": 100,
+        "estado": "sin empezar",
+        "importe_en_juego": 0,
+        "detalle_riesgo": []
+       }
+      ],
+      "minimo_asistencia_pct": 75,
+      "tasa_exigida_pct": 75,
+      "precio_alumno": 733,
+      "en_riesgo": 16,
+      "rescatables": [
+       "Acción 8",
+       "Acción 9",
+       "Acción 10"
+      ],
+      "no_llegan": [],
+      "importe_en_juego": 11733,
+      "nota": "Asistencia ficticia por sesión: 1 asistió, 0 faltó. Cada acción tiene 20 sesiones.",
+      "obligacion": {
+       "id": "O3",
+       "tipo": "ejecucion",
+       "cita": "La tasa de finalización del alumnado deberá ser igual o superior al 75% en cada acción formativa.",
+       "pagina": 4,
+       "frecuencia": "por acción",
+       "params": {
+        "valores": [
+         75
+        ]
+       }
+      },
+      "nota_regla": "Un alumno termina si asiste al menos al 75% de las sesiones, la regla habitual en formación subvencionada.",
+      "hoy": "2027-06-10"
+     },
      "presentacion": [
       {
        "control": "DEUC preparado con la solvencia declarada",
@@ -2401,7 +4105,27 @@
        "pagina": 4,
        "horas": 20,
        "valor": "obligatoria durante toda la ejecución",
-       "horas_totales": 560
+       "horas_totales": 560,
+       "trabajadores": 14,
+       "fundae": {
+        "horas_anio": 280,
+        "coste_anio": 2520,
+        "cuota_fp": 7980,
+        "pct": 60,
+        "credito": 4788,
+        "cubre_pct": 100,
+        "sobra": 2268,
+        "anios": 2,
+        "ingreso_contrato": 5040,
+        "supuestos": {
+         "tarifa_hora_participante": 9,
+         "plantilla": 60,
+         "base_media": 19000,
+         "nota": "Supuestos ilustrativos del adjudicatario tipo: 60 trabajadores con una base de cotización media de 19.000 € al año, y una tarifa de 9 € por hora y participante."
+        },
+        "fuente": "FUNDAE, preguntas frecuentes sobre el crédito de formación",
+        "url": "https://fundae.es/atencionusuario/faq"
+       }
       }
      ],
      "caja": {
@@ -2413,7 +4137,7 @@
        "pmp": 48.4,
        "alias": []
       },
-      "cita_pagador": "El órgano de contratación pertenece a el Ayuntamiento de Las Palmas de Gran Canaria.",
+      "cita_pagador": "El órgano de contratación pertenece al Ayuntamiento de Las Palmas de Gran Canaria.",
       "pagina_pagador": 4,
       "precio": 640000,
       "meses": 24,
@@ -2976,6 +4700,8 @@
       "mes_datos": "agosto de 2026",
       "origen_precio": "el precio objetivo del escandallo, porque con la baja media del sector se perdería dinero"
      },
+     "acredita": null,
+     "finalizacion": null,
      "presentacion": [
       {
        "control": "DEUC preparado con la solvencia declarada",
@@ -4211,6 +5937,8 @@
       "mes_datos": "agosto de 2026",
       "origen_precio": "el precio objetivo del escandallo, porque con la baja media del sector se perdería dinero"
      },
+     "acredita": null,
+     "finalizacion": null,
      "presentacion": [
       {
        "control": "DEUC preparado con la solvencia declarada",

@@ -170,6 +170,8 @@ gantt
 
 ---
 
+Los tres pasos centrales, leer el pliego, comprobar el encaje y revisar la justificación, también existen como agentes evaluados en la biblioteca [Agents](https://github.com/ferdinandozcc/Agents), cada uno con un caso adversarial.
+
 ## 9. Carpetas y skills: cómo se vende a otro sector
 
 ```

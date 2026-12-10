@@ -1,21 +1,29 @@
 # bid-desk
 
-**Licitaciones y subvenciones con agentes, carpetas y skills.** Busca las oportunidades, lee las reglas citando cada frase, dice si encajan, calcula la oferta y, después de ganar, sigue cada obligación y cada euro.
+**Licitaciones y subvenciones con agentes, carpetas y skills.** Encuentra las oportunidades, lee las reglas citando cada frase, dice si encajan, calcula la oferta y, después de ganar, sigue cada obligación y cada euro.
 
-**[Demo en vivo](https://ferdinandozcc.github.io/bid-desk/)** · datos ficticios · sin instalar nada
+[![bid-desk en ocho pantallas: el caso, vigilar, leer el pliego, socios de solvencia, precio, ejecución, gasto y formación dentro de otras licitaciones](docs/hero.gif)](https://ferdinandozcc.github.io/bid-desk/)
 
-Este repositorio es un caso de negocio con su prueba de concepto: investigación, datos, apuestas, árbol de decisión, riesgos y un producto que funciona.
+**[Abrir la demo](https://ferdinandozcc.github.io/bid-desk/)** · funciona en el móvil, sin instalar nada · empresas, pliegos e importes ficticios; fuentes públicas reales en la Action diaria
 
-*In English:* a business case and working MVP for an AI-assisted public tender desk. It covers what the market already does, and competes on two things the market leaves open: winning with a partner when you lack the solvency, and not losing money after you win.
+Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, mercado, apuestas, árbol de decisión, riesgos y un producto que funciona.
+
+## Si tienes dos minutos
+
+1. Abre **[El caso](https://ferdinandozcc.github.io/bid-desk/)**. Arriba están las cifras del mercado, en el centro la decisión y abajo el plan de despliegue con su criterio para parar.
+2. Elige el sector **Limpieza** y abre **4 Precio**. Un contrato que se podría ganar hace perder 170.000 €, porque obliga a subrogar a 14 trabajadores.
+3. Vuelve a **Formación** y abre **★ Socios de solvencia**. Cuando falta un requisito, salen las empresas que lo tienen y los contratos que lo prueban.
+
+*In English:* a business case and working MVP for an AI-assisted public tender desk. It covers what the market already does, and competes on two things the market leaves open. One is winning with a partner when you lack the solvency. The other is not losing money after you win.
 
 ---
 
 ## En una página
 
 1. **El mercado es grande y está poco disputado.** En España se publicaron 206.242 licitaciones en 2024, por 113.091 M€ sin impuestos, con una media de 2,94 licitadores.<sup>[1]</sup>
-2. **El importe está muy concentrado.** El 0,2% de las 59.745 empresas adjudicatarias se llevó el 53% del importe en 2025.<sup>[2]</sup> Para una pyme, la solvencia es la barrera.
+2. **El importe está muy concentrado.** El 0,2% de las 59.745 empresas adjudicatarias se llevó el 53% del importe en 2025.<sup>[2]</sup> Nuestra lectura es que, para una pyme, la barrera es la solvencia que se exige.
 3. **Buscar y leer pliegos con IA ya es un producto común.** Hay herramientas desde 49 € al mes.<sup>[4]</sup> bid-desk cubre todo eso, pero no compite ahí.
-4. **bid-desk compite en los dos extremos.** Primero, socios de solvencia: cuando falta un requisito, propone quién lo tiene y con qué contratos lo prueba. Segundo, la ejecución trazable: las obligaciones del contrato, las evidencias, las penalidades y la justificación de cada euro.
+4. **bid-desk compite en los dos extremos.** Cuando falta un requisito, propone socios que lo tienen, con los contratos que lo prueban. Después de ganar, sigue cada obligación del contrato, su evidencia, la penalidad que arriesga y la justificación de cada euro.
 5. **Además abre dos negocios nuevos.** Uno es vender formación dentro de las licitaciones de otros sectores. El otro es un radar de órganos donde casi nadie compite.
 6. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
 
@@ -172,7 +180,7 @@ gantt
 
 Los tres pasos centrales, leer el pliego, comprobar el encaje y revisar la justificación, también existen como agentes evaluados en la biblioteca [Agents](https://github.com/ferdinandozcc/Agents), cada uno con un caso adversarial.
 
-## 9. Carpetas y skills: cómo se vende a otro sector
+## 9. Carpetas y skills, o cómo se vende a otro sector
 
 ```
 segments/

@@ -4,7 +4,7 @@
 
 [![bid-desk en ocho pantallas: el caso, vigilar, leer el pliego, socios de solvencia, precio, ejecución, gasto y formación dentro de otras licitaciones](docs/hero.gif)](https://ferdinandozcc.github.io/bid-desk/)
 
-**[Abrir la demo](https://ferdinandozcc.github.io/bid-desk/)** · funciona en el móvil, sin instalar nada · empresas, pliegos e importes ficticios; fuentes públicas reales en la Action diaria
+**[Abrir la demo](https://ferdinandozcc.github.io/bid-desk/)** · funciona en el móvil, sin instalar nada · las empresas, pliegos e importes de la demo son ficticios, y un proceso diario lee las fuentes públicas reales
 
 **El plan.** Una empresa usa bid-desk primero en sus propias licitaciones y después lo vende como servicio (SaaS) a empresas de otros sectores que también licitan. Cada sector es una carpeta con sus reglas, así que venderlo a uno nuevo no obliga a rehacer el producto.
 
@@ -12,9 +12,9 @@ Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, 
 
 ## Si tienes dos minutos
 
-1. Abre **[El caso](https://ferdinandozcc.github.io/bid-desk/)**. Arriba están las cifras del mercado, en el centro la decisión y abajo el plan de despliegue con su criterio para parar.
-2. Elige el sector **Limpieza** y abre **4 Precio**. Un contrato que se podría ganar hace perder 170.000 €, porque obliga a subrogar a 14 trabajadores.
-3. Vuelve a **Formación** y abre **★ Socios de solvencia**. Cuando falta un requisito, salen las empresas que lo tienen y los contratos que lo prueban.
+1. Abre **[El caso](https://ferdinandozcc.github.io/bid-desk/)**. Arriba están las cifras del mercado, en el centro el plan y la decisión, y abajo el despliegue con su criterio para parar.
+2. Cambia el sector de arriba a **Limpieza** y abre **4 Precio**. Cada sector es una carpeta, como lo sería cada cliente. Aquí aparece un contrato que la empresa podría ganar, pero tendría que quedarse con los 14 trabajadores actuales y perdería 170.000 €.
+3. Vuelve a **Formación** y abre **★ Socios de solvencia**. Cuando a la empresa le falta un requisito, salen las empresas que lo tienen y los contratos que lo prueban.
 
 *In English:* a business case and working MVP for an AI-assisted public tender desk. It covers what the market already does, and competes on two things the market leaves open. One is winning with a partner when you lack the solvency. The other is not losing money after you win.
 
@@ -27,7 +27,7 @@ Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, 
 3. **El importe está muy concentrado.** El 0,2% de las 59.745 empresas adjudicatarias se llevó el 53% del importe en 2025.<sup>[2]</sup> Nuestra lectura es que, para una pyme, la barrera es la solvencia que se exige.
 4. **Buscar y leer pliegos con IA ya es un producto común.** Hay herramientas desde 49 € al mes.<sup>[4]</sup> bid-desk cubre todo eso, pero no compite ahí.
 5. **bid-desk compite en los dos extremos.** Cuando falta un requisito, propone socios que lo tienen, con los contratos que lo prueban. Después de ganar, sigue cada obligación del contrato, su evidencia, la penalidad que arriesga y la justificación de cada euro.
-6. **Hay dos ideas extra, aparte del plan.** Una sirve a una empresa de formación, porque muchos pliegos de otros sectores exigen o puntúan formar al personal y esa formación se puede vender a quien se presenta. La otra es un radar de órganos donde casi nadie compite.
+6. **Hay dos ideas extra, aparte del plan.** Una sirve a una empresa de formación, porque muchos pliegos de otros sectores exigen o puntúan formar al personal y esa formación se puede vender a quien se presenta. La otra es un radar de las administraciones donde casi nadie se presenta.
 7. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
 
 ---
@@ -40,7 +40,7 @@ Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, 
 | Importe licitado en 2025 | 143.921,76 M€, un 27,81% más que en 2024<sup>[3]</sup> | El mercado crece |
 | Licitadores por procedimiento | Media de 2,94 y mediana de 2<sup>[1]</sup> | Presentarse bien ya es media victoria |
 | Concentración | El 0,2% de las empresas se lleva el 53% del importe<sup>[2]</sup> | La pyme pierde por solvencia y por capacidad de preparar ofertas |
-| Crédito de formación usado por las empresas en 2024 | 644,6 M€, el 53% del asignado<sup>[5]</sup> | Unos 572 M€ quedaron sin usar *(estimación propia a partir de ese dato)* |
+| Crédito de formación usado por las empresas en 2024 | 644,6 M€, el 53% del asignado<sup>[5]</sup> | Unos 572 M€ quedaron sin usar *(estimación propia)*. Es una oportunidad aparte para una empresa de formación, en la sección 5 |
 
 ---
 
@@ -78,7 +78,7 @@ flowchart LR
 | **★ Socios de solvencia** | Cuando falta un requisito de solvencia, busca en las adjudicaciones públicas quién lo cumple y con qué contratos lo prueba | El resto de herramientas se quedan en el no. Cada cliente nuevo es un socio posible para los demás, así que el producto mejora con cada alta |
 | **★ Ejecución trazable** | Cada cláusula se convierte en una obligación con su evidencia, su frecuencia y la penalidad que arriesga. Cada gasto se liga a una partida y a un requisito | Es la parte que nadie automatiza y la que más dinero hace perder. Una empresa que lleva años justificando formación ante FUNDAE y el SEPE ya domina esta disciplina |
 | **★ Formación dentro de otras licitaciones** *(idea extra, para una empresa de formación)* | Detecta en pliegos de limpieza, software u obras la formación que se puntúa o se exige | Convierte cada licitación de otro sector en un cliente posible para una empresa de formación, con la necesidad y el plazo ya definidos |
-| **★ Radar de poca competencia** | Ordena órganos de contratación por ofertas recibidas de media | Con una mediana de 2 licitadores, elegir dónde competir pesa tanto como cómo hacerlo |
+| **★ Radar de poca competencia** *(idea extra)* | Ordena las administraciones que contratan según cuántas ofertas reciben de media | Con una mediana de 2 licitadores, elegir dónde competir pesa tanto como cómo hacerlo |
 
 ---
 
@@ -100,13 +100,13 @@ flowchart TD
   E -- no --> N2[No-go: ganar sería perder dinero]
   E -- sí --> B{¿Se puede bajar tanto como la baja media histórica?}
   B -- sí --> G[Go]
-  B -- no --> GT[Go solo si se gana por la parte técnica]
+  B -- no --> GT[Go solo por la parte técnica]
 ```
 
 Las tres decisiones de la demo salen de este árbol.
 - **Formación:** go con condiciones, porque falta un contrato similar y hay cinco socios posibles.
 - **Limpieza:** no-go. Falta la ISO 14001 y no da tiempo a conseguirla. Además, la subrogación de 14 trabajadores hace que el coste mínimo supere en 170.000 € el presupuesto.
-- **Software:** go solo por técnica. Sin perder dinero se puede bajar un 5,5%, y la baja media del sector es del 14,8%.
+- **Software:** go solo si se gana por la calidad técnica. Sin perder dinero el precio solo puede bajar un 5,5%, y las ofertas del sector bajan de media un 14,8%.
 
 ---
 
@@ -116,10 +116,11 @@ Cada apuesta tiene una forma barata de probarla y un criterio para pararla.
 
 | Apuesta | Hipótesis | Cómo se prueba | Sigue si | Se para si |
 |---|---|---|---|---|
+| **El plan: SaaS para otros sectores** | Empresas de otro sector pagan por la herramienta si les ahorra tiempo y errores en sus licitaciones | 2 clientes piloto de otro sector, cada uno con su carpeta | 1 de los 2 paga después del piloto | Ninguno la usa más allá de la búsqueda |
 | ★ Socios de solvencia | Las pymes aceptan ir en UTE si se les da el socio con pruebas | Ofrecerlo en 5 no-go reales del propio sector | 1 UTE iniciada en 4 semanas | Nadie contacta a ningún socio propuesto |
 | ★ Ejecución trazable | Una empresa paga por no perder penalidades y justificar sin sustos | 1 contrato vivo con su registro de obligaciones | 0 penalidades por obligaciones registradas en 3 meses | El registro no se actualiza sin que alguien lo persiga |
-| ★ Formación en otras licitaciones | Quien licita en otro sector compra la formación que el pliego pide | Contactar a los adjudicatarios de 10 pliegos con formación obligatoria | 2 propuestas aceptadas | Ningún adjudicatario lo ve como un problema que pagar |
-| ★ Radar de poca competencia | Licitar donde compiten pocos sube la tasa de éxito | Comparar la tasa de éxito en órganos señalados y en el resto durante un trimestre | Más éxito en los señalados | Sin diferencia |
+| ★ Formación en otras licitaciones *(idea extra)* | Quien licita en otro sector compra la formación que el pliego pide | Contactar a los adjudicatarios de 10 pliegos con formación obligatoria | 2 propuestas aceptadas | Ningún adjudicatario lo ve como un problema que pagar |
+| ★ Radar de poca competencia *(idea extra)* | Licitar donde compiten pocos sube la tasa de éxito | Comparar la tasa de éxito en órganos señalados y en el resto durante un trimestre | Más éxito en los señalados | Sin diferencia |
 | Crédito de formación sin usar *(sin construir)* | Las empresas con crédito sin usar responden a un aviso con su importe estimado | Una página que estima el crédito con los datos públicos de la empresa | Un 5% de contactos pide propuesta | Menos del 1% |
 | Financiación de contratos *(sin construir)* | Un contrato con ejecución trazable consigue avales y anticipos más baratos | Hablar con 3 entidades financieras con el registro de un contrato real | Una entidad ofrece mejores condiciones | Ninguna valora la trazabilidad |
 | Encaje semántico con embeddings *(sin construir)* | Encuentra más licitaciones útiles que el CPV y las palabras clave | Comparar con la versión actual sobre un mes de feed real | Un 20% más de licitaciones relevantes | Menos de un 5% |
@@ -179,9 +180,9 @@ gantt
 | ★ Gasto | Cada gasto contra partidas, periodo, documentos, requisito y topes | [`bid/ledger.py`](bid/ledger.py) | Funciona |
 | ★ Formación en otras licitaciones | Formación puntuable u obligatoria en pliegos de otros sectores, con las horas | [`bid/execution.py`](bid/execution.py) | Funciona |
 
----
+Tres de estos pasos (leer el pliego, comprobar el encaje y revisar la justificación) también existen como agentes evaluados en la biblioteca [Agents](https://github.com/ferdinandozcc/Agents), cada uno con un caso adversarial.
 
-Los tres pasos centrales, leer el pliego, comprobar el encaje y revisar la justificación, también existen como agentes evaluados en la biblioteca [Agents](https://github.com/ferdinandozcc/Agents), cada uno con un caso adversarial.
+---
 
 ## 9. Carpetas y skills, o cómo se vende a otro sector
 
@@ -211,6 +212,21 @@ python -m evals.run          # evals del lector de pliegos, con un caso adversar
 ```
 
 La Action diaria [`watch.yml`](.github/workflows/watch.yml) lee las fuentes en vivo y deja el resultado en el resumen del job.
+
+---
+
+## Términos
+
+| Término | Qué es |
+|---|---|
+| Pliego | El documento con las reglas de una licitación: qué se pide, quién puede presentarse y cómo se puntúa |
+| Solvencia | Lo que la empresa debe acreditar para poder presentarse, como facturación, contratos parecidos o certificados |
+| UTE | Unión temporal de empresas, para presentarse juntas y sumar su solvencia |
+| Subrogación | Obligación de quedarse con la plantilla que presta hoy el servicio |
+| CPV | Código europeo que clasifica el objeto de cada contrato; sirve para filtrar por sector |
+| Baja | Cuánto rebaja la oferta respecto al presupuesto. Una baja anormal hay que justificarla o la oferta queda fuera |
+| DEUC | Declaración estándar europea con la que la empresa declara que cumple los requisitos |
+| PLACSP y BDNS | La Plataforma de Contratación del Sector Público y la Base de Datos Nacional de Subvenciones, las dos fuentes públicas |
 
 ---
 

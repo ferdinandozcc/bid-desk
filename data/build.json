@@ -1,8 +1,8 @@
 {
  "hoy": "2026-12-10",
  "origen": {
-  "licitaciones": "muestra ficticia en formato PLACSP; 8 abiertas de 8 entradas del feed",
-  "subvenciones": "muestra ficticia en formato BDNS",
+  "licitaciones": "una muestra ficticia con el formato de la PLACSP, con 8 abiertas de 8 entradas del feed",
+  "subvenciones": "una muestra ficticia con el formato de la BDNS",
   "adjudicaciones": "muestra ficticia con la forma de los resultados de la PLACSP"
  },
  "segmentos": {
@@ -255,7 +255,7 @@
     {
      "decision_final": {
       "decision": "Go con condiciones",
-      "por": "solvencia y precio viables"
+      "por": "la brecha de solvencia se cubre con un socio, y el precio deja margen"
      },
      "expediente": "FOR-2027-014",
      "presupuesto": 150000.0,
@@ -1362,7 +1362,7 @@
     {
      "decision_final": {
       "decision": "No-go",
-      "por": "solvencia, y además el coste mínimo supera el presupuesto"
+      "por": "falta un requisito de solvencia que no da tiempo a cubrir, y además el coste mínimo supera el presupuesto"
      },
      "expediente": "LIM-2027-031",
      "presupuesto": 640000.0,
@@ -2072,8 +2072,8 @@
    "pliegos": [
     {
      "decision_final": {
-      "decision": "Go solo por técnica",
-      "por": "solo puedes bajar un 5.5% sin perder dinero y la baja media histórica es del 14.8%"
+      "decision": "Go solo por la parte técnica",
+      "por": "sin perder dinero el precio solo puede bajar un 5,5%, y las ofertas del sector bajan de media un 14,8%"
      },
      "expediente": "TIC-2027-008",
      "presupuesto": 320000.0,

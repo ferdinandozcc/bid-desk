@@ -27,7 +27,7 @@ def _json(p: Path):
 
 
 def sources() -> tuple[list[dict], list[dict], list[dict], dict]:
-    origen = {"licitaciones": "muestra ficticia en formato PLACSP", "subvenciones": "muestra ficticia en formato BDNS",
+    origen = {"licitaciones": "una muestra ficticia con el formato de la PLACSP", "subvenciones": "una muestra ficticia con el formato de la BDNS",
               "adjudicaciones": "muestra ficticia con la forma de los resultados de la PLACSP"}
     tenders = watch.parse_atom((ROOT / "data/sample/placsp-muestra.atom").read_text(encoding="utf-8"))
     calls = watch.parse_bdns(_json(ROOT / "data/sample/bdns-muestra.json"))
@@ -35,12 +35,12 @@ def sources() -> tuple[list[dict], list[dict], list[dict], dict]:
     if os.getenv("BID_LIVE"):
         try:
             tenders = watch.parse_atom(watch.fetch(watch.PLACSP_URL))
-            origen["licitaciones"] = f"PLACSP en vivo, {HOY.isoformat()}"
+            origen["licitaciones"] = f"la PLACSP en vivo, {HOY.isoformat()}"
         except Exception as e:  # the page must still build when a source is down
             origen["licitaciones"] += f" (PLACSP no disponible: {type(e).__name__})"
         try:
             calls = watch.parse_bdns(watch.fetch_json(BDNS_URL))
-            origen["subvenciones"] = f"BDNS en vivo, {HOY.isoformat()}"
+            origen["subvenciones"] = f"la BDNS en vivo, {HOY.isoformat()}"
         except Exception as e:
             origen["subvenciones"] += f" (BDNS no disponible: {type(e).__name__})"
     return tenders, calls, awards, origen
@@ -62,16 +62,22 @@ def pliego_view(p, emp: dict, seg: dict, awards: list[dict], segname: str, ejec:
     for v in vc:
         if v.get("horas") and sub:
             v["horas_totales"] = v["horas"] * sub["params"]["trabajadores"] * max(1, meses // 12)
+    es = lambda x: f"{x:.1f}".rstrip("0").rstrip(".").replace(".", ",")  # noqa: E731
     if mat["decision"] == "No-go":
-        final = {"decision": "No-go", "por": "solvencia" + ("" if esc["rentable"] else
+        final = {"decision": "No-go", "por": "falta un requisito de solvencia que no da tiempo a cubrir" + ("" if esc["rentable"] else
                  ", y además el coste mínimo supera el presupuesto")}
     elif not esc["rentable"]:
-        final = {"decision": "No-go", "por": "precio: el coste mínimo supera el presupuesto"}
+        final = {"decision": "No-go", "por": "el coste mínimo supera el presupuesto, así que ganar sería perder dinero"}
     elif esc["baja_maxima_sin_perder_pct"] < media:
-        final = {"decision": "Go solo por técnica",
-                 "por": f"solo puedes bajar un {esc['baja_maxima_sin_perder_pct']}% sin perder dinero y la baja media histórica es del {media}%"}
+        final = {"decision": "Go solo por la parte técnica",
+                 "por": f"sin perder dinero el precio solo puede bajar un {es(esc['baja_maxima_sin_perder_pct'])}%, "
+                        f"y las ofertas del sector bajan de media un {es(media)}%"}
+    elif mat["decision"] == "Go con condiciones":
+        final = {"decision": mat["decision"], "por": ("la brecha de solvencia se cubre con un socio, y el precio deja margen"
+                                                      if mat["alternativas"] else
+                                                      "las brechas se cierran antes del plazo, y el precio deja margen")}
     else:
-        final = {"decision": mat["decision"], "por": "solvencia y precio viables"}
+        final = {"decision": mat["decision"], "por": "cumple la solvencia y el precio deja margen"}
     return {
         "decision_final": final,
         "expediente": p.expediente, "presupuesto": p.presupuesto, "plazo": p.plazo,
@@ -91,7 +97,7 @@ def main() -> int:
     tenders, calls, awards, origen = sources()
     total = len(tenders)
     tenders = watch.abiertas(tenders, HOY.isoformat())
-    origen["licitaciones"] += f"; {len(tenders)} abiertas de {total} entradas del feed"
+    origen["licitaciones"] += f", con {len(tenders)} abiertas de {total} entradas del feed"
     out: dict = {"hoy": HOY.isoformat(), "origen": origen, "segmentos": {}}
     failed = False
     for d in sorted((ROOT / "segments").iterdir()):

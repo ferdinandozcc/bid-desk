@@ -131,6 +131,18 @@ def extract(path: str | Path) -> Pliego:
     return p
 
 
+def _same_values(expected: dict, got: dict) -> bool:
+    """Numbers must be equal; names may differ in case or detail ("coordinador" and "coordinador del servicio")."""
+    for k, v in expected.items():
+        g = got.get(k)
+        if isinstance(v, int | float):
+            if not isinstance(g, int | float) or float(g) != float(v):
+                return False
+        elif not isinstance(g, str) or (v.lower() not in g.lower() and g.lower() not in v.lower()):
+            return False
+    return True
+
+
 def check(p: Pliego, reqs: list[dict] | None = None) -> dict:
     """Every requirement must quote the document literally, and every number it uses must be in its quote."""
     reqs = reqs if reqs is not None else [r.as_dict() for r in p.requisitos] + p.obligaciones
@@ -154,6 +166,6 @@ def check(p: Pliego, reqs: list[dict] | None = None) -> dict:
         for v in missing:
             bad.append({"id": r.get("id"), "motivo": f"el número {v} no está en la cita"})
         rule = next(((rx, fn) for t, rx, fn in RULES if t == r.get("tipo")), None)
-        if rule and not missing and (m := rule[0].search(quote)) and rule[1](m) != r.get("params"):
+        if rule and not missing and (m := rule[0].search(quote)) and not _same_values(rule[1](m), r.get("params", {})):
             bad.append({"id": r.get("id"), "motivo": "los valores no corresponden a lo que dice la cita"})
     return {"aprobado": not bad, "rechazados": bad, "revisados": len(reqs)}

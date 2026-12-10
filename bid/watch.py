@@ -44,7 +44,7 @@ def parse_atom(xml: str) -> list[dict]:
         link = next((c.get("href") for c in e if _local(c.tag) == "link"), None)
         out.append({
             "id": _text(e, "ContractFolderID"),
-            "titulo": _text(e, "ProcurementProject", "Name") or _text(e, "title"),
+            "titulo": " ".join((_text(e, "ProcurementProject", "Name") or _text(e, "title") or "").split()),
             "organo": _text(e, "LocatedContractingParty", "PartyName", "Name"),
             "importe": float(amount) if amount else None,
             "cpv": cpvs,
@@ -53,6 +53,15 @@ def parse_atom(xml: str) -> list[dict]:
             "enlace": link,
         })
     return out
+
+
+def abiertas(tenders: list[dict], hoy: str) -> list[dict]:
+    """Only tenders still open: published (PUB) and with a submission deadline from today on.
+
+    The feed also carries updates to old tenders (awarded, resolved, cancelled), which are useful for award
+    history but not for deciding what to bid for today.
+    """
+    return [t for t in tenders if (t.get("estado") in (None, "PUB")) and (t.get("plazo") or "9999") >= hoy]
 
 
 def match(tenders: list[dict], segmento: dict) -> list[dict]:

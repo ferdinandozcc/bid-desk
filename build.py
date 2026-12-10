@@ -89,6 +89,9 @@ def pliego_view(p, emp: dict, seg: dict, awards: list[dict], segname: str, ejec:
 
 def main() -> int:
     tenders, calls, awards, origen = sources()
+    total = len(tenders)
+    tenders = watch.abiertas(tenders, HOY.isoformat())
+    origen["licitaciones"] += f"; {len(tenders)} abiertas de {total} entradas del feed"
     out: dict = {"hoy": HOY.isoformat(), "origen": origen, "segmentos": {}}
     failed = False
     for d in sorted((ROOT / "segments").iterdir()):

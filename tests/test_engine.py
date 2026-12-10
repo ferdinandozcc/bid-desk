@@ -125,3 +125,9 @@ def test_a_malformed_proposal_is_rejected_not_a_crash():
     r = check(p, [{"id": "M1", "tipo": "certificado", "cita": "x", "pagina": 2, "params": ["ISO 9001"]},
                   {"id": "M2", "cita": "x", "pagina": "dos", "params": {}}])
     assert [x["motivo"] for x in r["rechazados"]] == ["formato no válido", "página no válida"]
+
+
+def test_only_open_tenders_are_kept():
+    t = [{"id": "A", "estado": "PUB", "plazo": "2027-01-10"}, {"id": "B", "estado": "PUB", "plazo": "2022-01-12"},
+         {"id": "C", "estado": "ADJ", "plazo": "2027-02-01"}, {"id": "D", "estado": None, "plazo": None}]
+    assert [x["id"] for x in watch.abiertas(t, "2026-12-10")] == ["A", "D"]

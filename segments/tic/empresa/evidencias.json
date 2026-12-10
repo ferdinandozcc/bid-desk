@@ -1,0 +1,33 @@
+{
+ "empresa": "Datavia Servicios SL (ficticia)",
+ "volumen_negocio": {
+  "2023": 900000,
+  "2024": 1150000,
+  "2025": 1300000
+ },
+ "certificados": [
+  "ISO 27001",
+  "Esquema Nacional de Seguridad, categoría media"
+ ],
+ "acreditaciones": [],
+ "clasificaciones": [],
+ "contratos": [
+  {
+   "objeto": "Mantenimiento de la sede electrónica de un ayuntamiento",
+   "importe": 95000,
+   "anio": 2025
+  },
+  {
+   "objeto": "Desarrollo del portal de transparencia de una diputación",
+   "importe": 120000,
+   "anio": 2024
+  }
+ ],
+ "personal": [
+  {
+   "rol": "jefe de proyecto",
+   "anios": 7
+  }
+ ],
+ "descripcion": "Desarrollo y mantenimiento de software para administraciones: sedes electrónicas, portales y soporte a usuarios."
+}

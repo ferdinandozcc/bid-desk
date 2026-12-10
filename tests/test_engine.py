@@ -1,0 +1,115 @@
+"""The engine on the three demo folders: citations, fit, partners, price, obligations, spend and cross-sell."""
+import json
+from datetime import date
+from pathlib import Path
+
+from bid import execution, ledger, market, matrix, offer, watch
+from bid.pliego import check, extract
+
+ROOT = Path(__file__).parent.parent
+HOY = date(2026, 12, 10)
+
+
+def seg(name):
+    d = ROOT / "segments" / name
+    p = extract(next((d / "pliegos").glob("*.md")))
+    return p, json.loads((d / "segmento.json").read_text()), json.loads((d / "empresa/evidencias.json").read_text())
+
+
+AWARDS = json.loads((ROOT / "data/sample/adjudicaciones-muestra.json").read_text())
+
+
+def test_every_requirement_and_obligation_quotes_the_document():
+    for name in ("formacion", "limpieza", "tic"):
+        p, _, _ = seg(name)
+        assert p.requisitos and p.obligaciones and check(p)["aprobado"], name
+
+
+def test_a_made_up_requirement_is_rejected():
+    p, _, _ = seg("formacion")
+    fake = [{"id": "X1", "tipo": "volumen_negocio", "cita": "Volumen anual de negocios de 1.000.000 euros.", "pagina": 2,
+             "params": {"minimo": 1000000}}]
+    assert check(p, fake)["rechazados"][0]["motivo"] == "la cita no aparece en esa página"
+
+
+def test_a_number_not_in_the_quote_is_rejected():
+    p, _, _ = seg("formacion")
+    r = p.requisitos[0].as_dict()
+    r["params"] = {"minimo": 999999}
+    assert "no está en la cita" in check(p, [r])["rechazados"][0]["motivo"]
+
+
+def test_extracts_the_clauses_that_cost_money():
+    p, _, _ = seg("limpieza")
+    assert p.presupuesto == 640000 and p.garantia_pct == 5 and p.baja_pts == 15
+    assert next(o for o in p.obligaciones if o["tipo"] == "subrogacion")["params"]["trabajadores"] == 14
+    assert {x["pct"] for x in p.penalidades} == {0.5, 1.0}
+
+
+def test_fit_decisions_match_the_tree():
+    decisions = {n: matrix.matriz(*seg(n)[:1], seg(n)[2], seg(n)[1], HOY)["decision"] for n in ("formacion", "limpieza", "tic")}
+    assert decisions == {"formacion": "Go con condiciones", "limpieza": "No-go", "tic": "Go"}
+
+
+def test_no_go_records_its_reason():
+    p, s, e = seg("limpieza")
+    m = matrix.matriz(p, e, s, HOY)
+    assert "ISO 14001" in m["motivos"][0]
+
+
+def test_partners_cover_the_missing_solvency_with_proof():
+    p, s, e = seg("formacion")
+    m = matrix.matriz(p, e, s, HOY)
+    gaps = [f for f in m["filas"] if not f["cumple"] and f["tipo"] == "contratos_similares"]
+    found = market.socios(AWARDS, s["cpv"], gaps, HOY.year)
+    assert found and all(len(x["pruebas"]) >= 2 for x in found)
+    assert all(any(a["expediente"] == e and a["importe_adjudicado"] >= 50000 for a in AWARDS) for x in found for e in x["pruebas"])
+
+
+def test_competition_radar_sorts_by_fewest_offers():
+    c = market.competencia(AWARDS, ["805"])
+    medias = [o["ofertas_media"] for o in c["organos"]]
+    assert medias == sorted(medias) and c["contratos"] == 16
+
+
+def test_cost_build_up_flags_a_contract_that_loses_money():
+    p, s, _ = seg("limpieza")
+    e = execution.escandallo(p, s["escandallo"])
+    assert not e["rentable"] and e["precio_minimo"] - e["presupuesto"] == 170000
+
+
+def test_price_score_and_abnormally_low_risk():
+    p, _, _ = seg("formacion")
+    rows = offer.escenarios(p, [10, 25], 12.0, 15.0)
+    assert rows[0]["puntos"] < rows[0]["puntos_max"] and not rows[0]["riesgo_baja_anormal"]
+    assert rows[1]["riesgo_baja_anormal"]
+
+
+def test_obligations_register_exposure_and_overdue_evidence():
+    p, _, _ = seg("formacion")
+    ev = json.loads((ROOT / "segments/formacion/ejecucion/evidencias.json").read_text())
+    r = execution.registro(p, 132000, 5, 12, ev, date(2027, 6, 10))
+    o1 = next(f for f in r["filas"] if f["id"] == "O1")
+    assert o1["exposicion_max"] == 6600 and o1["vencidas"] == 1 and r["en_riesgo"] == 1320 + 3960
+
+
+def test_spend_ledger_blocks_what_cannot_be_justified():
+    s = json.loads((ROOT / "segments/formacion/segmento.json").read_text())
+    c = json.loads((ROOT / "segments/formacion/ejecucion/contrato.json").read_text())
+    r = ledger.revisar(ledger.cargar(ROOT / "segments/formacion/ejecucion/gastos.csv"), c, s["gasto"])
+    avisos = {a for linea in r["lineas"] for a in linea["avisos"]}
+    assert {"categoría no elegible", "falta justificante pago"} <= avisos and not r["lista"]
+    assert any("tope del 10%" in a for cat in r["categorias"] for a in cat["avisos"])
+
+
+def test_training_demand_is_found_in_other_sectors():
+    p, _, _ = seg("limpieza")
+    vc = execution.venta_cruzada(p, 500000)
+    assert {v["tipo"] for v in vc} == {"criterio puntuable", "obligación"}
+
+
+def test_watch_matches_by_cpv_and_description():
+    t = watch.parse_atom((ROOT / "data/sample/placsp-muestra.atom").read_text())
+    _, s, e = seg("formacion")
+    assert [x["id"] for x in watch.match(t, s)] == ["FOR-2027-014", "FOR-2027-019"]
+    assert watch.afinidad(t, e["descripcion"], s)[0]["por_cpv"]

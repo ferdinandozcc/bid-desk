@@ -1,0 +1,32 @@
+{
+ "content": [
+  {
+   "numeroConvocatoria": "900001",
+   "descripcion": "Ayudas para acciones de formación profesional para el empleo dirigidas a personas desempleadas (ficticia)",
+   "nivel1": "AUTONOMICA",
+   "nivel2": "Comunidad ficticia",
+   "fechaRecepcion": "2026-12-04"
+  },
+  {
+   "numeroConvocatoria": "900002",
+   "descripcion": "Subvenciones para la contratación de jóvenes (ficticia)",
+   "nivel1": "ESTADO",
+   "nivel2": "Ministerio ficticio",
+   "fechaRecepcion": "2026-12-03"
+  },
+  {
+   "numeroConvocatoria": "900003",
+   "descripcion": "Programa de cualificación y empleo en competencias digitales (ficticia)",
+   "nivel1": "LOCAL",
+   "nivel2": "Ayuntamiento ficticio",
+   "fechaRecepcion": "2026-12-02"
+  },
+  {
+   "numeroConvocatoria": "900004",
+   "descripcion": "Ayudas a la eficiencia energética en edificios (ficticia)",
+   "nivel1": "AUTONOMICA",
+   "nivel2": "Comunidad ficticia",
+   "fechaRecepcion": "2026-12-01"
+  }
+ ]
+}

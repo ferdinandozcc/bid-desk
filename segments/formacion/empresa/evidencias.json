@@ -1,0 +1,44 @@
+{
+ "empresa": "Campus Delta SL (ficticia)",
+ "volumen_negocio": {
+  "2023": 410000,
+  "2024": 520000,
+  "2025": 610000
+ },
+ "certificados": [
+  "ISO 9001",
+  "ISO 27001"
+ ],
+ "acreditaciones": [
+  "registro de entidades de formación del SEPE"
+ ],
+ "clasificaciones": [],
+ "contratos": [
+  {
+   "objeto": "Formación en competencias digitales para personas desempleadas",
+   "importe": 68000,
+   "anio": 2024
+  },
+  {
+   "objeto": "Itinerario de formación en atención sociosanitaria",
+   "importe": 45000,
+   "anio": 2025
+  },
+  {
+   "objeto": "Cursos de idiomas para personal municipal",
+   "importe": 22000,
+   "anio": 2023
+  }
+ ],
+ "personal": [
+  {
+   "rol": "coordinador",
+   "anios": 6
+  },
+  {
+   "rol": "tutor",
+   "anios": 4
+  }
+ ],
+ "descripcion": "Centro de formación para el empleo: formación digital, sociosanitaria e idiomas para personas desempleadas y personal público, presencial y online."
+}

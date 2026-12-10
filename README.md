@@ -1,0 +1,216 @@
+# bid-desk
+
+**Licitaciones y subvenciones con agentes, carpetas y skills.** Busca las oportunidades, lee las reglas citando cada frase, dice si encajan, calcula la oferta y, después de ganar, sigue cada obligación y cada euro.
+
+**[Demo en vivo](https://ferdinandozcc.github.io/bid-desk/)** · datos ficticios · sin instalar nada
+
+Este repositorio es un caso de negocio con su prueba de concepto: investigación, datos, apuestas, árbol de decisión, riesgos y un producto que funciona.
+
+*In English:* a business case and working MVP for an AI-assisted public tender desk. It covers what the market already does, and competes on two things the market leaves open: winning with a partner when you lack the solvency, and not losing money after you win.
+
+---
+
+## En una página
+
+1. **El mercado es grande y está poco disputado.** En España se publicaron 206.242 licitaciones en 2024, por 113.091 M€ sin impuestos, con una media de 2,94 licitadores.<sup>[1]</sup>
+2. **El importe está muy concentrado.** El 0,2% de las 59.745 empresas adjudicatarias se llevó el 53% del importe en 2025.<sup>[2]</sup> Para una pyme, la solvencia es la barrera.
+3. **Buscar y leer pliegos con IA ya es un producto común.** Hay herramientas desde 49 € al mes.<sup>[4]</sup> bid-desk cubre todo eso, pero no compite ahí.
+4. **bid-desk compite en los dos extremos.** Primero, socios de solvencia: cuando falta un requisito, propone quién lo tiene y con qué contratos lo prueba. Segundo, la ejecución trazable: las obligaciones del contrato, las evidencias, las penalidades y la justificación de cada euro.
+5. **Además abre dos negocios nuevos.** Uno es vender formación dentro de las licitaciones de otros sectores. El otro es un radar de órganos donde casi nadie compite.
+6. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
+
+---
+
+## 1. El problema, con datos
+
+| Dato | Valor | Qué significa |
+|---|---|---|
+| Licitaciones publicadas en 2024 | 206.242, por 113.091 M€<sup>[1]</sup> | Hay volumen de sobra en casi cualquier sector |
+| Importe licitado en 2025 | 143.921,76 M€, un 27,81% más que en 2024<sup>[3]</sup> | El mercado crece |
+| Licitadores por procedimiento | Media de 2,94 y mediana de 2<sup>[1]</sup> | Presentarse bien ya es media victoria |
+| Concentración | El 0,2% de las empresas se lleva el 53% del importe<sup>[2]</sup> | La pyme pierde por solvencia y por capacidad de preparar ofertas |
+| Crédito de formación usado por las empresas en 2024 | 644,6 M€, el 53% del asignado<sup>[5]</sup> | Unos 572 M€ quedaron sin usar *(estimación propia a partir de ese dato)* |
+
+---
+
+## 2. Qué hace ya el mercado
+
+| Herramienta | Qué ofrece | Señal |
+|---|---|---|
+| LicitaIA | Análisis de pliegos con IA, DEUC y oferta técnica<sup>[4]</sup> | Plan Pro a 49 €/mes |
+| LICAI (Eivor) | Búsqueda en más de 140 fuentes, análisis de pliegos y documentación completa de la oferta<sup>[6]</sup> | Se presenta como líder en España |
+| Licitra | Alertas por CPV y territorio, análisis competitivo y baja recomendada<sup>[7]</sup> | Pymes de sectores técnicos |
+| SOPHIA | Encaje por IA a partir de la descripción de la empresa<sup>[8]</sup> | España |
+| Cobrief | Requisitos, plazos y criterios con cada afirmación enlazada a su fuente<sup>[9]</sup> | Nórdicos y Europa |
+| Altura | Agentes de IA autónomos para preparar ofertas, 8 M€ en Serie A<sup>[10]</sup> | Europa, bien financiada |
+
+**Conclusión.** Lo que se repite en todos es buscar, leer, citar, decidir y redactar. Eso es lo mínimo exigible. bid-desk lo cubre entero (sección 8) y no basa en ello su diferencia.
+
+---
+
+## 3. Dónde competimos
+
+```mermaid
+flowchart LR
+  A[Vigilar] --> B[Leer el pliego] --> C[Encaje y go/no-go] --> D[Precio y memoria] --> E[Presentar] --> F[Ejecutar] --> G[Justificar]
+  C -. falta solvencia .-> S[★ Socios de solvencia]
+  F --> O[★ Obligaciones y penalidades]
+  G --> T[★ Trazabilidad del gasto]
+  B -. pliegos de otros sectores .-> X[★ Formación dentro de otras licitaciones]
+  A -. adjudicaciones .-> R[★ Radar de poca competencia]
+  classDef dif fill:#fff6dd,stroke:#f2c14e,color:#5c4300;
+  class S,O,T,X,R dif;
+```
+
+| | Qué es | Por qué gana |
+|---|---|---|
+| **★ Socios de solvencia** | Cuando falta un requisito de solvencia, busca en las adjudicaciones públicas quién lo cumple y con qué contratos lo prueba | El resto de herramientas se quedan en el no. Cada cliente nuevo es un socio posible para los demás, así que el producto mejora con cada alta |
+| **★ Ejecución trazable** | Cada cláusula se convierte en una obligación con su evidencia, su frecuencia y la penalidad que arriesga. Cada gasto se liga a una partida y a un requisito | Es la parte que nadie automatiza y la que más dinero hace perder. Una empresa que lleva años justificando formación ante FUNDAE y el SEPE ya domina esta disciplina |
+| **★ Formación dentro de otras licitaciones** | Detecta en pliegos de limpieza, software u obras la formación que se puntúa o se exige | Convierte cada licitación de otro sector en un cliente posible para una empresa de formación, con la necesidad y el plazo ya definidos |
+| **★ Radar de poca competencia** | Ordena órganos de contratación por ofertas recibidas de media | Con una mediana de 2 licitadores, elegir dónde competir pesa tanto como cómo hacerlo |
+
+---
+
+## 4. Cómo decide la herramienta
+
+```mermaid
+flowchart TD
+  P[Pliego nuevo] --> Q{¿Cada requisito tiene cita literal?}
+  Q -- no --> X[Se rechaza el requisito]
+  Q -- sí --> S{¿Cumplimos la solvencia?}
+  S -- sí --> E{¿Coste mínimo por debajo del presupuesto?}
+  S -- no --> T{¿Se cierra la brecha antes del plazo?}
+  T -- sí --> C[Go con condiciones: coste y responsable]
+  T -- no --> U{¿Hay un socio que la tenga?}
+  U -- sí --> V[Go en UTE o integrando su solvencia]
+  U -- no --> N[No-go registrado con su motivo]
+  C --> E
+  V --> E
+  E -- no --> N2[No-go: ganar sería perder dinero]
+  E -- sí --> B{¿Se puede bajar tanto como la baja media histórica?}
+  B -- sí --> G[Go]
+  B -- no --> GT[Go solo si se gana por la parte técnica]
+```
+
+Las tres decisiones de la demo salen de este árbol.
+- **Formación:** go con condiciones, porque falta un contrato similar y hay cinco socios posibles.
+- **Limpieza:** no-go. Falta la ISO 14001 y no da tiempo a conseguirla. Además, la subrogación de 14 trabajadores hace que el coste mínimo supere en 170.000 € el presupuesto.
+- **Software:** go solo por técnica. Sin perder dinero se puede bajar un 5,5%, y la baja media del sector es del 14,8%.
+
+---
+
+## 5. Apuestas e hipótesis
+
+Cada apuesta tiene una forma barata de probarla y un criterio para pararla.
+
+| Apuesta | Hipótesis | Cómo se prueba | Sigue si | Se para si |
+|---|---|---|---|---|
+| ★ Socios de solvencia | Las pymes aceptan ir en UTE si se les da el socio con pruebas | Ofrecerlo en 5 no-go reales del propio sector | 1 UTE iniciada en 4 semanas | Nadie contacta a ningún socio propuesto |
+| ★ Ejecución trazable | Una empresa paga por no perder penalidades y justificar sin sustos | 1 contrato vivo con su registro de obligaciones | 0 penalidades por obligaciones registradas en 3 meses | El registro no se actualiza sin que alguien lo persiga |
+| ★ Formación en otras licitaciones | Quien licita en otro sector compra la formación que el pliego pide | Contactar a los adjudicatarios de 10 pliegos con formación obligatoria | 2 propuestas aceptadas | Ningún adjudicatario lo ve como un problema que pagar |
+| ★ Radar de poca competencia | Licitar donde compiten pocos sube la tasa de éxito | Comparar la tasa de éxito en órganos señalados y en el resto durante un trimestre | Más éxito en los señalados | Sin diferencia |
+| Crédito de formación sin usar *(sin construir)* | Las empresas con crédito sin usar responden a un aviso con su importe estimado | Una página que estima el crédito con los datos públicos de la empresa | Un 5% de contactos pide propuesta | Menos del 1% |
+| Financiación de contratos *(sin construir)* | Un contrato con ejecución trazable consigue avales y anticipos más baratos | Hablar con 3 entidades financieras con el registro de un contrato real | Una entidad ofrece mejores condiciones | Ninguna valora la trazabilidad |
+| Encaje semántico con embeddings *(sin construir)* | Encuentra más licitaciones útiles que el CPV y las palabras clave | Comparar con la versión actual sobre un mes de feed real | Un 20% más de licitaciones relevantes | Menos de un 5% |
+
+---
+
+## 6. Despliegue
+
+```mermaid
+gantt
+  dateFormat YYYY-MM-DD
+  title Aprender rápido, parar pronto
+  section Fase 0 · PoC interno
+  10 pliegos reales del propio sector     :a1, 2027-01-11, 14d
+  section Fase 1 · MVP con 2 clientes de otro sector
+  Carpeta nueva por cliente, socios con datos reales :a2, after a1, 28d
+  section Fase 2 · Ejecución trazable de pago
+  Contrato vivo, obligaciones y justificación :a3, after a2, 90d
+```
+
+| Fase | Pasa si | Se para si |
+|---|---|---|
+| 0. PoC interno, 2 semanas | 10 pliegos, 0 requisitos sin cita, la mitad del tiempo por pliego | Hay que corregir a mano más de 1 de cada 5 requisitos |
+| 1. MVP, 4 semanas | Una carpeta nueva en menos de 2 días y al menos 1 UTE iniciada | Cada sector nuevo pide cambiar el motor |
+| 2. De pago, 3 meses | 3 clientes de pago y 0 penalidades por obligaciones registradas | Los clientes solo usan la parte de búsqueda |
+
+---
+
+## 7. Dependencias y riesgos
+
+| Riesgo o dependencia | Impacto | Mitigación |
+|---|---|---|
+| Los pliegos reales llegan en PDF escaneado y con formatos muy distintos | Alto | Un agente lee el PDF, y el mismo control de citas rechaza lo que no esté en el texto |
+| La API de la BDNS y el feed de la Plataforma cambian o se caen | Medio | Los dos se leen sin depender de su versión, y la página se construye igual con la última muestra |
+| Las reglas legales son más finas que las del PoC (integración de solvencia, baja anormal, topes de gasto) | Alto | Cada regla está en la carpeta del sector, a la vista, y la validación jurídica es parte de la fase 0 |
+| Los supuestos de precio están mal calibrados | Medio | Se calibran con las adjudicaciones del sector y se muestran como supuestos, nunca como datos |
+| Un socio propuesto es competidor directo | Medio | El socio es una sugerencia; el acuerdo siempre es humano |
+| Datos de clientes y alumnado | Alto | Nada personal sale hacia un modelo; las evidencias se guardan en la carpeta del cliente |
+
+---
+
+## 8. Qué funciona hoy
+
+| Paso | Qué hace | Dónde | Estado |
+|---|---|---|---|
+| Vigilar | Feed de la Plataforma por CPV y por afinidad con la descripción; convocatorias de la BDNS por palabras clave | [`bid/watch.py`](bid/watch.py) | Funciona con muestra; en vivo desde la Action |
+| Leer el pliego | Requisitos, criterios, presupuesto, plazo, garantía, pago, subrogación, obligaciones y penalidades, cada uno con su cita | [`bid/pliego.py`](bid/pliego.py) | Funciona; control de citas en CI |
+| Lectura con agente | Un modelo propone los requisitos y el código decide cuáles acepta | [`bid/agent.py`](bid/agent.py) | Opcional, necesita clave |
+| Encaje | Matriz de cumplimiento, brechas con días y coste, y go, go con condiciones o no-go | [`bid/matrix.py`](bid/matrix.py) | Funciona |
+| ★ Socios | Empresas que cubren la brecha, con los contratos que lo prueban | [`bid/market.py`](bid/market.py) | Funciona con muestra |
+| ★ Radar | Ofertas recibidas y baja media por órgano | [`bid/market.py`](bid/market.py) | Funciona con muestra |
+| Precio | Escandallo, precio mínimo, puntos por baja, umbral de baja anormal calibrado con adjudicaciones | [`bid/offer.py`](bid/offer.py), [`bid/execution.py`](bid/execution.py) | Funciona |
+| Memoria | Índice por criterio con páginas en proporción a sus puntos | [`bid/offer.py`](bid/offer.py) | Funciona |
+| Presentar | Borrador del DEUC con lo acreditado y control formal antes de presentar | [`bid/execution.py`](bid/execution.py) | Funciona |
+| ★ Ejecución | Registro de obligaciones con evidencias, vencimientos y exposición a penalidades | [`bid/execution.py`](bid/execution.py) | Funciona |
+| ★ Gasto | Cada gasto contra partidas, periodo, documentos, requisito y topes | [`bid/ledger.py`](bid/ledger.py) | Funciona |
+| ★ Formación en otras licitaciones | Formación puntuable u obligatoria en pliegos de otros sectores, con las horas | [`bid/execution.py`](bid/execution.py) | Funciona |
+
+---
+
+## 9. Carpetas y skills: cómo se vende a otro sector
+
+```
+segments/
+  formacion/   segmento.json · empresa/evidencias.json · pliegos/ · ejecucion/
+  limpieza/    segmento.json · empresa/evidencias.json · pliegos/
+  tic/         segmento.json · empresa/evidencias.json · pliegos/
+.claude/skills/
+  leer-pliego/ · matriz-cumplimiento/ · justificacion-gasto/ · nuevo-sector/
+```
+
+- **Un sector o un cliente es una carpeta.** Lleva sus CPV, sus brechas típicas con coste y plazo, su modelo de costes y sus reglas de gasto. El motor no cambia.
+- **Las skills son el procedimiento.** Explican a un agente de IA cómo leer un pliego real, montar la matriz y revisar la justificación, siempre pasando por el control de citas.
+- **El agente lee y redacta. Las cifras, los umbrales y las decisiones salen de código.**
+
+---
+
+## 10. Ejecutarlo
+
+```bash
+pip install -e ".[dev]"
+python build.py              # reconstruye data/build.json y docs/index.html con la muestra
+BID_LIVE=1 python build.py   # feed real de la Plataforma y de la BDNS, si son accesibles
+python -m pytest             # tests del motor
+```
+
+La Action diaria [`watch.yml`](.github/workflows/watch.yml) lee las fuentes en vivo y deja el resultado en el resumen del job.
+
+---
+
+## Fuentes
+
+1. OIReScon, Informe Anual de Supervisión 2025, cifras de 2024: [resumen ejecutivo](https://www.hacienda.gob.es/rsc/oirescon/informe-anual-supervision-2025/ias2025-resumen-ejecutivo-es.pdf) y [conclusiones](https://www.hacienda.gob.es/rsc/oirescon/informe-anual-supervision-2025/ias2025-conclusiones-recomendaciones.pdf). Importe de 2024 citado en [El Periódico](https://www.elperiodico.digital/economia/alertas-licitaciones-publicas-pymes-licitacionix-533810.html).
+2. Datos de Licitaciones.io citados en [Demócrata](https://www.democrata.es/economia/iberdrola-encabeza-la-contratacion-publica-en-espana-en-2025-con-6-629-millones-adjudicados/).
+3. OIReScon, [Infocifras del cuarto trimestre de 2025](https://www.hacienda.gob.es/rsc/oirescon/infocifras/infocifras-4t-2025.pdf), citado en [AlertaLicita](https://alertalicita.com/es/ano-2025-licitaciones-en-cifras/).
+4. [LicitaIA](https://licitaia.org/buscar), planes y precios.
+5. FUNDAE, [Balance de situación 2024](https://www.fundae.es/docs/default-source/publicaciones-y-evaluaciones/informes-y-balances/balance-de-situación-2024-(1).pdf).
+6. [LICAI, de Eivor Systems](https://eivor.es/en/digital-solutions/licai/).
+7. [Licitra](https://licitra.es/).
+8. [SOPHIA](https://www.sophia-anphis.es/).
+9. Cobrief, ficha en [SourceForge](https://sourceforge.net/software/product/Deepbloo/).
+10. [Tech.eu sobre Altura](https://tech.eu/2025/06/09/altura-raises-eur8m-for-ai-powered-bid-management-platform/).
+11. Datos abiertos: [licitaciones de la Plataforma de Contratación](https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/licitaciones_plataforma_contratacion.aspx) y [Base de Datos Nacional de Subvenciones](https://datos.gob.es/es/catalogo/e05250001-base-de-datos-nacional-de-subvenciones).
+
+*Las empresas, los pliegos, los importes y las adjudicaciones de la demo son ficticios. Las fuentes en vivo son públicas.*

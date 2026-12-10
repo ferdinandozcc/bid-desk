@@ -1,0 +1,54 @@
+{
+ "nombre": "Servicios TIC",
+ "descripcion": "Empresas de software y servicios informáticos para la administración.",
+ "cpv": [
+  "72"
+ ],
+ "palabras_bdns": [],
+ "brechas": {
+  "certificado": {
+   "Esquema Nacional de Seguridad, categoría media": {
+    "dias": 150,
+    "coste": 15000
+   },
+   "ISO 27001": {
+    "dias": 180,
+    "coste": 18000
+   }
+  },
+  "contratos_similares": {
+   "alternativa": "Integrar la solvencia con medios externos o ir en UTE"
+  },
+  "volumen_negocio": {
+   "alternativa": "Integrar la solvencia con medios externos o ir en UTE"
+  },
+  "personal": {
+   "dias": 30,
+   "coste": 0,
+   "alternativa": "Incorporar o subcontratar el perfil antes de presentar"
+  }
+ },
+ "gasto": null,
+ "escandallo": {
+  "costes": [
+   {
+    "concepto": "Jefe de proyecto a media jornada, meses",
+    "cantidad": 24,
+    "unitario": 2750
+   },
+   {
+    "concepto": "Dos desarrolladores, meses",
+    "cantidad": 24,
+    "unitario": 7800
+   },
+   {
+    "concepto": "Soporte de guardia, meses",
+    "cantidad": 24,
+    "unitario": 900
+   }
+  ],
+  "gastos_generales_pct": 10,
+  "beneficio_pct": 10
+ },
+ "nota_escandallo": "Costes unitarios ilustrativos: cada empresa pone los suyos en su carpeta."
+}

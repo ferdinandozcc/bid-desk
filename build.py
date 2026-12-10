@@ -1,0 +1,127 @@
+"""Rebuild everything from the folders, from watching the sources to justifying the spend.
+
+  python build.py                 # sample data in data/sample, no network
+  BID_LIVE=1 python build.py      # live PLACSP feed and BDNS, falls back to the samples if unreachable
+
+Writes data/build.json and docs/index.html. Exits 1 if any extracted requirement or obligation fails the
+citation check.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import date
+from pathlib import Path
+
+from bid import execution, ledger, market, matrix, offer, watch
+from bid.pliego import check, extract
+
+HOY = date.fromisoformat(os.getenv("BID_HOY", "2026-12-10"))
+ROOT = Path(__file__).parent
+BDNS_URL = os.getenv("BDNS_URL", "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda?page=0&pageSize=50")
+
+
+def _json(p: Path):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def sources() -> tuple[list[dict], list[dict], list[dict], dict]:
+    origen = {"licitaciones": "muestra ficticia en formato PLACSP", "subvenciones": "muestra ficticia en formato BDNS",
+              "adjudicaciones": "muestra ficticia con la forma de los resultados de la PLACSP"}
+    tenders = watch.parse_atom((ROOT / "data/sample/placsp-muestra.atom").read_text(encoding="utf-8"))
+    calls = watch.parse_bdns(_json(ROOT / "data/sample/bdns-muestra.json"))
+    awards = _json(ROOT / "data/sample/adjudicaciones-muestra.json")
+    if os.getenv("BID_LIVE"):
+        try:
+            tenders = watch.parse_atom(watch.fetch(watch.PLACSP_URL))
+            origen["licitaciones"] = f"PLACSP en vivo, {HOY.isoformat()}"
+        except Exception as e:  # the page must still build when a source is down
+            origen["licitaciones"] += f" (PLACSP no disponible: {type(e).__name__})"
+        try:
+            calls = watch.parse_bdns(watch.fetch_json(BDNS_URL))
+            origen["subvenciones"] = f"BDNS en vivo, {HOY.isoformat()}"
+        except Exception as e:
+            origen["subvenciones"] += f" (BDNS no disponible: {type(e).__name__})"
+    return tenders, calls, awards, origen
+
+
+def pliego_view(p, emp: dict, seg: dict, awards: list[dict], segname: str, ejec: dict | None) -> dict:
+    mat = matrix.matriz(p, emp, seg, HOY)
+    comp = market.competencia(awards, seg["cpv"])
+    media, rival = comp["baja_media"], comp["baja_p75"]
+    gaps = [f for f in mat["filas"] if not f["cumple"] and f["tipo"] in ("contratos_similares", "volumen_negocio")]
+    esc = execution.escandallo(p, seg["escandallo"])
+    precio_ref = (p.presupuesto or 0) * (1 - media / 100)
+    meses = int(seg.get("meses_contrato", 24)) if not ejec else ejec["meses"]
+    reg = execution.registro(p, ejec["importe_adjudicado"] if ejec else precio_ref, meses,
+                             ejec["acciones"] if ejec else 12, ejec.get("_evid") if ejec else None,
+                             date.fromisoformat(ejec["hoy_ejecucion"]) if ejec else None)
+    vc = execution.venta_cruzada(p, precio_ref) if segname != "formacion" else []
+    sub = next((o for o in p.obligaciones if o["tipo"] == "subrogacion"), None)
+    for v in vc:
+        if v.get("horas") and sub:
+            v["horas_totales"] = v["horas"] * sub["params"]["trabajadores"] * max(1, meses // 12)
+    if mat["decision"] == "No-go":
+        final = {"decision": "No-go", "por": "solvencia" + ("" if esc["rentable"] else
+                 ", y además el coste mínimo supera el presupuesto")}
+    elif not esc["rentable"]:
+        final = {"decision": "No-go", "por": "precio: el coste mínimo supera el presupuesto"}
+    elif esc["baja_maxima_sin_perder_pct"] < media:
+        final = {"decision": "Go solo por técnica",
+                 "por": f"solo puedes bajar un {esc['baja_maxima_sin_perder_pct']}% sin perder dinero y la baja media histórica es del {media}%"}
+    else:
+        final = {"decision": mat["decision"], "por": "solvencia y precio viables"}
+    return {
+        "decision_final": final,
+        "expediente": p.expediente, "presupuesto": p.presupuesto, "plazo": p.plazo,
+        "requisitos": [r.as_dict() for r in p.requisitos], "criterios": p.criterios, "obligaciones": p.obligaciones,
+        "penalidades": p.penalidades, "garantia_pct": p.garantia_pct, "pago": p.pago, "control_citas": check(p),
+        "matriz": mat, "socios": market.socios(awards, seg["cpv"], gaps, HOY.year), "brechas_socio": gaps,
+        "precio": offer.escenarios(p, [5, 10, 15, 20, 25], media, rival),
+        "supuestos_precio": {"baja media histórica (%)": media, "baja del percentil 75 (%)": rival,
+                             "contratos en la muestra": comp["contratos"]},
+        "baja_pts": p.baja_pts, "memoria": offer.memoria(p), "escandallo": esc, "registro": reg,
+        "venta_cruzada": vc, "presentacion": execution.presentacion(p, emp, mat),
+        "deuc": [{"apartado": "Parte IV, criterios de selección", "requisito": f["cita"], "declaracion": f["detalle"]}
+                 for f in mat["filas"] if f["cumple"]]}
+
+
+def main() -> int:
+    tenders, calls, awards, origen = sources()
+    out: dict = {"hoy": HOY.isoformat(), "origen": origen, "segmentos": {}}
+    failed = False
+    for d in sorted((ROOT / "segments").iterdir()):
+        seg, emp = _json(d / "segmento.json"), _json(d / "empresa/evidencias.json")
+        ejec = None
+        if (d / "ejecucion/contrato.json").exists():
+            ejec = _json(d / "ejecucion/contrato.json")
+            if (d / "ejecucion/evidencias.json").exists():
+                ejec["_evid"] = _json(d / "ejecucion/evidencias.json")
+        entry: dict = {"segmento": seg, "empresa": emp["empresa"], "descripcion": emp.get("descripcion", ""),
+                       "licitaciones": watch.afinidad(tenders, emp.get("descripcion", ""), seg)[:6],
+                       "subvenciones": watch.match_bdns(calls, seg), "competencia": market.competencia(awards, seg["cpv"]),
+                       "pliegos": []}
+        for f in sorted((d / "pliegos").glob("*.md")):
+            p = extract(f)
+            mine = ejec if ejec and ejec["expediente"] == p.expediente else None
+            view = pliego_view(p, emp, seg, awards, d.name, mine)
+            failed |= not view["control_citas"]["aprobado"]
+            entry["pliegos"].append(view)
+        if seg.get("gasto") and (d / "ejecucion/gastos.csv").exists() and ejec:
+            entry["gasto"] = {"contrato": {k: v for k, v in ejec.items() if k != "_evid"},
+                              **ledger.revisar(ledger.cargar(d / "ejecucion/gastos.csv"), ejec, seg["gasto"])}
+        out["segmentos"][d.name] = entry
+    (ROOT / "data").mkdir(exist_ok=True)
+    (ROOT / "data/build.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    html = (ROOT / "bid/dashboard.html").read_text(encoding="utf-8")
+    (ROOT / "docs/index.html").write_text(html.replace("/*DATA*/null", json.dumps(out, ensure_ascii=False, default=str)),
+                                          encoding="utf-8")
+    for k, s in out["segmentos"].items():
+        print(k, [(p["expediente"], p["matriz"]["decision"], p["escandallo"]["rentable"], len(p["socios"]),
+                   p["control_citas"]["aprobado"]) for p in s["pliegos"]])
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

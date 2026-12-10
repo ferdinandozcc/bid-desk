@@ -1,0 +1,25 @@
+# Daily: read the live public sources and report what matches each sector folder.
+name: Watch
+on:
+  schedule:
+    - cron: "23 6 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - name: Live build
+        run: BID_LIVE=1 BID_HOY=$(date -u +%F) python build.py | tee build.log
+      - name: Summary
+        if: always()
+        run: python summary.py >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: build, path: data/build.json }

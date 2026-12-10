@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bid-desk · licitaciones y subvenciones con agentes, carpetas y skills</title>
+<style>
+:root{--ink:#1c2333;--muted:#5d6577;--line:#e3e6ee;--bg:#f5f6fa;--card:#fff;--blue:#2f5fb3;--blue-l:#e9f0fb;--green:#1f8a5b;--green-l:#e5f4ec;--amber:#b7791f;--amber-l:#fdf3e1;--red:#c0392b;--red-l:#fbe9e7;--grey-l:#eef0f4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.5;color:var(--ink);background:var(--bg)}
+header{background:#18223a;color:#fff;padding:22px 28px 0}
+.hwrap,main{max-width:1180px;margin:0 auto}
+main{padding:22px 28px 40px}
+h1{font-size:22px;margin:0}.sub{color:#b9c3d8;font-size:13.5px;margin-top:4px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:0}
+nav{display:flex;gap:4px;margin-top:18px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#b9c3d8;font:inherit;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+h2{font-size:17px;margin:0 0 4px}h3{font-size:14px;margin:14px 0 6px}
+.lead{color:var(--muted);margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
+.g{background:var(--green-l);color:var(--green)}.a{background:var(--amber-l);color:var(--amber)}.r{background:var(--red-l);color:var(--red)}.b{background:var(--blue-l);color:var(--blue)}.x{background:var(--grey-l);color:var(--muted)}
+.note{background:var(--blue-l);border-radius:10px;padding:10px 14px;font-size:13px;color:#29426e;margin-bottom:16px}
+.small{font-size:12.5px;color:var(--muted)}
+.cita{font-size:12.5px;color:#3b4252;background:#f7f8fb;border-left:3px solid var(--blue);padding:4px 8px;border-radius:4px;margin-top:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;background:#fff;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}.seg button.on{background:var(--blue);color:#fff}
+.hide{display:none}
+code{background:var(--grey-l);padding:1px 5px;border-radius:4px;font-size:12.5px}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 30px;color:var(--muted);font-size:12.5px}footer a{color:var(--blue)}
+.star{color:#f2c14e}nav button.dif{color:#f2c14e}nav button.dif.on{color:var(--ink);box-shadow:inset 0 -3px 0 #f2c14e}
+.badge{display:inline-block;background:#fff6dd;color:#8a6100;border:1px solid #f2c14e;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:20px;margin-left:6px;vertical-align:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.kpi .v{font-size:24px;font-weight:700}.kpi .l{font-size:12.5px;color:var(--muted)}
+.bets{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.bet{background:#fff;border:1px solid var(--line);border-left:4px solid #f2c14e;border-radius:12px;padding:14px 16px}.bet.base{border-left-color:#b9c3d8}.bet h3{margin:0 0 6px}
+sup{font-size:10px;color:var(--blue)}
+@media(max-width:900px){.kpis,.bets{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+ <div class="top">
+  <div><h1>bid-desk</h1><div class="sub">Licitaciones y subvenciones con agentes, carpetas y skills: encontrarlas, leer las reglas con citas, ver si encajan, preparar la oferta y trazar cada euro tras la adjudicación</div></div>
+  <label class="sub">Sector (cada sector es una carpeta) <select id="segSel"></select></label>
+ </div>
+ <nav id="nav">
+  <button data-t="caso" class="on">El caso</button>
+  <button data-t="vigilar">1 Vigilar</button>
+  <button data-t="leer">2 Leer el pliego</button>
+  <button data-t="encaje">3 Encaje</button>
+  <button data-t="socios" class="dif">★ Socios de solvencia</button>
+  <button data-t="oferta">4 Precio</button>
+  <button data-t="presentar">5 Presentar</button>
+  <button data-t="obligaciones" class="dif">★ Ejecución y penalidades</button>
+  <button data-t="gasto" class="dif">★ Trazabilidad del gasto</button>
+  <button data-t="cruzada" class="dif">★ Formación dentro de otras licitaciones</button>
+  <button data-t="como">Cómo funciona</button>
+ </nav>
+</div></header>
+<main>
+<section id="caso">
+ <div class="kpis">
+  <div class="kpi"><div class="v">206.242</div><div class="l">licitaciones publicadas en España en 2024, por 113.091 M€ sin impuestos<sup>1</sup></div></div>
+  <div class="kpi"><div class="v">2,94</div><div class="l">licitadores de media por procedimiento; la mediana es 2<sup>1</sup></div></div>
+  <div class="kpi"><div class="v">0,2%</div><div class="l">de las 59.745 empresas adjudicatarias se llevó el 53% del importe en 2025<sup>2</sup></div></div>
+  <div class="kpi"><div class="v">53%</div><div class="l">del crédito de formación asignado a las empresas se usó en 2024: 644,6 M€<sup>3</sup></div></div>
+ </div>
+ <div class="card"><h2>La decisión</h2>
+  <p>Buscar licitaciones y analizar pliegos con IA ya lo venden varias empresas, algunas desde 49 € al mes<sup>4</sup>. Esa parte se cubre entera, pero no es donde se gana.</p>
+  <p><b>La apuesta está en los dos extremos que nadie cubre bien:</b> ganar con un socio cuando te falta solvencia, y no perder dinero después de ganar. Lo segundo es la disciplina de trazabilidad que una empresa de formación ya practica cada día ante FUNDAE y el SEPE.</p>
+ </div>
+ <div class="bets">
+  <div class="bet"><h3>★ Socios de solvencia <span class="badge">Diferencial</span></h3><p class="small">Cuando falta solvencia, la herramienta no dice solo "no". Busca en el historial público de adjudicaciones quién la tiene y propone la UTE. Cada cliente nuevo es un socio posible para los demás.</p></div>
+  <div class="bet"><h3>★ Ejecución trazable <span class="badge">Diferencial</span></h3><p class="small">Cada cláusula del pliego se convierte en una obligación con su evidencia y lo que cuesta incumplirla. Cada euro se liga a una partida y a un requisito antes de justificarlo.</p></div>
+  <div class="bet"><h3>★ Formación dentro de otras licitaciones <span class="badge">Nuevo negocio</span></h3><p class="small">Los pliegos de limpieza o de software puntúan u obligan a formar al personal. La herramienta detecta esa demanda y la convierte en venta para la línea de formación.</p></div>
+  <div class="bet"><h3>★ Radar de poca competencia <span class="badge">Nuevo</span></h3><p class="small">Con una mediana de 2 licitadores, elegir dónde competir pesa tanto como cómo. El radar señala órganos y sectores donde suele presentarse una sola empresa.</p></div>
+  <div class="bet base"><h3>Lo que ya hace el mercado, cubierto</h3><p class="small">Alertas por CPV y por descripción de la empresa, análisis de pliegos con citas, matriz de cumplimiento, go/no-go, baja recomendada con datos, escandallo de costes, índice de la memoria, DEUC y control antes de presentar.</p></div>
+  <div class="bet base"><h3>Apuestas sin construir aún</h3><p class="small">Captar empresas con crédito de formación sin usar, y financiación de contratos apoyada en la ejecución trazable. Están en el README con su experimento y su criterio para pararlas.</p></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Despliegue: aprender rápido y parar pronto</h2>
+  <table><thead><tr><th>Fase</th><th>Qué se prueba</th><th>Pasa si</th><th>Se para si</th></tr></thead><tbody>
+   <tr><td><b>0. PoC interno</b><div class="small">2 semanas</div></td><td>Leer pliegos reales del propio sector y decidir go/no-go</td><td>10 pliegos, 0 requisitos sin cita, la mitad del tiempo por pliego</td><td>Hay que corregir a mano más de 1 de cada 5 requisitos</td></tr>
+   <tr><td><b>1. MVP con 2 clientes de otro sector</b><div class="small">4 semanas</div></td><td>Carpeta nueva sin tocar el código; socios de solvencia con datos reales</td><td>Una carpeta nueva en menos de 2 días; al menos 1 UTE iniciada</td><td>Cada sector pide cambiar el motor</td></tr>
+   <tr><td><b>2. Ejecución trazable de pago</b><div class="small">3 meses</div></td><td>Obligaciones, evidencias y justificación en un contrato vivo</td><td>3 clientes de pago y 0 penalidades por obligaciones registradas</td><td>Los clientes solo usan la parte de búsqueda</td></tr>
+  </tbody></table>
+ </div>
+ <p class="small"><b>Fuentes.</b> <sup>1</sup> OIReScon, Informe Anual de Supervisión 2025, cifras de 2024. <sup>2</sup> Licitaciones.io citado en prensa, 2025. <sup>3</sup> FUNDAE, formación en las empresas 2024. <sup>4</sup> Precio público de LicitaIA. Detalle y enlaces en el README. Las empresas, pliegos e importes de la demo son ficticios.</p>
+</section>
+<section id="vigilar" class="hide">
+ <div class="note" id="origen"></div>
+ <div class="card"><h2>Licitaciones que encajan con el sector</h2><p class="lead">Del feed diario de la Plataforma de Contratación. Encajan por código CPV o por afinidad con la descripción de la empresa, que encuentra las que están en un CPV inesperado.</p><div id="lic"></div></div>
+ <div class="card"><h2>★ Radar de poca competencia <span class="badge">Nuevo</span></h2><p class="lead">Órganos de contratación del sector ordenados por ofertas recibidas de media, a partir de las adjudicaciones públicas.</p><div id="radar"></div></div>
+ <div class="card"><h2>Convocatorias de subvenciones</h2><p class="lead">Filtradas por palabras clave del sector desde la Base de Datos Nacional de Subvenciones.</p><div id="sub"></div></div>
+</section>
+<section id="leer" class="hide">
+ <div class="note">Cada requisito sale con la frase exacta del pliego y su página. Un control en código rechaza cualquier requisito cuya cita no esté literalmente en el documento o cuyos números no estén en la cita, lo haya extraído el código o un agente de IA.</div>
+ <div class="seg" id="plSeg"></div>
+ <div class="card"><h2 id="plTit"></h2><p class="lead" id="plMeta"></p><div id="req"></div><div id="chk" style="margin-top:10px"></div></div>
+ <div class="card"><h2>Cláusulas que cuestan dinero</h2><p class="lead">Garantía, forma de pago, subrogación de personal y penalidades, cada una con su cita.</p><div id="riesgo"></div></div>
+ <div class="card"><h2>Criterios de adjudicación</h2><p class="lead">Con su peso y si se puntúan de forma automática o por juicio de valor.</p><div id="crit"></div></div>
+</section>
+<section id="encaje" class="hide">
+ <div class="card"><h2 id="encTit"></h2><p class="lead" id="encLead"></p><div id="mat"></div></div>
+ <div class="card"><h2>Decisión</h2><div id="dec"></div></div>
+</section>
+<section id="socios" class="hide">
+ <div class="note">Cuando a la empresa le falta solvencia, el resto de herramientas se quedan en el no. Aquí se busca en las adjudicaciones públicas quién ya cumple ese requisito, con los contratos que lo prueban, para integrar su solvencia o ir en UTE. La decisión y el acuerdo siguen siendo humanos.</div>
+ <div class="card"><h2 id="socTit"></h2><p class="lead" id="socLead"></p><div id="soc"></div></div>
+</section>
+<section id="presentar" class="hide">
+ <div class="grid2">
+  <div class="card"><h2>Control antes de presentar</h2><p class="lead">Los puntos formales que más excluyen ofertas, comprobados con la carpeta de evidencias.</p><div id="pres"></div></div>
+  <div class="card"><h2>Borrador del DEUC</h2><p class="lead">Lo que se puede declarar con evidencias de la carpeta. Lo que no tiene evidencia no se declara.</p><div id="deuc"></div></div>
+ </div>
+</section>
+<section id="obligaciones" class="hide">
+ <div class="note">Ganar es la mitad. Cada obligación del pliego, con su cita, su frecuencia, la penalidad que la castiga y lo que se arriesga en todo el contrato. En el contrato en ejecución, cada obligación tiene sus evidencias y se marca lo que vence sin entregar.</div>
+ <div class="kpis" id="oblKpi"></div>
+ <div class="card"><h2>Registro de obligaciones</h2><div id="obl"></div></div>
+</section>
+<section id="cruzada" class="hide">
+ <div class="note">Una empresa de formación no tiene por qué licitar limpieza o software para cobrar de esos contratos. Sus pliegos puntúan u obligan a formar al personal, y quien licita necesita a alguien que lo haga y lo justifique. La herramienta lo detecta en cada pliego.</div>
+ <div class="card"><h2>Demanda de formación detectada en los pliegos de otros sectores</h2><div id="vc"></div></div>
+</section>
+<section id="oferta" class="hide">
+ <div class="card"><h2>Escandallo: el precio por debajo del que se pierde dinero</h2><p class="lead" id="escLead"></p><div id="esc"></div></div>
+ <div class="grid2">
+  <div class="card"><h2>Puntos de precio y riesgo de baja anormal</h2><p class="lead" id="ofLead"></p><div id="precio"></div></div>
+  <div class="card"><h2>Índice de la memoria técnica</h2><p class="lead">Una sección por criterio de juicio de valor, con páginas en proporción a sus puntos y dentro del límite del pliego.</p><div id="mem"></div></div>
+ </div>
+</section>
+<section id="gasto" class="hide"><div id="gastoBox"></div></section>
+<section id="como" class="hide">
+ <div class="card"><h2>Cómo funciona</h2>
+ <p>El motor es el mismo para todos los sectores. Cada sector, y cada cliente si se ofrece como SaaS, es una carpeta:</p>
+ <table><tbody>
+  <tr><td><code>segments/&lt;sector&gt;/segmento.json</code></td><td>Códigos CPV que vigilar, palabras clave de subvenciones, catálogo de brechas con días y coste para cerrarlas, y reglas de gasto elegible.</td></tr>
+  <tr><td><code>segments/&lt;sector&gt;/empresa/evidencias.json</code></td><td>La carpeta de evidencias de la empresa: volumen de negocio, certificados, acreditaciones, clasificación, contratos anteriores y perfiles.</td></tr>
+  <tr><td><code>segments/&lt;sector&gt;/pliegos/</code></td><td>Los pliegos que se estudian. Cada requisito que se extrae cita su frase y su página.</td></tr>
+  <tr><td><code>segments/&lt;sector&gt;/ejecucion/</code></td><td>Tras la adjudicación, el contrato con su presupuesto por partidas y el registro de gastos.</td></tr>
+  <tr><td><code>.claude/skills/</code></td><td>Las skills con las que un agente de IA lee un pliego real en PDF, monta la matriz y revisa la justificación. Siempre pasan por el mismo control de citas.</td></tr>
+ </tbody></table>
+ <h3>Principios</h3>
+ <ul><li>El agente lee y redacta. Las cifras, los umbrales y las decisiones salen de código.</li>
+ <li>Sin cita literal no hay requisito.</li>
+ <li>Una brecha que no se puede cerrar antes del plazo es un no-go registrado con su motivo, para empezar la siguiente convocatoria desde la brecha y no desde cero.</li>
+ <li>Lo que no es un dato es un supuesto, y aparece como tal.</li></ul>
+ <p class="small">Empresas, pliegos, importes y fechas de la demo son ficticios. Las fuentes en vivo son públicas: el feed de la PLACSP y la API de la BDNS.</p>
+ </div>
+</section>
+</main>
+<footer>Demo de Ferdinando Zanardi · datos ficticios · <a href="https://github.com/ferdinandozcc/bid-desk">código en GitHub</a></footer>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s);
+const eur=n=>n==null?"":Math.round(n).toLocaleString("es-ES")+" €";
+let S=Object.keys(D.segmentos)[0],P=0;
+function seg(){return D.segmentos[S]}
+function pl(){return seg().pliegos[P]}
+function pill(t,c){return `<span class="pill ${c}">${t}</span>`}
+function render(){
+ const s=seg(),p=pl();
+ $("#origen").innerHTML=`Fuentes: licitaciones, ${D.origen.licitaciones}; subvenciones, ${D.origen.subvenciones}. Empresa de este sector: <b>${s.empresa}</b>.`;
+ $("#lic").innerHTML=`<table><thead><tr><th>Expediente</th><th>Objeto</th><th>Órgano</th><th>Por qué encaja</th><th class="n">Importe</th><th>Plazo</th></tr></thead><tbody>${s.licitaciones.filter(t=>t.por_cpv||t.afinidad>=30).map(t=>`<tr><td>${t.id}</td><td><b>${t.titulo}</b></td><td class="small">${t.organo||""}</td><td>${t.por_cpv?pill("CPV "+t.cpv.join(", "),"b"):""} ${t.afinidad>=30?pill("Afinidad "+t.afinidad+"%","a"):""}</td><td class="n">${eur(t.importe)}</td><td class="small">${t.plazo||""}</td></tr>`).join("")}</tbody></table>`;
+ const cm=s.competencia;
+ $("#radar").innerHTML=`<p class="small">${cm.contratos} contratos adjudicados del sector en la muestra: mediana de ${cm.ofertas_mediana} ofertas y baja media del ${cm.baja_media}%.</p><table><thead><tr><th>Órgano</th><th class="n">Contratos</th><th class="n">Ofertas de media</th><th class="n">Con un solo licitador</th><th class="n">Baja media</th></tr></thead><tbody>${cm.organos.map(o=>`<tr><td>${o.organo}</td><td class="n">${o.contratos}</td><td class="n">${o.ofertas_media}</td><td class="n">${o.un_solo_licitador_pct>=50?pill(o.un_solo_licitador_pct+"%","g"):o.un_solo_licitador_pct+"%"}</td><td class="n">${o.baja_media}%</td></tr>`).join("")}</tbody></table><p class="small" style="margin-top:8px">Donde suele presentarse una sola empresa, la probabilidad de ganar es mayor y la baja necesaria, menor. Es un criterio para elegir a qué licitar, no una garantía.</p>`;
+ $("#sub").innerHTML=s.subvenciones.length?`<table><thead><tr><th>Código</th><th>Convocatoria</th><th>Órgano</th><th>Fecha</th></tr></thead><tbody>${s.subvenciones.map(c=>`<tr><td>${c.id}</td><td>${c.titulo}</td><td class="small">${c.organo}</td><td class="small">${c.fecha||""}</td></tr>`).join("")}</tbody></table>`:'<p class="small">Este sector no vigila subvenciones (sin palabras clave en su carpeta).</p>';
+ $("#plSeg").innerHTML=s.pliegos.map((x,i)=>`<button class="${i===P?"on":""}" data-i="${i}">${x.expediente}</button>`).join("");
+ document.querySelectorAll("#plSeg button").forEach(b=>b.onclick=()=>{P=+b.dataset.i;render()});
+ $("#plTit").textContent=`Pliego ${p.expediente}`;
+ $("#plMeta").innerHTML=`Presupuesto base ${eur(p.presupuesto)} sin IVA · plazo ${p.plazo} · ${p.requisitos.length} requisitos de solvencia extraídos${p.obligaciones.length?` · <b>obligación de subrogar a ${p.obligaciones[0].trabajadores} trabajadores</b> (página ${p.obligaciones[0].pagina})`:""}`;
+ $("#req").innerHTML=`<table><thead><tr><th>Id</th><th>Tipo</th><th>Requisito, con su cita</th><th>Pág.</th></tr></thead><tbody>${p.requisitos.map(r=>`<tr><td>${r.id}</td><td class="small">${r.tipo.replace("_"," ")}</td><td>${Object.entries(r.params).map(([k,v])=>`<b>${k.replace("_"," ")}</b> ${typeof v==="number"&&v>999?eur(v):v}`).join(" · ")}<div class="cita">“${r.cita}”</div></td><td class="small">${r.pagina}</td></tr>`).join("")}</tbody></table>`;
+ const c=p.control_citas;
+ $("#chk").innerHTML=c.aprobado?`${pill("Control de citas superado","g")} <span class="small">${c.revisados} de ${c.revisados} requisitos citan el pliego literalmente.</span>`:`${pill("Rechazado","r")} ${c.rechazados.map(x=>x.id+": "+x.motivo).join("; ")}`;
+ $("#crit").innerHTML=`<table><thead><tr><th>Criterio</th><th class="n">Puntos</th><th>Tipo</th><th>Pág.</th></tr></thead><tbody>${p.criterios.map(k=>`<tr><td>${k.criterio}</td><td class="n">${k.puntos}</td><td>${pill(k.tipo,k.tipo==="automático"?"b":"a")}</td><td class="small">${k.pagina}</td></tr>`).join("")}</tbody></table>`;
+ const ob=p.obligaciones.find(o=>o.tipo==="subrogacion");
+ $("#riesgo").innerHTML=`<table><tbody>
+  <tr><td>Garantía definitiva</td><td>${p.garantia_pct!=null?p.garantia_pct+"% del precio final":"No consta"}</td></tr>
+  <tr><td>Forma de pago</td><td>${p.pago||"No consta"}</td></tr>
+  <tr><td>Subrogación de personal</td><td>${ob?`<b>${ob.params.trabajadores} trabajadores</b> desde el inicio<div class="cita">“${ob.cita}”</div>`:"No"}</td></tr>
+  ${p.penalidades.map(x=>`<tr><td>Penalidad</td><td><b>${x.pct}%</b> del precio por cada ${x.por}<div class="cita">“${x.cita}”</div></td></tr>`).join("")}</tbody></table>`;
+ $("#socTit").textContent=`Socios para ${p.expediente}`;
+ $("#socLead").innerHTML=p.brechas_socio.length?`Falta: ${p.brechas_socio.map(g=>`<b>${g.id}</b> ${g.cita}`).join(" ")}`:`Este pliego no tiene brechas de solvencia que pueda cubrir un socio. ${p.matriz.decision==="No-go"?"El bloqueo es un certificado propio, que no se presta.":""}`;
+ $("#soc").innerHTML=p.socios.length?`<table><thead><tr><th>Empresa</th><th>Cubre</th><th>Contratos que lo prueban</th><th class="n">Adjudicado en el sector</th><th>Órganos</th></tr></thead><tbody>${p.socios.map(x=>`<tr><td><b>${x.empresa}</b></td><td>${x.cubre.map(c=>pill(c,"g")).join(" ")}</td><td class="small">${x.pruebas.join(", ")}</td><td class="n">${eur(x.importe_total)}</td><td class="small">${x.organos.join(", ")}</td></tr>`).join("")}</tbody></table><p class="small" style="margin-top:8px">Datos de la muestra ficticia con la forma de los resultados de la Plataforma de Contratación. En vivo, la lista sale de las adjudicaciones reales del sector.</p>`:"";
+ const e=p.escandallo,df=p.decision_final;
+ $("#escLead").innerHTML=`${pill(df.decision,df.decision.startsWith("No")?"r":df.decision.startsWith("Go solo")?"a":"g")} ${df.por}. ${s.segmento.nota_escandallo||""}`;
+ $("#esc").innerHTML=`<table><thead><tr><th>Coste</th><th class="n">Cantidad</th><th class="n">Unitario</th><th class="n">Periodos</th><th class="n">Importe</th></tr></thead><tbody>${e.lineas.map(l=>`<tr><td>${l.concepto}</td><td class="n">${l.cantidad}</td><td class="n">${eur(l.unitario)}</td><td class="n">${l.periodos}</td><td class="n">${eur(l.importe)}</td></tr>`).join("")}
+ <tr><td>Gastos generales</td><td></td><td></td><td></td><td class="n">${eur(e.gastos_generales)}</td></tr>
+ <tr><td><b>Precio mínimo sin perder dinero</b></td><td></td><td></td><td></td><td class="n"><b>${eur(e.precio_minimo)}</b></td></tr>
+ <tr><td>Presupuesto base del pliego</td><td></td><td></td><td></td><td class="n">${eur(e.presupuesto)}</td></tr></tbody></table>
+ <p class="small" style="margin-top:8px">${e.rentable?`Se puede bajar hasta un <b>${e.baja_maxima_sin_perder_pct}%</b> sin perder dinero.`:`<b>El coste mínimo supera el presupuesto en ${eur(e.precio_minimo-e.presupuesto)}.</b> Ganar este contrato es perder dinero.`}</p>`;
+ $("#pres").innerHTML=`<table><tbody>${p.presentacion.map(c=>`<tr><td>${c.control}<div class="small">${c.detalle}</div></td><td>${c.ok===null?pill("Revisión humana","x"):c.ok?pill("Bien","g"):pill("Revisar","r")}</td></tr>`).join("")}</tbody></table>`;
+ $("#deuc").innerHTML=p.deuc.length?`<table><tbody>${p.deuc.map(x=>`<tr><td class="small">${x.requisito}</td><td>${x.declaracion}</td></tr>`).join("")}</tbody></table>`:'<p class="small">Nada que declarar con evidencias.</p>';
+ const r=p.registro;
+ $("#oblKpi").innerHTML=`<div class="kpi"><div class="v">${eur(r.exposicion_max)}</div><div class="l">penalidades posibles en todo el contrato si se incumplen las obligaciones registradas</div></div>
+ <div class="kpi"><div class="v">${eur(r.en_riesgo)}</div><div class="l">en riesgo hoy por evidencias vencidas sin entregar</div></div>
+ <div class="kpi"><div class="v">${eur(r.garantia)}</div><div class="l">garantía definitiva inmovilizada (${p.garantia_pct}%)</div></div>
+ <div class="kpi"><div class="v">${r.sin_obligacion.length}</div><div class="l">penalidades sin una obligación clara a la que ligarlas: revisar</div></div>`;
+ $("#obl").innerHTML=`<table><thead><tr><th>Obligación, con su cita</th><th>Frecuencia</th><th>Penalidad</th><th class="n">Exposición máxima</th><th>Evidencias</th></tr></thead><tbody>${r.filas.map(f=>`<tr><td class="small"><div class="cita">“${f.cita}”</div></td><td class="small">${f.frecuencia}${f.ocurrencias>1?` (${f.ocurrencias} veces)`:""}</td><td class="small">${f.penalidad?f.penalidad.pct+"% por cada "+f.penalidad.por:"Sin penalidad específica"}</td><td class="n">${eur(f.exposicion_max)}</td><td>${f.evidencias.length?`${f.evidencias.filter(x=>x.estado==="entregado").length} de ${f.evidencias.length} entregadas ${f.vencidas?pill(f.vencidas+" vencida","r"):pill("Al día","g")}<div class="small">${f.evidencias.filter(x=>x.estado!=="entregado").map(x=>x.periodo+": "+(x.evidencia||"sin evidencia")).join("; ")}</div>`:'<span class="small">Antes de adjudicar: se ve qué te comprometes a cumplir</span>'}</td></tr>`).join("")}${r.sin_obligacion.map(x=>`<tr><td class="small"><div class="cita">“${x.cita}”</div></td><td class="small">por incumplimiento</td><td class="small">${x.pct}% por cada ${x.por}</td><td class="n">—</td><td>${pill("Sin obligación ligada","a")}</td></tr>`).join("")}</tbody></table>`;
+ const all=Object.entries(D.segmentos).flatMap(([k,v])=>v.pliegos.flatMap(x=>x.venta_cruzada.map(c=>({...c,sector:v.segmento.nombre,exp:x.expediente}))));
+ $("#vc").innerHTML=all.length?`<table><thead><tr><th>Sector</th><th>Pliego</th><th>Demanda, con su cita</th><th>Valor</th></tr></thead><tbody>${all.map(c=>`<tr><td>${c.sector}</td><td class="small">${c.exp} · pág. ${c.pagina}</td><td>${pill(c.tipo,c.tipo==="obligación"?"r":"a")}<div class="cita">“${c.texto}”</div></td><td class="small">${c.valor}${c.horas_totales?`<br><b>${c.horas_totales} horas de formación</b> en el contrato`:""}</td></tr>`).join("")}</tbody></table><p class="small" style="margin-top:8px">Para quien licita, es una obligación que cumplir y justificar o puntos que ganar. Para una empresa de formación, es un cliente que llega con la necesidad, el plazo y el presupuesto ya definidos.</p>`:"";
+ const m=p.matriz;
+ $("#encTit").textContent=`Matriz de cumplimiento · ${p.expediente}`;
+ $("#encLead").innerHTML=`${s.empresa} cumple ${m.cumple} de ${m.total} requisitos. Quedan ${m.dias_plazo} días para el plazo.`;
+ $("#mat").innerHTML=`<table><thead><tr><th>Requisito</th><th>Evidencia</th><th>Estado</th><th>Cómo cerrarlo</th></tr></thead><tbody>${m.filas.map(f=>{const b=f.brecha;return `<tr><td>${f.cita}</td><td class="small">${f.detalle}</td><td>${f.cumple?pill("Cumple","g"):pill("No cumple","r")}</td><td class="small">${f.cumple?"":b.a_tiempo?`${b.dias} días, unos ${eur(b.coste)} ${pill("A tiempo","g")}`:b.via?`${b.via} ${pill("Alternativa","a")}`:`${b.dias?b.dias+" días: ":""}no da tiempo ${pill("Bloquea","r")}`}</td></tr>`}).join("")}</tbody></table>`;
+ const cls=m.decision==="Go"?"g":m.decision==="No-go"?"r":"a";
+ $("#dec").innerHTML=`<p>Solvencia: ${pill(m.decision,cls)} · Decisión final, con el precio: ${pill(p.decision_final.decision,p.decision_final.decision.startsWith("No")?"r":p.decision_final.decision.startsWith("Go solo")?"a":"g")} <span class="small">${p.decision_final.por}</span></p>${m.alternativas.length&&p.socios.length?`<p class="small">Hay ${p.socios.length} socios posibles en la pestaña ★ Socios de solvencia.</p>`:""}${m.motivos.length?`<p><b>Por qué no:</b></p><ul>${m.motivos.map(x=>`<li>${x}</li>`).join("")}</ul><p class="small">El no-go queda registrado con su motivo. La próxima convocatoria empieza por cerrar esa brecha.</p>`:""}${m.alternativas.length?`<p><b>Condiciones:</b></p><ul>${m.alternativas.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${m.coste_brechas?`<p class="small">Cerrar las brechas a tiempo cuesta unos ${eur(m.coste_brechas)}.</p>`:""}`;
+ const sp=p.supuestos_precio;
+ $("#ofLead").innerHTML=`Fórmula proporcional: puntos = máximo × oferta más baja ÷ esta oferta. El umbral de baja anormal es ${p.baja_pts} puntos por debajo de la media de las ofertas. Calibrado con ${sp["contratos en la muestra"]} adjudicaciones del sector: baja media ${sp["baja media histórica (%)"]}%, y el percentil 75 (${sp["baja del percentil 75 (%)"]}%) como el rival más agresivo.`;
+ $("#precio").innerHTML=`<table><thead><tr><th class="n">Baja</th><th class="n">Oferta</th><th class="n">Puntos de precio</th><th>Riesgo</th></tr></thead><tbody>${p.precio.map(x=>`<tr><td class="n">${x.baja_pct}%</td><td class="n">${eur(x.oferta)}</td><td class="n"><b>${x.puntos}</b> / ${x.puntos_max}</td><td>${x.riesgo_baja_anormal?pill("Baja anormal: hay que justificarla","r"):pill("Fuera de riesgo","g")}</td></tr>`).join("")}</tbody></table>${(()=>{const d=p.precio.find(x=>x.puntos===x.puntos_max&&!x.riesgo_baja_anormal);return d?`<p style="margin-top:8px"><b>Punto óptimo con estos supuestos:</b> una baja del ${d.baja_pct}% ya da los ${d.puntos_max} puntos. Bajar más no suma puntos y acerca la oferta a la baja anormal.</p>`:""})()}<p class="small" style="margin-top:8px">Con esos supuestos, por debajo de ${eur(p.precio[0].umbral_baja_anormal)} la oferta entra en presunción de anormalidad. Si los supuestos cambian, cambia el umbral: por eso son visibles.</p>`;
+ const me=p.memoria;
+ $("#mem").innerHTML=`<table><thead><tr><th>Sección</th><th class="n">Puntos</th><th class="n">Páginas</th></tr></thead><tbody>${me.secciones.map(x=>`<tr><td>${x.criterio}</td><td class="n">${x.puntos}</td><td class="n">${x.paginas}</td></tr>`).join("")}<tr><td class="small">Reserva para índice y anexos</td><td></td><td class="n">${me.reserva}</td></tr></tbody></table><p class="small" style="margin-top:8px">Límite del pliego: ${me.limite_paginas} páginas. Los criterios automáticos (${me.automaticos.map(a=>a.criterio.toLowerCase()).join(", ")}) van en el sobre de la oferta, no en la memoria.</p>`;
+ const g=s.gasto;
+ $("#gastoBox").innerHTML=!g?`<div class="card"><h2>Trazabilidad del gasto</h2><p class="lead">Este sector aún no tiene reglas de gasto en su carpeta. Añadirlas es editar <code>segmento.json</code>, no el código.</p></div>`:
+ `<div class="note">Contrato ${g.contrato.expediente}, adjudicado por ${eur(g.adjudicado)}, ejecución del ${g.contrato.inicio} al ${g.contrato.fin}. Cada gasto se liga a una partida y a un requisito del contrato antes de justificarlo.</div>
+ <div class="card"><h2>${g.lista?pill("Lista para justificar","g"):pill(g.bloqueos+" puntos que bloquean la justificación","r")}</h2>
+ <table><thead><tr><th>Partida</th><th class="n">Gastado y válido</th><th class="n">Presupuesto</th><th>Avisos</th></tr></thead><tbody>${g.categorias.map(c=>`<tr><td>${c.categoria}</td><td class="n">${eur(c.gastado)}</td><td class="n">${eur(c.presupuesto)}</td><td class="small">${c.avisos.join("; ")||pill("Bien","g")}</td></tr>`).join("")}</tbody></table><p class="small" style="margin-top:8px">${g.nota}</p></div>
+ <div class="card"><h2>Registro de gastos</h2><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Partida</th><th class="n">Importe</th><th>Requisito</th><th>Avisos</th></tr></thead><tbody>${g.lineas.map(l=>`<tr><td class="small">${l.fecha}</td><td>${l.concepto}</td><td class="small">${l.categoria}</td><td class="n">${eur(l.importe)}</td><td class="small">${l.requisito||""}</td><td>${l.avisos.length?l.avisos.map(a=>pill(a,"r")).join(" "):pill("Bien","g")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+$("#segSel").innerHTML=Object.entries(D.segmentos).map(([k,v])=>`<option value="${k}">${v.segmento.nombre}</option>`).join("");
+$("#segSel").onchange=e=>{S=e.target.value;P=0;render()};
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll("main section").forEach(x=>x.classList.add("hide"));$("#"+b.dataset.t).classList.remove("hide");location.hash=b.dataset.t});
+const goHash=()=>{const h=location.hash.slice(1);const b=h&&document.querySelector(`#nav button[data-t="${h}"]`);if(b&&!b.classList.contains("on"))b.click()};goHash();window.addEventListener("hashchange",goHash);
+render();
+</script>
+</body>
+</html>

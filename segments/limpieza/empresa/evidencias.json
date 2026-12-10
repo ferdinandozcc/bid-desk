@@ -1,0 +1,34 @@
+{
+ "empresa": "Limpiezas Norte SL (ficticia)",
+ "volumen_negocio": {
+  "2023": 2100000,
+  "2024": 2350000,
+  "2025": 2600000
+ },
+ "certificados": [
+  "ISO 9001"
+ ],
+ "acreditaciones": [],
+ "clasificaciones": [
+  "U1"
+ ],
+ "contratos": [
+  {
+   "objeto": "Limpieza de centros educativos",
+   "importe": 480000,
+   "anio": 2024
+  },
+  {
+   "objeto": "Limpieza de oficinas municipales",
+   "importe": 210000,
+   "anio": 2025
+  }
+ ],
+ "personal": [
+  {
+   "rol": "responsable",
+   "anios": 9
+  }
+ ],
+ "descripcion": "Empresa de limpieza de edificios públicos, colegios y oficinas, con personal propio y maquinaria."
+}

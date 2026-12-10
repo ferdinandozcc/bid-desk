@@ -1,0 +1,86 @@
+{
+ "nombre": "Formación para el empleo",
+ "descripcion": "Centros y entidades que licitan o piden ayudas para impartir formación.",
+ "cpv": [
+  "805"
+ ],
+ "palabras_bdns": [
+  "formación",
+  "cualificación",
+  "empleo"
+ ],
+ "brechas": {
+  "certificado": {
+   "ISO 27001": {
+    "dias": 180,
+    "coste": 18000
+   },
+   "ISO 9001": {
+    "dias": 90,
+    "coste": 6000
+   }
+  },
+  "acreditacion": {
+   "dias": 60,
+   "coste": 1500
+  },
+  "contratos_similares": {
+   "alternativa": "Integrar la solvencia con medios externos o ir en UTE con una entidad que la tenga"
+  },
+  "volumen_negocio": {
+   "alternativa": "Integrar la solvencia con medios externos o ir en UTE"
+  },
+  "personal": {
+   "dias": 30,
+   "coste": 0,
+   "alternativa": "Incorporar o subcontratar el perfil antes de presentar"
+  }
+ },
+ "gasto": {
+  "categorias": {
+   "Docencia": {},
+   "Materiales y plataforma": {},
+   "Coordinación y tutoría": {},
+   "Costes indirectos": {
+    "tope_pct": 10
+   }
+  },
+  "nota_tope": "Tope de costes indirectos ilustrativo. Cada convocatoria fija el suyo.",
+  "exige": [
+   "factura",
+   "justificante_pago"
+  ]
+ },
+ "escandallo": {
+  "costes": [
+   {
+    "concepto": "Horas de docencia (12 acciones de 60 horas)",
+    "cantidad": 720,
+    "unitario": 55
+   },
+   {
+    "concepto": "Tutorización por alumno",
+    "cantidad": 180,
+    "unitario": 120
+   },
+   {
+    "concepto": "Coordinación, meses",
+    "cantidad": 5,
+    "unitario": 2500
+   },
+   {
+    "concepto": "Plataforma y licencias por alumno",
+    "cantidad": 180,
+    "unitario": 35
+   },
+   {
+    "concepto": "Materiales por alumno",
+    "cantidad": 180,
+    "unitario": 40
+   }
+  ],
+  "gastos_generales_pct": 12,
+  "beneficio_pct": 8
+ },
+ "nota_escandallo": "Costes unitarios ilustrativos: cada empresa pone los suyos en su carpeta."
+}

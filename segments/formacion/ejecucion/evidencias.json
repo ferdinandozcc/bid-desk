@@ -1,0 +1,122 @@
+{
+ "O1": [
+  {
+   "periodo": "2027-03",
+   "vence": "2027-04-05",
+   "estado": "entregado",
+   "evidencia": "informe-2027-03.pdf"
+  },
+  {
+   "periodo": "2027-04",
+   "vence": "2027-05-05",
+   "estado": "entregado",
+   "evidencia": "informe-2027-04.pdf"
+  },
+  {
+   "periodo": "2027-05",
+   "vence": "2027-06-05",
+   "estado": "pendiente",
+   "evidencia": ""
+  }
+ ],
+ "O2": [
+  {
+   "periodo": "Acción 1",
+   "vence": "2027-03-01",
+   "estado": "entregado",
+   "evidencia": "comunicacion-accion-1.pdf"
+  },
+  {
+   "periodo": "Acción 2",
+   "vence": "2027-03-03",
+   "estado": "entregado",
+   "evidencia": "comunicacion-accion-2.pdf"
+  },
+  {
+   "periodo": "Acción 3",
+   "vence": "2027-03-05",
+   "estado": "entregado",
+   "evidencia": "comunicacion-accion-3.pdf"
+  },
+  {
+   "periodo": "Acción 4",
+   "vence": "2027-03-07",
+   "estado": "entregado",
+   "evidencia": "comunicacion-accion-4.pdf"
+  },
+  {
+   "periodo": "Acción 5",
+   "vence": "2027-04-01",
+   "estado": "entregado",
+   "evidencia": "comunicacion-accion-5.pdf"
+  },
+  {
+   "periodo": "Acción 6",
+   "vence": "2027-04-03",
+   "estado": "entregado",
+   "evidencia": "comunicacion-accion-6.pdf"
+  },
+  {
+   "periodo": "Acción 7",
+   "vence": "2027-04-05",
+   "estado": "entregado",
+   "evidencia": "comunicacion-accion-7.pdf"
+  },
+  {
+   "periodo": "Acción 8",
+   "vence": "2027-04-07",
+   "estado": "entregado",
+   "evidencia": "comunicacion-accion-8.pdf"
+  }
+ ],
+ "O3": [
+  {
+   "periodo": "Acción 1",
+   "vence": "2027-03-20",
+   "estado": "entregado",
+   "evidencia": "actas-accion-1.pdf, finalización 88%"
+  },
+  {
+   "periodo": "Acción 2",
+   "vence": "2027-03-21",
+   "estado": "entregado",
+   "evidencia": "actas-accion-2.pdf, finalización 91%"
+  },
+  {
+   "periodo": "Acción 3",
+   "vence": "2027-03-22",
+   "estado": "entregado",
+   "evidencia": "actas-accion-3.pdf, finalización 84%"
+  },
+  {
+   "periodo": "Acción 4",
+   "vence": "2027-03-23",
+   "estado": "entregado",
+   "evidencia": "actas-accion-4.pdf, finalización 79%"
+  },
+  {
+   "periodo": "Acción 5",
+   "vence": "2027-04-20",
+   "estado": "entregado",
+   "evidencia": "actas-accion-5.pdf, finalización 86%"
+  },
+  {
+   "periodo": "Acción 6",
+   "vence": "2027-04-21",
+   "estado": "pendiente",
+   "evidencia": "finalización 71%: por debajo del 75%"
+  },
+  {
+   "periodo": "Acción 7",
+   "vence": "2027-04-22",
+   "estado": "entregado",
+   "evidencia": "actas-accion-7.pdf, finalización 90%"
+  },
+  {
+   "periodo": "Acción 8",
+   "vence": "2027-04-23",
+   "estado": "entregado",
+   "evidencia": "actas-accion-8.pdf, finalización 83%"
+  }
+ ]
+}

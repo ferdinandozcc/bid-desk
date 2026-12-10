@@ -1,0 +1,54 @@
+{
+ "nombre": "Limpieza de edificios",
+ "descripcion": "Empresas de servicios que licitan contratos de limpieza.",
+ "cpv": [
+  "909"
+ ],
+ "palabras_bdns": [],
+ "brechas": {
+  "certificado": {
+   "ISO 14001": {
+    "dias": 120,
+    "coste": 7000
+   },
+   "ISO 9001": {
+    "dias": 90,
+    "coste": 6000
+   }
+  },
+  "clasificacion": {
+   "alternativa": "Acreditar la solvencia por los medios del pliego o ir en UTE con una empresa clasificada"
+  },
+  "contratos_similares": {
+   "alternativa": "Integrar la solvencia con medios externos o ir en UTE"
+  },
+  "volumen_negocio": {
+   "alternativa": "Integrar la solvencia con medios externos o ir en UTE"
+  },
+  "personal": {
+   "dias": 30,
+   "coste": 0,
+   "alternativa": "Incorporar el perfil antes de presentar"
+  }
+ },
+ "gasto": null,
+ "escandallo": {
+  "costes": [
+   {
+    "concepto": "Personal subrogado, coste anual por trabajador",
+    "de": "subrogacion",
+    "unitario": 25500,
+    "periodos": 2
+   },
+   {
+    "concepto": "Productos y maquinaria, por año",
+    "cantidad": 1,
+    "unitario": 18000,
+    "periodos": 2
+   }
+  ],
+  "gastos_generales_pct": 8,
+  "beneficio_pct": 5
+ },
+ "nota_escandallo": "Costes unitarios ilustrativos: cada empresa pone los suyos en su carpeta."
+}

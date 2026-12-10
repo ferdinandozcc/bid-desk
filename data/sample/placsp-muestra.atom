@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:cac-place-ext="urn:dgpe:names:draft:codice-place-ext:schema:xsd:CommonAggregateComponents-2" xmlns:cbc-place-ext="urn:dgpe:names:draft:codice-place-ext:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:dgpe:names:draft:codice:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:dgpe:names:draft:codice:schema:xsd:CommonBasicComponents-2">
+<title>Muestra ficticia en el formato de sindicación de la PLACSP</title>
+<updated>2026-12-10T06:00:00+01:00</updated>
+<entry>
+ <id>https://example.org/licitacion/FOR-2027-014</id>
+ <title>Formación para el empleo en competencias digitales para personas desempleadas</title>
+ <link href="https://example.org/licitacion/FOR-2027-014"/>
+ <updated>2026-12-09T10:00:00+01:00</updated>
+ <cac-place-ext:ContractFolderStatus>
+  <cbc:ContractFolderID>FOR-2027-014</cbc:ContractFolderID>
+  <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+  <cac-place-ext:LocatedContractingParty><cac:Party><cac:PartyName><cbc:Name>Consejería de Empleo (ficticia)</cbc:Name></cac:PartyName></cac:Party></cac-place-ext:LocatedContractingParty>
+  <cac:ProcurementProject>
+   <cbc:Name>Formación para el empleo en competencias digitales para personas desempleadas</cbc:Name>
+   <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">150000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+   <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>80500000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+  </cac:ProcurementProject>
+  <cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2027-01-29</cbc:EndDate></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess>
+ </cac-place-ext:ContractFolderStatus>
+</entry>
+<entry>
+ <id>https://example.org/licitacion/FOR-2027-019</id>
+ <title>Formación en atención sociosanitaria a personas dependientes</title>
+ <link href="https://example.org/licitacion/FOR-2027-019"/>
+ <updated>2026-12-09T10:01:00+01:00</updated>
+ <cac-place-ext:ContractFolderStatus>
+  <cbc:ContractFolderID>FOR-2027-019</cbc:ContractFolderID>
+  <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+  <cac-place-ext:LocatedContractingParty><cac:Party><cac:PartyName><cbc:Name>Ayuntamiento ficticio A</cbc:Name></cac:PartyName></cac:Party></cac-place-ext:LocatedContractingParty>
+  <cac:ProcurementProject>
+   <cbc:Name>Formación en atención sociosanitaria a personas dependientes</cbc:Name>
+   <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">96000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+   <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>80530000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+  </cac:ProcurementProject>
+  <cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2027-02-05</cbc:EndDate></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess>
+ </cac-place-ext:ContractFolderStatus>
+</entry>
+<entry>
+ <id>https://example.org/licitacion/LIM-2027-031</id>
+ <title>Servicio de limpieza de edificios administrativos</title>
+ <link href="https://example.org/licitacion/LIM-2027-031"/>
+ <updated>2026-12-09T10:02:00+01:00</updated>
+ <cac-place-ext:ContractFolderStatus>
+  <cbc:ContractFolderID>LIM-2027-031</cbc:ContractFolderID>
+  <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+  <cac-place-ext:LocatedContractingParty><cac:Party><cac:PartyName><cbc:Name>Diputación ficticia</cbc:Name></cac:PartyName></cac:Party></cac-place-ext:LocatedContractingParty>
+  <cac:ProcurementProject>
+   <cbc:Name>Servicio de limpieza de edificios administrativos</cbc:Name>
+   <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">640000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+   <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>90910000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+  </cac:ProcurementProject>
+  <cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2027-01-22</cbc:EndDate></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess>
+ </cac-place-ext:ContractFolderStatus>
+</entry>
+<entry>
+ <id>https://example.org/licitacion/LIM-2027-036</id>
+ <title>Limpieza de colegios públicos</title>
+ <link href="https://example.org/licitacion/LIM-2027-036"/>
+ <updated>2026-12-09T10:03:00+01:00</updated>
+ <cac-place-ext:ContractFolderStatus>
+  <cbc:ContractFolderID>LIM-2027-036</cbc:ContractFolderID>
+  <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+  <cac-place-ext:LocatedContractingParty><cac:Party><cac:PartyName><cbc:Name>Ayuntamiento ficticio B</cbc:Name></cac:PartyName></cac:Party></cac-place-ext:LocatedContractingParty>
+  <cac:ProcurementProject>
+   <cbc:Name>Limpieza de colegios públicos</cbc:Name>
+   <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">380000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+   <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>90919200</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+  </cac:ProcurementProject>
+  <cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2027-02-02</cbc:EndDate></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess>
+ </cac-place-ext:ContractFolderStatus>
+</entry>
+<entry>
+ <id>https://example.org/licitacion/TIC-2027-008</id>
+ <title>Desarrollo y mantenimiento de la sede electrónica</title>
+ <link href="https://example.org/licitacion/TIC-2027-008"/>
+ <updated>2026-12-09T10:04:00+01:00</updated>
+ <cac-place-ext:ContractFolderStatus>
+  <cbc:ContractFolderID>TIC-2027-008</cbc:ContractFolderID>
+  <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+  <cac-place-ext:LocatedContractingParty><cac:Party><cac:PartyName><cbc:Name>Ayuntamiento ficticio C</cbc:Name></cac:PartyName></cac:Party></cac-place-ext:LocatedContractingParty>
+  <cac:ProcurementProject>
+   <cbc:Name>Desarrollo y mantenimiento de la sede electrónica</cbc:Name>
+   <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">320000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+   <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>72000000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+  </cac:ProcurementProject>
+  <cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2027-02-12</cbc:EndDate></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess>
+ </cac-place-ext:ContractFolderStatus>
+</entry>
+<entry>
+ <id>https://example.org/licitacion/TIC-2027-011</id>
+ <title>Soporte a usuarios y microinformática</title>
+ <link href="https://example.org/licitacion/TIC-2027-011"/>
+ <updated>2026-12-09T10:05:00+01:00</updated>
+ <cac-place-ext:ContractFolderStatus>
+  <cbc:ContractFolderID>TIC-2027-011</cbc:ContractFolderID>
+  <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+  <cac-place-ext:LocatedContractingParty><cac:Party><cac:PartyName><cbc:Name>Universidad ficticia</cbc:Name></cac:PartyName></cac:Party></cac-place-ext:LocatedContractingParty>
+  <cac:ProcurementProject>
+   <cbc:Name>Soporte a usuarios y microinformática</cbc:Name>
+   <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">210000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+   <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>72611000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+  </cac:ProcurementProject>
+  <cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2027-01-30</cbc:EndDate></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess>
+ </cac-place-ext:ContractFolderStatus>
+</entry>
+<entry>
+ <id>https://example.org/licitacion/OBR-2027-002</id>
+ <title>Reforma de la cubierta de un polideportivo</title>
+ <link href="https://example.org/licitacion/OBR-2027-002"/>
+ <updated>2026-12-09T10:06:00+01:00</updated>
+ <cac-place-ext:ContractFolderStatus>
+  <cbc:ContractFolderID>OBR-2027-002</cbc:ContractFolderID>
+  <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+  <cac-place-ext:LocatedContractingParty><cac:Party><cac:PartyName><cbc:Name>Ayuntamiento ficticio D</cbc:Name></cac:PartyName></cac:Party></cac-place-ext:LocatedContractingParty>
+  <cac:ProcurementProject>
+   <cbc:Name>Reforma de la cubierta de un polideportivo</cbc:Name>
+   <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">540000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+   <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>45261000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+  </cac:ProcurementProject>
+  <cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2027-01-25</cbc:EndDate></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess>
+ </cac-place-ext:ContractFolderStatus>
+</entry>
+<entry>
+ <id>https://example.org/licitacion/SUM-2027-005</id>
+ <title>Suministro de material de oficina</title>
+ <link href="https://example.org/licitacion/SUM-2027-005"/>
+ <updated>2026-12-09T10:07:00+01:00</updated>
+ <cac-place-ext:ContractFolderStatus>
+  <cbc:ContractFolderID>SUM-2027-005</cbc:ContractFolderID>
+  <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+  <cac-place-ext:LocatedContractingParty><cac:Party><cac:PartyName><cbc:Name>Consorcio ficticio</cbc:Name></cac:PartyName></cac:Party></cac-place-ext:LocatedContractingParty>
+  <cac:ProcurementProject>
+   <cbc:Name>Suministro de material de oficina</cbc:Name>
+   <cac:BudgetAmount><cbc:TaxExclusiveAmount currencyID="EUR">48000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+   <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>30190000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+  </cac:ProcurementProject>
+  <cac:TenderingProcess><cac:TenderSubmissionDeadlinePeriod><cbc:EndDate>2027-01-18</cbc:EndDate></cac:TenderSubmissionDeadlinePeriod></cac:TenderingProcess>
+ </cac-place-ext:ContractFolderStatus>
+</entry>
+</feed>

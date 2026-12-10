@@ -1,0 +1,25 @@
+{
+ "fuente": "FUNDAE, preguntas frecuentes sobre el crédito de formación",
+ "url": "https://fundae.es/atencionusuario/faq",
+ "tramos": [
+  {
+   "hasta": 9,
+   "pct": 100
+  },
+  {
+   "hasta": 49,
+   "pct": 75
+  },
+  {
+   "hasta": 249,
+   "pct": 60
+  },
+  {
+   "hasta": null,
+   "pct": 50
+  }
+ ],
+ "minimo": 420,
+ "cuota_fp_pct": 0.7,
+ "nota_cuota": "La cuota de formación profesional es el 0,7% de la base de cotización (0,6% a cargo de la empresa y 0,1% del trabajador)."
+}

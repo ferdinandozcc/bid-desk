@@ -574,5 +574,77 @@
   "adjudicatario": "Innova Gov Tech SL",
   "ofertas": 2,
   "baja_pct": 11.5
+ },
+ {
+  "expediente": "ADJ-2024-201",
+  "anio": 2024,
+  "cpv": "85312000",
+  "organo": "Ayuntamiento de Sevilla (ficticio)",
+  "objeto": "Ayuda a domicilio, zona norte (ficticio)",
+  "presupuesto": 640000.0,
+  "importe_adjudicado": 598000,
+  "adjudicatario": "Servicios Sociales del Sur SL",
+  "ofertas": 2,
+  "baja_pct": 6.6
+ },
+ {
+  "expediente": "ADJ-2024-202",
+  "anio": 2024,
+  "cpv": "85312000",
+  "organo": "Diputación provincial (ficticia)",
+  "objeto": "Ayuda a domicilio, comarca (ficticio)",
+  "presupuesto": 410000.0,
+  "importe_adjudicado": 389000,
+  "adjudicatario": "Asistencia Integral Hogar SL",
+  "ofertas": 1,
+  "baja_pct": 5.1
+ },
+ {
+  "expediente": "ADJ-2025-203",
+  "anio": 2025,
+  "cpv": "85312000",
+  "organo": "Ayuntamiento de Sevilla (ficticio)",
+  "objeto": "Ayuda a domicilio, zona sur (ficticio)",
+  "presupuesto": 720000.0,
+  "importe_adjudicado": 664000,
+  "adjudicatario": "Servicios Sociales del Sur SL",
+  "ofertas": 3,
+  "baja_pct": 7.8
+ },
+ {
+  "expediente": "ADJ-2025-204",
+  "anio": 2025,
+  "cpv": "85320000",
+  "organo": "Consejería de Inclusión (ficticia)",
+  "objeto": "Atención a personas en situación de dependencia (ficticio)",
+  "presupuesto": 950000.0,
+  "importe_adjudicado": 870000,
+  "adjudicatario": "Cuidar Más Cooperativa",
+  "ofertas": 2,
+  "baja_pct": 8.4
+ },
+ {
+  "expediente": "ADJ-2025-205",
+  "anio": 2025,
+  "cpv": "85312000",
+  "organo": "Diputación provincial (ficticia)",
+  "objeto": "Ayuda a domicilio, sierra (ficticio)",
+  "presupuesto": 260000.0,
+  "importe_adjudicado": 251000,
+  "adjudicatario": "Asistencia Integral Hogar SL",
+  "ofertas": 1,
+  "baja_pct": 3.5
+ },
+ {
+  "expediente": "ADJ-2026-206",
+  "anio": 2026,
+  "cpv": "85312000",
+  "organo": "Ayuntamiento de Sevilla (ficticio)",
+  "objeto": "Ayuda a domicilio, centro (ficticio)",
+  "presupuesto": 580000.0,
+  "importe_adjudicado": 537000,
+  "adjudicatario": "Cuidar Más Cooperativa",
+  "ofertas": 2,
+  "baja_pct": 7.4
  }
 ]

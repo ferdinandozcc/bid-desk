@@ -6,6 +6,7 @@ means adding a folder, not changing this code.
 """
 from __future__ import annotations
 
+import math
 from datetime import date
 
 from .pliego import Pliego
@@ -37,6 +38,11 @@ def evaluar(req: dict, emp: dict, hoy: date) -> tuple[bool, str]:
     if t == "personal":
         best = max((s["anios"] for s in emp.get("personal", []) if s["rol"] == p["rol"]), default=0)
         return best >= p["anios"], f"{p['rol'].capitalize()} con {best} años frente a {p['anios']} exigidos"
+    if t == "cualificacion_plantilla":
+        staff = emp.get("auxiliares", [])
+        exigidas = math.ceil(p["pct"] / 100 * len(staff))
+        tienen = sum(1 for s in staff if s["certificado"])
+        return tienen >= exigidas, f"{tienen} de {len(staff)} {p['rol']} con el certificado; el pliego exige {exigidas}"
     return False, "Tipo de requisito sin regla: revisar a mano"
 
 

@@ -1,0 +1,73 @@
+{
+ "nombre": "Atención a la dependencia",
+ "descripcion": "Empresas de ayuda a domicilio y residencias que licitan servicios sociales.",
+ "cpv": [
+  "853"
+ ],
+ "palabras_bdns": [
+  "dependencia",
+  "ayuda a domicilio",
+  "sociosanitaria"
+ ],
+ "brechas": {
+  "certificado": {
+   "ISO 9001": {
+    "dias": 90,
+    "coste": 6000
+   }
+  },
+  "contratos_similares": {
+   "alternativa": "Integrar la solvencia con medios externos o ir en UTE con una entidad que la tenga"
+  },
+  "volumen_negocio": {
+   "alternativa": "Integrar la solvencia con medios externos o ir en UTE"
+  },
+  "personal": {
+   "dias": 30,
+   "coste": 0,
+   "alternativa": "Incorporar o subcontratar el perfil antes de presentar"
+  },
+  "cualificacion_plantilla": {
+   "dias": 300,
+   "coste": 0,
+   "alternativa": "Adscribir a esta licitación auxiliares que ya tengan el certificado, y acreditar la experiencia de la plantilla para las siguientes"
+  }
+ },
+ "escandallo": {
+  "costes": [
+   {
+    "concepto": "Auxiliares de ayuda a domicilio, coste anual por persona",
+    "cantidad": 14,
+    "unitario": 21000,
+    "periodos": 2
+   },
+   {
+    "concepto": "Coordinación del servicio, coste anual",
+    "cantidad": 1,
+    "unitario": 34000,
+    "periodos": 2
+   },
+   {
+    "concepto": "Desplazamientos y material, por año",
+    "cantidad": 1,
+    "unitario": 21000,
+    "periodos": 2
+   }
+  ],
+  "gastos_generales_pct": 8,
+  "beneficio_pct": 6
+ },
+ "nota_escandallo": "Costes unitarios ilustrativos: cada empresa pone los suyos en su carpeta.",
+ "meses_contrato": 24,
+ "caja": {
+  "dias_aprobacion": 30,
+  "interes_anual_pct": 6,
+  "aval_anual_pct": 1,
+  "meses_garantia_tras_fin": 12
+ },
+ "nota_caja": "Supuestos ilustrativos: 30 días para aprobar cada certificación (el máximo legal), un 6% anual de interés por financiar el circulante y un 1% anual por el aval de la garantía durante el contrato y 12 meses más. Cada empresa pone los suyos.",
+ "acredita": {
+  "meses_hasta_resolver": 9,
+  "nota": "Plazo ilustrativo desde la solicitud hasta la resolución. Cada comunidad publica sus listados y plazos."
+ }
+}

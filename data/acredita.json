@@ -1,0 +1,28 @@
+{
+ "fuente": "Real Decreto 659/2023, Título VI, requisitos de acceso al procedimiento de acreditación publicados por las comunidades autónomas (por ejemplo, Comunidad de Madrid)",
+ "url": "https://sede.comunidad.madrid/autorizaciones-licencias-permisos-carnes/acreditacion-competencias-profesionales",
+ "niveles": {
+  "1": {
+   "edad": 18,
+   "anios": 2,
+   "horas": 1000
+  },
+  "2": {
+   "edad": 20,
+   "anios": 3,
+   "horas": 2000
+  },
+  "3": {
+   "edad": 20,
+   "anios": 3,
+   "horas": 2000
+  }
+ },
+ "ventana_anios": 15,
+ "certificados": {
+  "certificado de profesionalidad de Atención sociosanitaria a personas en el domicilio": {
+   "nivel": "2",
+   "horas_formacion_si_no_acredita": 120
+  }
+ }
+}

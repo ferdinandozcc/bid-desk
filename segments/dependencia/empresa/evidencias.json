@@ -1,0 +1,133 @@
+{
+ "empresa": "Cuidados Atlántico SL (ficticia)",
+ "descripcion": "Servicio de ayuda a domicilio y atención a personas mayores y en situación de dependencia",
+ "volumen_negocio": {
+  "2023": 690000,
+  "2024": 780000,
+  "2025": 905000
+ },
+ "certificados": [
+  "ISO 9001"
+ ],
+ "acreditaciones": [],
+ "clasificaciones": [],
+ "contratos": [
+  {
+   "objeto": "Ayuda a domicilio en municipio de la provincia",
+   "importe": 310000,
+   "anio": 2024
+  },
+  {
+   "objeto": "Respiro familiar y ayuda a domicilio",
+   "importe": 185000,
+   "anio": 2025
+  }
+ ],
+ "personal": [
+  {
+   "rol": "coordinador",
+   "anios": 7
+  }
+ ],
+ "auxiliares": [
+  {
+   "id": "A01",
+   "certificado": true,
+   "anios": 9,
+   "horas_15_anios": 12000,
+   "edad": 44
+  },
+  {
+   "id": "A02",
+   "certificado": true,
+   "anios": 6,
+   "horas_15_anios": 8000,
+   "edad": 39
+  },
+  {
+   "id": "A03",
+   "certificado": true,
+   "anios": 4,
+   "horas_15_anios": 5600,
+   "edad": 31
+  },
+  {
+   "id": "A04",
+   "certificado": true,
+   "anios": 11,
+   "horas_15_anios": 15000,
+   "edad": 52
+  },
+  {
+   "id": "A05",
+   "certificado": true,
+   "anios": 3,
+   "horas_15_anios": 4100,
+   "edad": 27
+  },
+  {
+   "id": "A06",
+   "certificado": true,
+   "anios": 7,
+   "horas_15_anios": 9800,
+   "edad": 45
+  },
+  {
+   "id": "A07",
+   "certificado": true,
+   "anios": 5,
+   "horas_15_anios": 7000,
+   "edad": 36
+  },
+  {
+   "id": "A08",
+   "certificado": true,
+   "anios": 8,
+   "horas_15_anios": 10500,
+   "edad": 48
+  },
+  {
+   "id": "A09",
+   "certificado": false,
+   "anios": 12,
+   "horas_15_anios": 16000,
+   "edad": 51
+  },
+  {
+   "id": "A10",
+   "certificado": false,
+   "anios": 6,
+   "horas_15_anios": 8200,
+   "edad": 46
+  },
+  {
+   "id": "A11",
+   "certificado": false,
+   "anios": 4,
+   "horas_15_anios": 5200,
+   "edad": 34
+  },
+  {
+   "id": "A12",
+   "certificado": false,
+   "anios": 3,
+   "horas_15_anios": 2300,
+   "edad": 29
+  },
+  {
+   "id": "A13",
+   "certificado": false,
+   "anios": 2,
+   "horas_15_anios": 2900,
+   "edad": 41
+  },
+  {
+   "id": "A14",
+   "certificado": false,
+   "anios": 5,
+   "horas_15_anios": 1700,
+   "edad": 23
+  }
+ ],
+ "tesoreria_disponible": 70000
+}

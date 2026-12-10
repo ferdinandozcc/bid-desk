@@ -89,5 +89,15 @@
   "aval_anual_pct": 1,
   "meses_garantia_tras_fin": 12
  },
- "nota_caja": "Supuestos ilustrativos: 30 días para aprobar cada certificación (el máximo legal), un 6% anual de interés por financiar el circulante y un 1% anual por el aval de la garantía durante el contrato y 12 meses más. Cada empresa pone los suyos."
+ "nota_caja": "Supuestos ilustrativos: 30 días para aprobar cada certificación (el máximo legal), un 6% anual de interés por financiar el circulante y un 1% anual por el aval de la garantía durante el contrato y 12 meses más. Cada empresa pone los suyos.",
+ "finalizacion": {
+  "minimo_asistencia_pct": 75,
+  "nota": "Un alumno termina si asiste al menos al 75% de las sesiones, la regla habitual en formación subvencionada."
+ },
+ "venta_fundae": {
+  "tarifa_hora_participante": 9,
+  "plantilla": 60,
+  "base_media": 19000,
+  "nota": "Supuestos ilustrativos del adjudicatario tipo: 60 trabajadores con una base de cotización media de 19.000 € al año, y una tarifa de 9 € por hora y participante."
+ }
 }

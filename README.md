@@ -6,6 +6,8 @@
 
 **[Abrir la demo](https://ferdinandozcc.github.io/bid-desk/)** · funciona en el móvil, sin instalar nada · empresas, pliegos e importes ficticios; fuentes públicas reales en la Action diaria
 
+**El plan.** Una empresa usa bid-desk primero en sus propias licitaciones y después lo vende como servicio (SaaS) a empresas de otros sectores que también licitan. Cada sector es una carpeta con sus reglas, así que venderlo a uno nuevo no obliga a rehacer el producto.
+
 Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, mercado, apuestas, árbol de decisión, riesgos y un producto que funciona.
 
 ## Si tienes dos minutos
@@ -20,12 +22,13 @@ Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, 
 
 ## En una página
 
-1. **El mercado es grande y está poco disputado.** En España se publicaron 206.242 licitaciones en 2024, por 113.091 M€ sin impuestos, con una media de 2,94 licitadores.<sup>[1]</sup>
-2. **El importe está muy concentrado.** El 0,2% de las 59.745 empresas adjudicatarias se llevó el 53% del importe en 2025.<sup>[2]</sup> Nuestra lectura es que, para una pyme, la barrera es la solvencia que se exige.
-3. **Buscar y leer pliegos con IA ya es un producto común.** Hay herramientas desde 49 € al mes.<sup>[4]</sup> bid-desk cubre todo eso, pero no compite ahí.
-4. **bid-desk compite en los dos extremos.** Cuando falta un requisito, propone socios que lo tienen, con los contratos que lo prueban. Después de ganar, sigue cada obligación del contrato, su evidencia, la penalidad que arriesga y la justificación de cada euro.
-5. **Además abre dos negocios nuevos.** Uno es vender formación dentro de las licitaciones de otros sectores. El otro es un radar de órganos donde casi nadie compite.
-6. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
+1. **El plan es usarlo en casa y venderlo fuera.** Primero sirve para las licitaciones propias. Después se vende como SaaS a empresas de otros sectores, y cada sector nuevo es una carpeta, no un producto nuevo.
+2. **El mercado es grande y está poco disputado.** En España se publicaron 206.242 licitaciones en 2024, por 113.091 M€ sin impuestos, con una media de 2,94 licitadores.<sup>[1]</sup>
+3. **El importe está muy concentrado.** El 0,2% de las 59.745 empresas adjudicatarias se llevó el 53% del importe en 2025.<sup>[2]</sup> Nuestra lectura es que, para una pyme, la barrera es la solvencia que se exige.
+4. **Buscar y leer pliegos con IA ya es un producto común.** Hay herramientas desde 49 € al mes.<sup>[4]</sup> bid-desk cubre todo eso, pero no compite ahí.
+5. **bid-desk compite en los dos extremos.** Cuando falta un requisito, propone socios que lo tienen, con los contratos que lo prueban. Después de ganar, sigue cada obligación del contrato, su evidencia, la penalidad que arriesga y la justificación de cada euro.
+6. **Hay dos ideas extra, aparte del plan.** Una sirve a una empresa de formación, porque muchos pliegos de otros sectores exigen o puntúan formar al personal y esa formación se puede vender a quien se presenta. La otra es un radar de órganos donde casi nadie compite.
+7. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
 
 ---
 
@@ -74,7 +77,7 @@ flowchart LR
 |---|---|---|
 | **★ Socios de solvencia** | Cuando falta un requisito de solvencia, busca en las adjudicaciones públicas quién lo cumple y con qué contratos lo prueba | El resto de herramientas se quedan en el no. Cada cliente nuevo es un socio posible para los demás, así que el producto mejora con cada alta |
 | **★ Ejecución trazable** | Cada cláusula se convierte en una obligación con su evidencia, su frecuencia y la penalidad que arriesga. Cada gasto se liga a una partida y a un requisito | Es la parte que nadie automatiza y la que más dinero hace perder. Una empresa que lleva años justificando formación ante FUNDAE y el SEPE ya domina esta disciplina |
-| **★ Formación dentro de otras licitaciones** | Detecta en pliegos de limpieza, software u obras la formación que se puntúa o se exige | Convierte cada licitación de otro sector en un cliente posible para una empresa de formación, con la necesidad y el plazo ya definidos |
+| **★ Formación dentro de otras licitaciones** *(idea extra, para una empresa de formación)* | Detecta en pliegos de limpieza, software u obras la formación que se puntúa o se exige | Convierte cada licitación de otro sector en un cliente posible para una empresa de formación, con la necesidad y el plazo ya definidos |
 | **★ Radar de poca competencia** | Ordena órganos de contratación por ofertas recibidas de media | Con una mediana de 2 licitadores, elegir dónde competir pesa tanto como cómo hacerlo |
 
 ---

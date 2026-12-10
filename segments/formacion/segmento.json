@@ -82,5 +82,12 @@
   "gastos_generales_pct": 12,
   "beneficio_pct": 8
  },
- "nota_escandallo": "Costes unitarios ilustrativos: cada empresa pone los suyos en su carpeta."
+ "nota_escandallo": "Costes unitarios ilustrativos: cada empresa pone los suyos en su carpeta.",
+ "caja": {
+  "dias_aprobacion": 30,
+  "interes_anual_pct": 6,
+  "aval_anual_pct": 1,
+  "meses_garantia_tras_fin": 12
+ },
+ "nota_caja": "Supuestos ilustrativos: 30 días para aprobar cada certificación (el máximo legal), un 6% anual de interés por financiar el circulante y un 1% anual por el aval de la garantía durante el contrato y 12 meses más. Cada empresa pone los suyos."
 }

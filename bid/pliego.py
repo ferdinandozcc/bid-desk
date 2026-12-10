@@ -37,6 +37,8 @@ class Pliego:
     baja_pts: float | None = None
     garantia_pct: float | None = None
     pago: str | None = None
+    pagador: str | None = None
+    pagina_pagador: int | None = None
     obligaciones: list[dict] = field(default_factory=list)
     penalidades: list[dict] = field(default_factory=list)
 
@@ -113,6 +115,8 @@ def extract(path: str | Path) -> Pliego:
                 p.garantia_pct = float(m.group(1))
             if (m := re.search(r"El pago se realizará mediante (.+?)\.$", s)):
                 p.pago = m.group(1)
+            if re.match(r"^El órgano de contratación pertenece a ", s):
+                p.pagador, p.pagina_pagador = s, num
             if (m := re.search(r"^(.+?) se penalizará con el ([\d,]+)% del precio del contrato por cada (.+?)\.$", s)):
                 p.penalidades.append({"id": f"P{len(p.penalidades) + 1}", "hecho": m.group(1), "pct": _num(m.group(2)),
                                       "por": m.group(3), "cita": s, "pagina": num})

@@ -30,5 +30,6 @@
    "anios": 9
   }
  ],
- "descripcion": "Empresa de limpieza de edificios públicos, colegios y oficinas, con personal propio y maquinaria."
+ "descripcion": "Empresa de limpieza de edificios públicos, colegios y oficinas, con personal propio y maquinaria.",
+ "tesoreria_disponible": 60000
 }

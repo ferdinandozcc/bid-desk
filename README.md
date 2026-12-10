@@ -28,7 +28,9 @@ Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, 
 4. **Buscar y leer pliegos con IA ya es un producto común.** Hay herramientas desde 49 € al mes.<sup>[4]</sup> bid-desk cubre todo eso, pero no compite ahí.
 5. **bid-desk compite en los dos extremos.** Cuando falta un requisito, propone socios que lo tienen, con los contratos que lo prueban. Después de ganar, sigue cada obligación del contrato, su evidencia, la penalidad que arriesga y la justificación de cada euro.
 6. **Hay dos ideas extra, aparte del plan.** Una sirve a una empresa de formación, porque muchos pliegos de otros sectores exigen o puntúan formar al personal y esa formación se puede vender a quien se presenta. La otra es un radar de las administraciones donde casi nadie se presenta.
-7. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
+7. **La caja entra en la decisión (nuevo).** Una pyme que licita no suele caer por el margen, sino por la caja. bid-desk cruza cada pliego con lo que tarda en pagar su administración según Hacienda, y dice cuánta caja hace falta hasta el primer cobro.<sup>[13]</sup>
+8. **A qué sector venderle primero, con datos (nuevo).** Arquitectura e ingeniería, y después servicios a empresas, por número de clientes posibles, fragmentación, tamaño de contrato y presión de precio. La tabla está en el apartado 3.
+9. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
 
 ---
 
@@ -69,16 +71,37 @@ flowchart LR
   G --> T[★ Trazabilidad del gasto]
   B -. pliegos de otros sectores .-> X[★ Formación dentro de otras licitaciones]
   A -. adjudicaciones .-> R[★ Radar de poca competencia]
+  C -. quién paga y cuándo .-> K[★ Caja y cobro]
   classDef dif fill:#fff6dd,stroke:#f2c14e,color:#5c4300;
-  class S,O,T,X,R dif;
+  class S,O,T,X,R,K dif;
 ```
 
 | | Qué es | Por qué gana |
 |---|---|---|
 | **★ Socios de solvencia** | Cuando falta un requisito de solvencia, busca en las adjudicaciones públicas quién lo cumple y con qué contratos lo prueba | El resto de herramientas se quedan en el no. Cada cliente nuevo es un socio posible para los demás, así que el producto mejora con cada alta |
 | **★ Ejecución trazable** | Cada cláusula se convierte en una obligación con su evidencia, su frecuencia y la penalidad que arriesga. Cada gasto se liga a una partida y a un requisito | Es la parte que nadie automatiza y la que más dinero hace perder. Una empresa que lleva años justificando formación ante FUNDAE y el SEPE ya domina esta disciplina |
+| **★ Caja y cobro** | Cruza cada pliego con el plazo medio de pago real de su administración, que publica Hacienda cada mes, y calcula la caja necesaria hasta el primer cobro, lo que cuesta financiarla y el aval de la garantía. Compara el mismo contrato con 28 administraciones | Las herramientas del mercado se paran en la adjudicación. Ganar un contrato que no se puede financiar es peor que perderlo, y ese riesgo se ve antes de presentar |
 | **★ Formación dentro de otras licitaciones** *(idea extra, para una empresa de formación)* | Detecta en pliegos de limpieza, software u obras la formación que se puntúa o se exige | Convierte cada licitación de otro sector en un cliente posible para una empresa de formación, con la necesidad y el plazo ya definidos |
 | **★ Radar de poca competencia** *(idea extra)* | Ordena las administraciones que contratan según cuántas ofertas reciben de media | Con una mediana de 2 licitadores, elegir dónde competir pesa tanto como cómo hacerlo |
+
+### A qué sector venderle primero
+
+Las adjudicaciones públicas por sector dicen dónde empezar a vender, sin depender de intuiciones.<sup>[12]</sup> El cálculo está en [`bid/sectores.py`](bid/sectores.py) y los datos, con su fuente, en [`data/sectores.json`](data/sectores.json).
+
+| # | Sector | Empresas que ganan (35) | Cinco mayores (20) | Contrato medio (25) | Baja mediana (20) | Puntuación |
+|---|---|---|---|---|---|---|
+| 1 | Arquitectura e ingeniería (CPV 71) | 13.892 | 7% | 194 mil € | 15% | **3,65** |
+| 2 | Servicios a empresas (CPV 79) | 16.384 | 11,9% | 162 mil € | 4,7% | **3,15** |
+| 3 | Servicios recreativos, culturales y deportivos (CPV 92) | 15.740 | 10,6% | 67 mil € | 0% | **2,51** |
+| 4 | Reparación y mantenimiento (CPV 50) | 11.636 | 20,7% | 401 mil € | 1,8% | **2,46** |
+| 5 | Limpieza, residuos y medio ambiente (CPV 90) | 6.418 | 35,3% | 535 mil € | 10,5% | **1,98** |
+| 6 | Sanidad y servicios sociales (CPV 85) | 7.472 | 26,2% | 367 mil € | 1,3% | **1,42** |
+| 7 | Tecnologías de la información (CPV 72) | 6.494 | 30,7% | 331 mil € | 3,8% | **1,16** |
+| 8 | Hostelería y restauración (CPV 55) | 9.625 | 36,2% | 89 mil € | 0% | **0,62** |
+
+**Primero, arquitectura e ingeniería.** 13.892 empresas distintas han ganado contratos, las cinco mayores solo se llevan el 7% del importe y la baja mediana es del 15%. Hay muchos clientes posibles, ninguno con un departamento de licitaciones que nos haga la competencia, y el precio aprieta, que es donde más ayudan el escandallo y la caja. **Después, servicios a empresas.** Mover cualquier peso 10 puntos arriba o abajo no cambia el primero.
+
+Entre paréntesis, el peso de cada criterio, que es un supuesto. Cada criterio se escala de 0 a 5 entre los sectores de la tabla. Limpieza y TIC son los ejemplos de la demo, no los primeros por datos. Las cifras son históricas acumuladas, no de un solo año. El sector de formación es el propio, así que no compite en esta tabla.
 
 ---
 
@@ -121,8 +144,9 @@ Cada apuesta tiene una forma barata de probarla y un criterio para pararla.
 | ★ Ejecución trazable | Una empresa paga por no perder penalidades y justificar sin sustos | 1 contrato vivo con su registro de obligaciones | 0 penalidades por obligaciones registradas en 3 meses | El registro no se actualiza sin que alguien lo persiga |
 | ★ Formación en otras licitaciones *(idea extra)* | Quien licita en otro sector compra la formación que el pliego pide | Contactar a los adjudicatarios de 10 pliegos con formación obligatoria | 2 propuestas aceptadas | Ningún adjudicatario lo ve como un problema que pagar |
 | ★ Radar de poca competencia *(idea extra)* | Licitar donde compiten pocos sube la tasa de éxito | Comparar la tasa de éxito en órganos señalados y en el resto durante un trimestre | Más éxito en los señalados | Sin diferencia |
+| ★ Caja y cobro | Una pyme cambia a qué licita, o cómo lo financia, cuando ve la caja que necesita antes de presentar | Revisar con 3 clientes sus últimos 10 pliegos con el pagador y la caja calculados | En 2 de los 3 la caja cambia al menos una decisión | Ninguna decisión cambia |
 | Crédito de formación sin usar *(sin construir)* | Las empresas con crédito sin usar responden a un aviso con su importe estimado | Una página que estima el crédito con los datos públicos de la empresa | Un 5% de contactos pide propuesta | Menos del 1% |
-| Financiación de contratos *(sin construir)* | Un contrato con ejecución trazable consigue avales y anticipos más baratos | Hablar con 3 entidades financieras con el registro de un contrato real | Una entidad ofrece mejores condiciones | Ninguna valora la trazabilidad |
+| Financiación de contratos *(dimensionada en ★ Caja y cobro, sin acuerdos aún)* | Un contrato con ejecución trazable consigue avales y anticipos más baratos | Hablar con 3 entidades financieras con el registro de un contrato real | Una entidad ofrece mejores condiciones | Ninguna valora la trazabilidad |
 | Encaje semántico con embeddings *(sin construir)* | Encuentra más licitaciones útiles que el CPV y las palabras clave | Comparar con la versión actual sobre un mes de feed real | Un 20% más de licitaciones relevantes | Menos de un 5% |
 
 ---
@@ -179,6 +203,8 @@ gantt
 | ★ Ejecución | Registro de obligaciones con evidencias, vencimientos y exposición a penalidades | [`bid/execution.py`](bid/execution.py) | Funciona |
 | ★ Gasto | Cada gasto contra partidas, periodo, documentos, requisito y topes | [`bid/ledger.py`](bid/ledger.py) | Funciona |
 | ★ Formación en otras licitaciones | Formación puntuable u obligatoria en pliegos de otros sectores, con las horas | [`bid/execution.py`](bid/execution.py) | Funciona |
+| ★ Caja y cobro | Pagador citado del pliego, días hasta cobrar con el plazo medio de pago real, caja hasta el primer cobro, coste de financiarla y del aval, y el mismo contrato con 28 administraciones | [`bid/caja.py`](bid/caja.py), [`data/pmp.json`](data/pmp.json) | Funciona con datos reales de agosto de 2026 |
+| A qué sector vender | Ranking de sectores con datos de adjudicaciones, pesos a la vista y prueba de sensibilidad | [`bid/sectores.py`](bid/sectores.py), [`data/sectores.json`](data/sectores.json) | Funciona |
 
 Tres de estos pasos (leer el pliego, comprobar el encaje y revisar la justificación) también existen como agentes evaluados en la biblioteca [Agents](https://github.com/ferdinandozcc/Agents), cada uno con un caso adversarial.
 
@@ -244,4 +270,7 @@ La Action diaria [`watch.yml`](.github/workflows/watch.yml) lee las fuentes en v
 10. [Tech.eu sobre Altura](https://tech.eu/2025/06/09/altura-raises-eur8m-for-ai-powered-bid-management-platform/).
 11. Datos abiertos: [licitaciones de la Plataforma de Contratación](https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/licitaciones_plataforma_contratacion.aspx) y [Base de Datos Nacional de Subvenciones](https://datos.gob.es/es/catalogo/e05250001-base-de-datos-nacional-de-subvenciones).
 
-*Las empresas, los pliegos, los importes y las adjudicaciones de la demo son ficticios. Las fuentes en vivo son públicas.*
+12. [LicitaPilot, mercado por sector](https://licitapilot.com/mercado), agregados de la Plataforma de Contratación por división CPV, consultado el 10 de diciembre de 2026.
+13. Ministerio de Hacienda, [periodo medio de pago a proveedores de agosto de 2026](https://www.hacienda.gob.es/en-gb/prensa/noticias/paginas/2026/20261022-np-pmp-agosto.aspx), nota de prensa del 22 de octubre de 2026. El plazo legal, 30 días para aprobar cada certificación y 30 para pagarla, está en el artículo 198.4 de la Ley 9/2017.
+
+*Las empresas, los pliegos, los importes y las adjudicaciones de la demo son ficticios. Los plazos de pago de las administraciones y los datos de sectores son reales. Las fuentes en vivo son públicas.*

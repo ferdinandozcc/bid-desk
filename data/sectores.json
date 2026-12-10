@@ -1,0 +1,113 @@
+{
+ "fuente": "LicitaPilot, agregados por división CPV de la Plataforma de Contratación del Sector Público, cifras históricas acumuladas",
+ "consultado": "2026-12-10",
+ "nota": "Cifras históricas acumuladas, no de un solo año. El sector de formación es el propio, donde se usa la herramienta primero, así que se muestra pero no compite por ser el primero en venderse.",
+ "propio": "80",
+ "pesos": {
+  "clientes": 35,
+  "fragmentacion": 20,
+  "ticket": 25,
+  "presion_precio": 20
+ },
+ "sectores": [
+  {
+   "cpv": "90",
+   "nombre": "Limpieza, residuos y medio ambiente",
+   "adjudicadas": 31936,
+   "adjudicado_meur": 17074.8,
+   "ticket_keur": 535,
+   "adjudicatarios": 6418,
+   "top5_pct": 35.3,
+   "baja_mediana_pct": 10.5,
+   "url": "https://licitapilot.com/mercado/90"
+  },
+  {
+   "cpv": "80",
+   "nombre": "Educación y formación",
+   "adjudicadas": 14083,
+   "adjudicado_meur": 1888.4,
+   "ticket_keur": 134,
+   "adjudicatarios": 5074,
+   "top5_pct": 30.2,
+   "baja_mediana_pct": 7.1,
+   "url": "https://licitapilot.com/mercado/80"
+  },
+  {
+   "cpv": "72",
+   "nombre": "Tecnologías de la información",
+   "adjudicadas": 40122,
+   "adjudicado_meur": 13262.4,
+   "ticket_keur": 331,
+   "adjudicatarios": 6494,
+   "top5_pct": 30.7,
+   "baja_mediana_pct": 3.8,
+   "url": "https://licitapilot.com/mercado/72"
+  },
+  {
+   "cpv": "79",
+   "nombre": "Servicios a empresas",
+   "adjudicadas": 64323,
+   "adjudicado_meur": 10412.2,
+   "ticket_keur": 162,
+   "adjudicatarios": 16384,
+   "top5_pct": 11.9,
+   "baja_mediana_pct": 4.7,
+   "url": "https://licitapilot.com/mercado/79"
+  },
+  {
+   "cpv": "85",
+   "nombre": "Sanidad y servicios sociales",
+   "adjudicadas": 33586,
+   "adjudicado_meur": 12316.9,
+   "ticket_keur": 367,
+   "adjudicatarios": 7472,
+   "top5_pct": 26.2,
+   "baja_mediana_pct": 1.3,
+   "url": "https://licitapilot.com/mercado/85"
+  },
+  {
+   "cpv": "50",
+   "nombre": "Reparación y mantenimiento",
+   "adjudicadas": 56162,
+   "adjudicado_meur": 22511.2,
+   "ticket_keur": 401,
+   "adjudicatarios": 11636,
+   "top5_pct": 20.7,
+   "baja_mediana_pct": 1.8,
+   "url": "https://licitapilot.com/mercado/50"
+  },
+  {
+   "cpv": "71",
+   "nombre": "Arquitectura e ingeniería",
+   "adjudicadas": 50561,
+   "adjudicado_meur": 9803.3,
+   "ticket_keur": 194,
+   "adjudicatarios": 13892,
+   "top5_pct": 7.0,
+   "baja_mediana_pct": 15.0,
+   "url": "https://licitapilot.com/mercado/71"
+  },
+  {
+   "cpv": "55",
+   "nombre": "Hostelería y restauración",
+   "adjudicadas": 20000,
+   "adjudicado_meur": 1776.6,
+   "ticket_keur": 89,
+   "adjudicatarios": 9625,
+   "top5_pct": 36.2,
+   "baja_mediana_pct": 0.0,
+   "url": "https://licitapilot.com/mercado/55"
+  },
+  {
+   "cpv": "92",
+   "nombre": "Servicios recreativos, culturales y deportivos",
+   "adjudicadas": 41764,
+   "adjudicado_meur": 2794.1,
+   "ticket_keur": 67,
+   "adjudicatarios": 15740,
+   "top5_pct": 10.6,
+   "baja_mediana_pct": 0.0,
+   "url": "https://licitapilot.com/mercado/92"
+  }
+ ]
+}

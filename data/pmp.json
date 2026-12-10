@@ -1,0 +1,215 @@
+{
+ "fuente": "Ministerio de Hacienda, nota de prensa del 22 de octubre de 2026 sobre el periodo medio de pago a proveedores (PMP global en días)",
+ "url": "https://www.hacienda.gob.es/en-gb/prensa/noticias/paginas/2026/20261022-np-pmp-agosto.aspx",
+ "mes": "agosto de 2026",
+ "media_ccaa": 27.05,
+ "media_entidades_locales_cesion": 30.15,
+ "nota": "El PMP mide cuántos días tarda cada administración en pagar a sus proveedores. Los ayuntamientos son los principales que recoge la nota.",
+ "entidades": [
+  {
+   "nombre": "Administración General del Estado",
+   "tipo": "Estado",
+   "pmp": 26.46,
+   "alias": [
+    "Administración Central",
+    "Ministerio"
+   ]
+  },
+  {
+   "nombre": "Andalucía",
+   "tipo": "Comunidad autónoma",
+   "pmp": 22.08,
+   "alias": [
+    "Junta de Andalucía",
+    "Comunidad Autónoma de Andalucía"
+   ]
+  },
+  {
+   "nombre": "Aragón",
+   "tipo": "Comunidad autónoma",
+   "pmp": 17.5,
+   "alias": [
+    "Gobierno de Aragón",
+    "Comunidad Autónoma de Aragón"
+   ]
+  },
+  {
+   "nombre": "Principado de Asturias",
+   "tipo": "Comunidad autónoma",
+   "pmp": 32.86,
+   "alias": []
+  },
+  {
+   "nombre": "Illes Balears",
+   "tipo": "Comunidad autónoma",
+   "pmp": 53.42,
+   "alias": [
+    "Islas Baleares",
+    "Govern de les Illes Balears"
+   ]
+  },
+  {
+   "nombre": "Canarias",
+   "tipo": "Comunidad autónoma",
+   "pmp": 23.02,
+   "alias": [
+    "Comunidad Autónoma de Canarias",
+    "Gobierno de Canarias"
+   ]
+  },
+  {
+   "nombre": "Cantabria",
+   "tipo": "Comunidad autónoma",
+   "pmp": 38.51,
+   "alias": [
+    "Gobierno de Cantabria"
+   ]
+  },
+  {
+   "nombre": "Castilla y León",
+   "tipo": "Comunidad autónoma",
+   "pmp": 28.44,
+   "alias": [
+    "Junta de Castilla y León"
+   ]
+  },
+  {
+   "nombre": "Castilla-La Mancha",
+   "tipo": "Comunidad autónoma",
+   "pmp": 24.06,
+   "alias": [
+    "Junta de Comunidades de Castilla-La Mancha"
+   ]
+  },
+  {
+   "nombre": "Cataluña",
+   "tipo": "Comunidad autónoma",
+   "pmp": 32.0,
+   "alias": [
+    "Generalitat de Catalunya"
+   ]
+  },
+  {
+   "nombre": "Extremadura",
+   "tipo": "Comunidad autónoma",
+   "pmp": 20.25,
+   "alias": [
+    "Junta de Extremadura"
+   ]
+  },
+  {
+   "nombre": "Galicia",
+   "tipo": "Comunidad autónoma",
+   "pmp": 18.89,
+   "alias": [
+    "Xunta de Galicia"
+   ]
+  },
+  {
+   "nombre": "Comunidad de Madrid",
+   "tipo": "Comunidad autónoma",
+   "pmp": 18.53,
+   "alias": []
+  },
+  {
+   "nombre": "Región de Murcia",
+   "tipo": "Comunidad autónoma",
+   "pmp": 42.38,
+   "alias": []
+  },
+  {
+   "nombre": "Comunidad Foral de Navarra",
+   "tipo": "Comunidad autónoma",
+   "pmp": 25.18,
+   "alias": [
+    "Gobierno de Navarra"
+   ]
+  },
+  {
+   "nombre": "País Vasco",
+   "tipo": "Comunidad autónoma",
+   "pmp": 24.94,
+   "alias": [
+    "Gobierno Vasco",
+    "Euskadi"
+   ]
+  },
+  {
+   "nombre": "La Rioja",
+   "tipo": "Comunidad autónoma",
+   "pmp": 26.58,
+   "alias": [
+    "Gobierno de La Rioja"
+   ]
+  },
+  {
+   "nombre": "Comunitat Valenciana",
+   "tipo": "Comunidad autónoma",
+   "pmp": 28.29,
+   "alias": [
+    "Comunidad Valenciana",
+    "Generalitat Valenciana"
+   ]
+  },
+  {
+   "nombre": "Ayuntamiento de Barcelona",
+   "tipo": "Ayuntamiento",
+   "pmp": 11.73,
+   "alias": []
+  },
+  {
+   "nombre": "Ayuntamiento de Madrid",
+   "tipo": "Ayuntamiento",
+   "pmp": 16.34,
+   "alias": []
+  },
+  {
+   "nombre": "Ayuntamiento de Zaragoza",
+   "tipo": "Ayuntamiento",
+   "pmp": 19.38,
+   "alias": []
+  },
+  {
+   "nombre": "Ayuntamiento de Málaga",
+   "tipo": "Ayuntamiento",
+   "pmp": 19.98,
+   "alias": []
+  },
+  {
+   "nombre": "Ayuntamiento de Valencia",
+   "tipo": "Ayuntamiento",
+   "pmp": 27.17,
+   "alias": []
+  },
+  {
+   "nombre": "Ayuntamiento de Sevilla",
+   "tipo": "Ayuntamiento",
+   "pmp": 30.37,
+   "alias": []
+  },
+  {
+   "nombre": "Ayuntamiento de A Coruña",
+   "tipo": "Ayuntamiento",
+   "pmp": 30.64,
+   "alias": []
+  },
+  {
+   "nombre": "Ayuntamiento de Murcia",
+   "tipo": "Ayuntamiento",
+   "pmp": 36.38,
+   "alias": []
+  },
+  {
+   "nombre": "Ayuntamiento de Las Palmas de Gran Canaria",
+   "tipo": "Ayuntamiento",
+   "pmp": 48.4,
+   "alias": []
+  },
+  {
+   "nombre": "Ayuntamiento de Palma",
+   "tipo": "Ayuntamiento",
+   "pmp": 51.69,
+   "alias": []
+  }
+ ]
+}

@@ -42,12 +42,13 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 30px;color:var(--muted);fon
 sup{font-size:10px;color:var(--blue)}
 @media(max-width:900px){.kpis,.bets{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.card.plan{border:2px solid #f2c14e;background:#fffaf0}
 </style>
 </head>
 <body>
 <header><div class="hwrap">
  <div class="top">
-  <div><h1>bid-desk</h1><div class="sub">Licitaciones y subvenciones con agentes, carpetas y skills: encontrarlas, leer las reglas con citas, ver si encajan, preparar la oferta y trazar cada euro tras la adjudicación</div></div>
+  <div><h1>bid-desk</h1><div class="sub">Una herramienta para preparar licitaciones que una empresa usa en las suyas y después vende como servicio a empresas de otros sectores</div></div>
   <label class="sub">Sector (cada sector es una carpeta) <select id="segSel"></select></label>
  </div>
  <nav id="nav">
@@ -66,6 +67,10 @@ sup{font-size:10px;color:var(--blue)}
 </div></header>
 <main>
 <section id="caso">
+ <div class="card plan"><h2>El plan</h2>
+  <p>Usar la herramienta primero en las licitaciones propias y venderla después como servicio (SaaS) a empresas de otros sectores que también licitan. Cada sector es una carpeta con sus reglas, así que venderla a un sector nuevo no obliga a rehacer el producto.</p>
+  <p class="small">Prueba el selector de sector de arriba. Limpieza de edificios y Servicios TIC son dos clientes posibles, cada uno en su carpeta.</p>
+ </div>
  <div class="kpis">
   <div class="kpi"><div class="v">206.242</div><div class="l">licitaciones publicadas en España en 2024, por 113.091 M€ sin impuestos<sup>1</sup></div></div>
   <div class="kpi"><div class="v">2,94</div><div class="l">licitadores de media por procedimiento; la mediana es 2<sup>1</sup></div></div>
@@ -73,7 +78,6 @@ sup{font-size:10px;color:var(--blue)}
   <div class="kpi"><div class="v">+27,8%</div><div class="l">creció el importe licitado en 2025, hasta 143.922 M€<sup>3</sup></div></div>
  </div>
  <div class="card"><h2>La decisión</h2>
-  <p><b>El plan.</b> La herramienta se usa primero en las licitaciones propias y después se vende como servicio (SaaS) a empresas de otros sectores que también licitan. Cada sector es una carpeta, así que venderla a uno nuevo no obliga a rehacer el producto.</p>
   <p>Buscar licitaciones y analizar pliegos con IA ya lo venden varias empresas, algunas desde 49 € al mes<sup>4</sup>. Esa parte se cubre entera, pero no es donde se gana.</p>
   <p><b>La apuesta está en los dos extremos que nadie cubre bien.</b> Uno es ganar con un socio cuando te falta solvencia. El otro es no perder dinero después de ganar, que es la disciplina de trazabilidad que una empresa de formación ya practica cada día ante FUNDAE y el SEPE.</p>
  </div>

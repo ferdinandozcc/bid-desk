@@ -14,11 +14,12 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from bid import execution, ledger, market, matrix, offer, watch
+from bid import caja, execution, ledger, market, matrix, offer, sectores, watch
 from bid.pliego import check, extract
 
 HOY = date.fromisoformat(os.getenv("BID_HOY", "2026-12-10"))
 ROOT = Path(__file__).parent
+PMP = caja.cargar_pmp()
 BDNS_URL = os.getenv("BDNS_URL", "https://www.infosubvenciones.es/bdnstrans/api/convocatorias/busqueda?page=0&pageSize=50")
 
 
@@ -62,6 +63,14 @@ def pliego_view(p, emp: dict, seg: dict, awards: list[dict], segname: str, ejec:
     for v in vc:
         if v.get("horas") and sub:
             v["horas_totales"] = v["horas"] * sub["params"]["trabajadores"] * max(1, meses // 12)
+    if ejec:
+        precio, origen_precio = ejec["importe_adjudicado"], "el importe adjudicado"
+    elif precio_ref >= esc["precio_minimo"]:
+        precio, origen_precio = precio_ref, "el presupuesto menos la baja media del sector"
+    else:
+        precio = min(esc["precio_objetivo"], p.presupuesto or 0)
+        origen_precio = "el precio objetivo del escandallo, porque con la baja media del sector se perdería dinero"
+    cj = {**caja.caja(p, precio, esc["precio_minimo"], meses, seg, emp, PMP), "origen_precio": origen_precio}
     es = lambda x: f"{x:.1f}".rstrip("0").rstrip(".").replace(".", ",")  # noqa: E731
     if mat["decision"] == "No-go":
         final = {"decision": "No-go", "por": "falta un requisito de solvencia que no da tiempo a cubrir" + ("" if esc["rentable"] else
@@ -78,6 +87,16 @@ def pliego_view(p, emp: dict, seg: dict, awards: list[dict], segname: str, ejec:
                                                       "las brechas se cierran antes del plazo, y el precio deja margen")}
     else:
         final = {"decision": mat["decision"], "por": "cumple la solvencia y el precio deja margen"}
+    quien = cj["pagador"]["nombre"] if cj["pagador"] else "esta administración"
+    if final["decision"] != "No-go" and cj["margen"] > 0 and cj["coste_caja"] >= cj["margen"]:
+        final = {"decision": "No-go", "por": f"con lo que tarda en pagar {quien}, financiar el cobro se come todo el margen"}
+    elif final["decision"] != "No-go" and cj["hueco"]:
+        final = {"decision": "Go con condiciones" if final["decision"] == "Go" else final["decision"],
+                 "por": final["por"] + f". Antes de firmar hay que cubrir {_eur(cj['hueco'])} de caja hasta el primer cobro, "
+                        f"porque con el plazo de pago de {quien} se cobra a unos {cj['dias_cobro']} días"}
+    elif final["decision"] != "No-go" and cj["pct_margen"] and cj["pct_margen"] >= 10:
+        final = {**final, "por": final["por"] + f". Además, cobrar a {cj['dias_cobro']} días se come "
+                                                f"el {cj['pct_margen']:.0f}% del margen"}
     return {
         "decision_final": final,
         "expediente": p.expediente, "presupuesto": p.presupuesto, "plazo": p.plazo,
@@ -88,9 +107,13 @@ def pliego_view(p, emp: dict, seg: dict, awards: list[dict], segname: str, ejec:
         "supuestos_precio": {"baja media histórica (%)": media, "baja del percentil 75 (%)": rival,
                              "contratos en la muestra": comp["contratos"]},
         "baja_pts": p.baja_pts, "memoria": offer.memoria(p), "escandallo": esc, "registro": reg,
-        "venta_cruzada": vc, "presentacion": execution.presentacion(p, emp, mat),
+        "venta_cruzada": vc, "caja": cj, "presentacion": execution.presentacion(p, emp, mat),
         "deuc": [{"apartado": "Parte IV, criterios de selección", "requisito": f["cita"], "declaracion": f["detalle"]}
                  for f in mat["filas"] if f["cumple"]]}
+
+
+def _eur(n: float) -> str:
+    return f"{n:,.0f} €".replace(",", ".")
 
 
 def main() -> int:
@@ -98,7 +121,7 @@ def main() -> int:
     total = len(tenders)
     tenders = watch.abiertas(tenders, HOY.isoformat())
     origen["licitaciones"] += f", con {len(tenders)} abiertas de {total} entradas del feed"
-    out: dict = {"hoy": HOY.isoformat(), "origen": origen, "segmentos": {}}
+    out: dict = {"hoy": HOY.isoformat(), "origen": origen, "segmentos": {}, "mercado_sectores": sectores.informe()}
     failed = False
     for d in sorted((ROOT / "segments").iterdir()):
         seg, emp = _json(d / "segmento.json"), _json(d / "empresa/evidencias.json")

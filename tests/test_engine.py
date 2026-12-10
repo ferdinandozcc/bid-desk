@@ -3,7 +3,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from bid import execution, ledger, market, matrix, offer, watch
+from bid import caja, execution, ledger, market, matrix, offer, sectores, watch
 from bid.pliego import check, extract
 
 ROOT = Path(__file__).parent.parent
@@ -131,3 +131,45 @@ def test_only_open_tenders_are_kept():
     t = [{"id": "A", "estado": "PUB", "plazo": "2027-01-10"}, {"id": "B", "estado": "PUB", "plazo": "2022-01-12"},
          {"id": "C", "estado": "ADJ", "plazo": "2027-02-01"}, {"id": "D", "estado": None, "plazo": None}]
     assert [x["id"] for x in watch.abiertas(t, "2026-12-10")] == ["A", "D"]
+
+
+PMP = caja.cargar_pmp()
+
+
+def test_the_payer_comes_from_a_quoted_sentence_and_real_payment_data():
+    p, _, _ = seg("formacion")
+    assert p.pagador in p.paginas[p.pagina_pagador]
+    assert caja.pagador(p.pagador, PMP)["nombre"] == "Canarias"
+    assert caja.pagador("El órgano de contratación pertenece al Ayuntamiento de Madrid.", PMP)["nombre"] == "Ayuntamiento de Madrid"
+    assert PMP["mes"] and PMP["url"].startswith("https://www.hacienda.gob.es")
+
+
+def test_slower_payers_need_more_cash_and_cost_more():
+    sup = {"dias_aprobacion": 30, "interes_anual_pct": 6, "aval_anual_pct": 1, "meses_garantia_tras_fin": 12}
+    rapido = caja.calcular(120000, 90000, 6, 5, 12, sup, 40000)
+    lento = caja.calcular(120000, 90000, 6, 5, 52, sup, 40000)
+    assert rapido["dias_cobro"] == 42 and lento["dias_cobro"] == 82
+    assert lento["pico_caja"] > rapido["pico_caja"] and lento["coste_caja"] > rapido["coste_caja"]
+    assert lento["hueco"] == lento["pico_caja"] - 40000 and lento["color"] == "a"
+
+
+def test_cash_that_eats_the_whole_margin_is_a_no_go():
+    sup = {"dias_aprobacion": 30, "interes_anual_pct": 30, "aval_anual_pct": 1, "meses_garantia_tras_fin": 12}
+    r = caja.calcular(100000, 98000, 12, 5, 60, sup, None)
+    assert r["coste_caja"] >= r["margen"] and r["color"] == "r"
+
+
+def test_the_go_decision_includes_cash():
+    d = json.loads((ROOT / "data/build.json").read_text())
+    f = d["segmentos"]["formacion"]["pliegos"][0]
+    assert f["caja"]["hueco"] > 0 and "caja hasta el primer cobro" in f["decision_final"]["por"]
+
+
+def test_sector_ranking_excludes_the_home_sector_and_reports_its_sensitivity():
+    inf = sectores.informe()
+    cpvs = [s["cpv"] for s in inf["ranking"]]
+    assert "80" not in cpvs and len(cpvs) == len(set(cpvs))
+    assert inf["ranking"][0]["score"] >= inf["ranking"][-1]["score"]
+    assert all(set(s["puntos"]) == set(sectores.CRIT) for s in inf["ranking"])
+    data = json.loads(sectores.FILE.read_text())
+    assert sectores.ranking(data, {"clientes": 1, "fragmentacion": 0, "ticket": 0, "presion_precio": 0})[0]["cpv"] == "79"

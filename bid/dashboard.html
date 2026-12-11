@@ -109,6 +109,7 @@ select{border:1px solid #4F7A7E}
 <section id="caso">
  <div class="card plan"><h2>El plan</h2>
   <p>Usar la herramienta primero en las licitaciones propias y venderla después como servicio (SaaS) a empresas de otros sectores que también licitan. Cada sector es una carpeta con sus reglas, así que venderla a un sector nuevo no obliga a rehacer el producto.</p>
+  <p class="small"><b>Nuevo, <a href="#como/formacion">el expediente es una carpeta</a>.</b> Cada etapa, del requisito a la justificación, tiene su carpeta y una persona la firma antes de pasar a la siguiente.</p>
   <p class="small">Prueba el selector de sector de arriba. Limpieza de edificios, Servicios TIC y Atención a la dependencia son tres clientes posibles, cada uno en su carpeta.</p>
   <p class="small"><b>Nuevo, ★ <a href="#caja">Caja y cobro</a>.</b> Una empresa que licita no suele caer por el margen, sino por la caja. La herramienta usa el plazo real que tarda en pagar cada administración, publicado por Hacienda, y dice cuánta caja hace falta hasta el primer cobro antes de decidir si se presenta.</p>
  </div>
@@ -196,6 +197,11 @@ select{border:1px solid #4F7A7E}
 </section>
 <section id="gasto" class="hide"><div id="gastoBox"></div></section>
 <section id="como" class="hide">
+ <div class="card" id="expCard"><h2>El expediente es una carpeta <span class="badge">Nuevo</span></h2>
+  <p class="lead">Cada licitación tiene una carpeta con una subcarpeta por etapa. Cada etapa dice qué lee, qué produce y quién la aprueba. La IA redacta y revisa dentro, con la herramienta que ya use la empresa, y una persona firma antes de pasar a la siguiente. Es la misma disciplina de un expediente de justificación ante FUNDAE o el SEPE, y la carpeta es lo que vería un auditor.</p>
+  <div id="expBox"></div>
+  <p class="small">La firma guarda la huella del archivo leído. Si el contenido cambia después, la firma deja de contar y la etapa se reabre. Antes de redactar, las etapas de encaje, decisión y oferta leen las lecciones de licitaciones perdidas de la carpeta de la empresa. El expediente, las firmas y las personas son ficticios.</p>
+ </div>
  <div class="card"><h2>Cómo funciona</h2>
  <p>El motor es el mismo para todos los sectores. Cada sector, y cada cliente si se ofrece como SaaS, es una carpeta con estas piezas.</p>
  <table><tbody>
@@ -203,6 +209,8 @@ select{border:1px solid #4F7A7E}
   <tr><td><code>segments/&lt;sector&gt;/empresa/evidencias.json</code></td><td>La carpeta de evidencias de la empresa: volumen de negocio, certificados, acreditaciones, clasificación, contratos anteriores y perfiles.</td></tr>
   <tr><td><code>segments/&lt;sector&gt;/pliegos/</code></td><td>Los pliegos que se estudian. Cada requisito que se extrae cita su frase y su página.</td></tr>
   <tr><td><code>segments/&lt;sector&gt;/ejecucion/</code></td><td>Tras la adjudicación, el contrato con su presupuesto por partidas y el registro de gastos.</td></tr>
+  <tr><td><code>segments/&lt;sector&gt;/expedientes/&lt;expediente&gt;/</code></td><td>Una subcarpeta por etapa, del requisito a la justificación, cada una con lo que lee, lo que produce y su firma.</td></tr>
+  <tr><td><code>segments/&lt;sector&gt;/empresa/aprendizajes.json</code></td><td>Lo que enseñó cada licitación perdida, según su informe de adjudicación. Cada expediente nuevo lo lee antes de decidir y de redactar.</td></tr>
   <tr><td><code>.claude/skills/</code></td><td>Las skills con las que un agente de IA lee un pliego real en PDF, monta la matriz y revisa la justificación. Siempre pasan por el mismo control de citas.</td></tr>
  </tbody></table>
  <h3>Principios</h3>
@@ -229,6 +237,8 @@ function pl(){return seg().pliegos[P]}
 function pill(t,c){return `<span class="pill ${c}">${t}</span>`}
 function render(){
  const s=seg(),p=pl();
+ const GH="https://github.com/ferdinandozcc/bid-desk/tree/main/";
+ $("#expBox").innerHTML=(s.expedientes||[]).length?s.expedientes.map(x=>`<p><b>Expediente ${x.expediente}</b> · <a href="${GH}${x.carpeta}">abrir la carpeta en GitHub</a></p><table><thead><tr><th>Etapa</th><th>Aprueba</th><th>Estado</th><th>Firmada por o motivo</th></tr></thead><tbody>${x.etapas.map(e=>`<tr><td style="white-space:nowrap"><a href="${GH}${x.carpeta}/${e.id}">${e.id}</a></td><td class="small">${e.aprueba}</td><td>${pill(e.estado==="firmada"?"Firmada":e.estado==="pendiente"?"Pendiente de firma":"Bloqueada",e.estado==="firmada"?"g":e.estado==="pendiente"?"a":"x")}</td><td class="small">${e.estado==="firmada"?`${e.aprobado_por}, ${e.fecha}${e.nota?`. ${e.nota}`:""}`:e.por}</td></tr>`).join("")}</tbody></table>`).join(""):'<p class="small">Este sector aún no tiene expedientes abiertos. Cambia a Formación en el selector de arriba.</p>';
  $("#origen").innerHTML=`Licitaciones de ${D.origen.licitaciones}. Subvenciones de ${D.origen.subvenciones}. La empresa de este sector es <b>${s.empresa}</b>.`;
  $("#lic").innerHTML=`<table><thead><tr><th>Expediente</th><th>Objeto</th><th>Órgano</th><th>Por qué encaja</th><th class="n">Importe</th><th>Plazo</th></tr></thead><tbody>${s.licitaciones.filter(t=>t.por_cpv||t.afinidad>=30).map(t=>`<tr><td>${t.id}</td><td><b>${t.titulo}</b></td><td class="small">${t.organo||""}</td><td>${t.por_cpv?pill("CPV "+t.cpv.join(", "),"b"):""} ${t.afinidad>=30?pill("Afinidad "+t.afinidad+"%","a"):""}</td><td class="n">${eur(t.importe)}</td><td class="small">${t.plazo||""}</td></tr>`).join("")}</tbody></table>`;
  const cm=s.competencia;

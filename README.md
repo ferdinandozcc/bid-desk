@@ -32,7 +32,8 @@ Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, 
 6. **Hay dos ideas extra, aparte del plan.** Una sirve a una empresa de formación, porque muchos pliegos de otros sectores exigen o puntúan formar al personal y esa formación se puede vender a quien se presenta. La otra es un radar de las administraciones donde casi nadie se presenta.
 7. **La caja entra en la decisión (nuevo).** Una pyme que licita no suele caer por el margen, sino por la caja. bid-desk cruza cada pliego con lo que tarda en pagar su administración según Hacienda, y dice cuánta caja hace falta hasta el primer cobro.<sup>[13]</sup>
 8. **A qué sector venderle primero, con datos (nuevo).** Arquitectura e ingeniería, y después servicios a empresas, por número de clientes posibles, fragmentación, tamaño de contrato y presión de precio. La tabla está en el apartado 3.
-9. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
+9. **El expediente es una carpeta (nuevo).** Cada licitación tiene una subcarpeta por etapa, del requisito a la justificación. La IA redacta dentro, con la herramienta que ya use la empresa, y una persona firma cada etapa antes de pasar a la siguiente. Es la disciplina de un expediente ante FUNDAE o el SEPE, aplicada a cualquier sector. El apartado 9 lo explica.
+10. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
 
 ---
 
@@ -216,6 +217,8 @@ gantt
 | ★ Alumnos que terminan | Tasa de finalización prevista por acción formativa contra la que exige el contrato, alumnos en riesgo y a quién llamar esta semana | [`bid/finalizacion.py`](bid/finalizacion.py) | Funciona con asistencia ficticia |
 | ★ Formación pagada con FUNDAE | La formación que exige un contrato de otro sector, con el crédito de formación del adjudicatario que la paga y el ingreso para la empresa de formación | [`bid/fundae.py`](bid/fundae.py), [`data/fundae.json`](data/fundae.json) | Funciona con reglas reales y supuestos del adjudicatario |
 | ★ Acreditar a la plantilla | Cuando el pliego exige personal con certificado, quién puede acreditar su experiencia con el procedimiento oficial y si así se cierra la brecha | [`bid/acredita.py`](bid/acredita.py), [`data/acredita.json`](data/acredita.json) | Funciona con requisitos reales y plantilla ficticia |
+| Expediente en carpetas | Una subcarpeta por etapa con lo que lee, lo que produce y quién la aprueba. La firma guarda la huella de lo firmado, y una etapa sin firma bloquea las siguientes | [`bid/expediente.py`](bid/expediente.py), [`segments/formacion/expedientes/`](segments/formacion/expedientes/FOR-2027-014) | Funciona con firmas ficticias |
+| Aprendizajes | Lo que enseñó cada licitación perdida, que las etapas de encaje, decisión y oferta leen si el pliego trata ese punto | [`segments/formacion/empresa/aprendizajes.json`](segments/formacion/empresa/aprendizajes.json) | Funciona con lecciones ficticias |
 | A qué sector vender | Ranking de sectores con datos de adjudicaciones, pesos a la vista y prueba de sensibilidad | [`bid/sectores.py`](bid/sectores.py), [`data/sectores.json`](data/sectores.json) | Funciona |
 
 Tres de estos pasos (leer el pliego, comprobar el encaje y revisar la justificación) también existen como agentes evaluados en la biblioteca [Agents](https://github.com/ferdinandozcc/Agents), cada uno con un caso adversarial.
@@ -226,17 +229,38 @@ Tres de estos pasos (leer el pliego, comprobar el encaje y revisar la justificac
 
 ```
 segments/
-  formacion/   segmento.json · empresa/evidencias.json · pliegos/ · ejecucion/
+  formacion/   segmento.json · empresa/evidencias.json · empresa/aprendizajes.json · pliegos/ · ejecucion/ · expedientes/
   limpieza/    segmento.json · empresa/evidencias.json · pliegos/
   tic/         segmento.json · empresa/evidencias.json · pliegos/
   dependencia/ segmento.json · empresa/evidencias.json · pliegos/
 .claude/skills/
-  leer-pliego/ · matriz-cumplimiento/ · justificacion-gasto/ · nuevo-sector/
+  leer-pliego/ · matriz-cumplimiento/ · avanzar-expediente/ · justificacion-gasto/ · nuevo-sector/
 ```
 
 - **Un sector o un cliente es una carpeta.** Lleva sus CPV, sus brechas típicas con coste y plazo, su modelo de costes, sus reglas de gasto y sus supuestos de caja. La tesorería disponible va en la carpeta de la empresa. El motor no cambia.
 - **Las skills son el procedimiento.** Explican a un agente de IA cómo leer un pliego real, montar la matriz y revisar la justificación, siempre pasando por el control de citas.
 - **El agente lee y redacta. Las cifras, los umbrales y las decisiones salen de código.**
+
+### El expediente, etapa por etapa
+
+```
+segments/formacion/expedientes/FOR-2027-014/
+  ESTADO.md            qué etapa está firmada, pendiente o bloqueada
+  01-requisitos/       ETAPA.md · requisitos.md  · firma.json   firmada
+  02-encaje/           ETAPA.md · matriz.md      · firma.json   firmada
+  03-decision/         ETAPA.md · decision.md    · firma.json   firmada por dirección
+  04-oferta/           ETAPA.md · oferta.md      · firma.json   firmada
+  05-ejecucion/        ETAPA.md · obligaciones.md · firma.json  pendiente de firma
+  06-justificacion/    ETAPA.md · firma.json                    bloqueada
+```
+
+- **Cada etapa dice qué lee, qué produce y quién la aprueba**, en su `ETAPA.md`. Cualquier herramienta de IA que abra la carpeta sabe qué hacer, sin depender de un producto concreto.
+- **El motor escribe lo que produce cada etapa** con `python build.py`. La persona lo lee, y si está de acuerdo lo firma con `python -m bid.expediente firmar <carpeta de la etapa> "Nombre, cargo"`.
+- **La firma guarda la huella del archivo leído.** Si el contenido cambia después, la firma deja de contar, la etapa se reabre y las siguientes se bloquean. Lo que se firmó es lo que se presentó.
+- **La empresa aprende de cada licitación perdida.** Cada informe de adjudicación deja una lección en `empresa/aprendizajes.json`. Las etapas de encaje, decisión y oferta leen las suyas cuando el pliego trata ese punto, como la tutorización o la baja anormal.
+- **El resultado es lo que vería un auditor.** Qué se leyó, qué se decidió, quién lo aprobó y cuándo, con la cita de cada requisito y cada obligación.
+
+El expediente, las firmas, las personas y las lecciones son ficticios.
 
 ---
 

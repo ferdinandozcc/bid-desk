@@ -1,0 +1,37 @@
+{
+ "nota": "Lecciones de licitaciones perdidas, una por informe de adjudicación. Ficticias, como el resto de la demo. Cada etapa del expediente lee las de su etapa cuya clave aparece en el pliego.",
+ "lecciones": [
+  {
+   "licitacion": "FOR-2026-007",
+   "fecha": "2026-05-12",
+   "etapa": "04-oferta",
+   "clave": "tutorización",
+   "perdimos_por": "Sacamos 3,1 puntos menos en el plan de tutorización. El informe dice que la ganadora concretaba alumnos por tutor y un calendario de contacto semanal.",
+   "leccion": "La sección de tutorización da la ratio de alumnos por tutor y el calendario de contacto, con cifras."
+  },
+  {
+   "licitacion": "FOR-2025-019",
+   "fecha": "2025-11-03",
+   "etapa": "02-encaje",
+   "clave": "ISO 27001",
+   "perdimos_por": "Nos excluyeron porque el certificado ISO 27001 caducaba dos semanas antes del fin de plazo.",
+   "leccion": "La vigencia de cada certificado se comprueba en la fecha de fin de plazo, no en la de hoy."
+  },
+  {
+   "licitacion": "FOR-2025-022",
+   "fecha": "2025-09-18",
+   "etapa": "03-decision",
+   "clave": "anormalmente baja",
+   "perdimos_por": "Bajamos un 18%, la oferta quedó por debajo del umbral de baja anormal y la justificación no convenció a la mesa.",
+   "leccion": "La baja se decide sin cruzar el umbral de baja anormal, salvo que el escandallo la justifique línea a línea."
+  },
+  {
+   "licitacion": "LIM-2026-004",
+   "fecha": "2026-02-20",
+   "etapa": "02-encaje",
+   "clave": "clasificación",
+   "perdimos_por": "No teníamos la clasificación empresarial exigida.",
+   "leccion": "Pedir la clasificación seis meses antes si el sector la exige."
+  }
+ ]
+}

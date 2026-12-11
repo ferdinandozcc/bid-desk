@@ -14,7 +14,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from bid import acredita, caja, execution, finalizacion, fundae, ledger, market, matrix, offer, sectores, watch
+from bid import acredita, caja, execution, expediente, finalizacion, fundae, ledger, market, matrix, offer, sectores, watch
 from bid.pliego import check, extract
 
 HOY = date.fromisoformat(os.getenv("BID_HOY", "2026-12-10"))
@@ -171,6 +171,13 @@ def main() -> int:
         if seg.get("gasto") and (d / "ejecucion/gastos.csv").exists() and ejec:
             entry["gasto"] = {"contrato": {k: v for k, v in ejec.items() if not k.startswith("_")},
                               **ledger.revisar(ledger.cargar(d / "ejecucion/gastos.csv"), ejec, seg["gasto"])}
+        aprend = _json(d / "empresa/aprendizajes.json")["lecciones"] if (d / "empresa/aprendizajes.json").exists() else []
+        entry["expedientes"] = []
+        for carpeta in sorted(x for x in (d / "expedientes").glob("*") if x.is_dir()) if (d / "expedientes").exists() else []:
+            view = next(v for v in entry["pliegos"] if v["expediente"] == carpeta.name)
+            texto = (d / "pliegos" / f"{carpeta.name}.md").read_text(encoding="utf-8")
+            entry["expedientes"].append({**expediente.construir(carpeta, view, entry.get("gasto"), aprend, texto),
+                                         "carpeta": str(carpeta.relative_to(ROOT))})
         out["segmentos"][d.name] = entry
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data/build.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")

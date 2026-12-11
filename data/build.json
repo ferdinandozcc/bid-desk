@@ -1347,7 +1347,8 @@
       }
      ]
     }
-   ]
+   ],
+   "expedientes": []
   },
   "formacion": {
    "segmento": {
@@ -3445,7 +3446,76 @@
     "bloqueos": 3,
     "lista": false,
     "nota": "Tope de costes indirectos ilustrativo. Cada convocatoria fija el suyo."
-   }
+   },
+   "expedientes": [
+    {
+     "expediente": "FOR-2027-014",
+     "etapas": [
+      {
+       "id": "01-requisitos",
+       "nombre": "Requisitos",
+       "archivo": "requisitos.md",
+       "aprueba": "Responsable de licitaciones",
+       "estado": "firmada",
+       "aprobado_por": "Laura Medina, responsable de licitaciones",
+       "fecha": "2027-01-12",
+       "nota": "",
+       "huella": "3273dbbdb637"
+      },
+      {
+       "id": "02-encaje",
+       "nombre": "Encaje",
+       "archivo": "matriz.md",
+       "aprueba": "Responsable de licitaciones",
+       "estado": "firmada",
+       "aprobado_por": "Laura Medina, responsable de licitaciones",
+       "fecha": "2027-01-13",
+       "nota": "La UTE que aporta los contratos similares queda acordada antes de presentar.",
+       "huella": "1874756d3b49"
+      },
+      {
+       "id": "03-decision",
+       "nombre": "Decisión",
+       "archivo": "decision.md",
+       "aprueba": "Dirección",
+       "estado": "firmada",
+       "aprobado_por": "Javier Ortega, dirección",
+       "fecha": "2027-01-15",
+       "nota": "Asumo cubrir la caja hasta el primer cobro con la póliza de crédito.",
+       "huella": "5d1e0a741dcc"
+      },
+      {
+       "id": "04-oferta",
+       "nombre": "Oferta",
+       "archivo": "oferta.md",
+       "aprueba": "Responsable de licitaciones",
+       "estado": "firmada",
+       "aprobado_por": "Laura Medina, responsable de licitaciones",
+       "fecha": "2027-01-27",
+       "nota": "",
+       "huella": "520049010b7c"
+      },
+      {
+       "id": "05-ejecucion",
+       "nombre": "Ejecución",
+       "archivo": "obligaciones.md",
+       "aprueba": "Coordinación del servicio",
+       "estado": "pendiente",
+       "huella": "5215a3911382",
+       "por": "Esperando la firma"
+      },
+      {
+       "id": "06-justificacion",
+       "nombre": "Justificación",
+       "archivo": "gasto.md",
+       "aprueba": "Administración",
+       "estado": "bloqueada",
+       "por": "Falta la firma de una etapa anterior"
+      }
+     ],
+     "carpeta": "segments/formacion/expedientes/FOR-2027-014"
+    }
+   ]
   },
   "limpieza": {
    "segmento": {
@@ -4757,7 +4827,8 @@
       }
      ]
     }
-   ]
+   ],
+   "expedientes": []
   },
   "tic": {
    "segmento": {
@@ -5994,7 +6065,8 @@
       }
      ]
     }
-   ]
+   ],
+   "expedientes": []
   }
  },
  "mercado_sectores": {

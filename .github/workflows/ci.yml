@@ -20,3 +20,5 @@ jobs:
         run: python -m evals.run
       - name: Build, with the citation check as a gate
         run: python build.py
+      - name: The bid files in the repo match what the code writes
+        run: git diff --exit-code -- segments

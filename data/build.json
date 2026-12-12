@@ -6237,5 +6237,540 @@
    "baja_mediana_pct": 7.1,
    "url": "https://licitapilot.com/mercado/80"
   }
+ },
+ "negocio": {
+  "nota": "Supuestos numerados. Cada uno dice si es un dato con su fuente o un supuesto, y el rango con el que se prueba. S1, S2 y S4 los conoce la empresa, así que se preguntan antes de dar ninguna cifra por buena. Los demás se sustituyen por medidas en la fase 0 y la fase 1.",
+  "supuestos": [
+   {
+    "id": "S1",
+    "clave": "pliegos_al_ano",
+    "nombre": "Licitaciones que prepara la empresa al año",
+    "valor": 24,
+    "unidad": "pliegos",
+    "bajo": 12,
+    "alto": 48,
+    "tipo": "supuesto",
+    "por": "Dos al mes. Lo sabe la empresa, así que es lo primero que hay que preguntar."
+   },
+   {
+    "id": "S2",
+    "clave": "horas_por_pliego",
+    "nombre": "Horas de preparar un pliego hoy, de la lectura a presentar",
+    "valor": 40,
+    "unidad": "horas",
+    "bajo": 20,
+    "alto": 60,
+    "tipo": "supuesto",
+    "por": "Lo sabe la empresa. Se mide en la fase 0 con los 10 pliegos reales, antes y después."
+   },
+   {
+    "id": "S3",
+    "clave": "ahorro_tiempo",
+    "nombre": "Parte de ese tiempo que ahorra la herramienta",
+    "valor": 0.5,
+    "unidad": "fracción",
+    "bajo": 0.25,
+    "alto": 0.6,
+    "tipo": "supuesto",
+    "por": "Es el criterio para pasar la fase 0, la mitad del tiempo por pliego."
+   },
+   {
+    "id": "S4",
+    "clave": "coste_hora",
+    "nombre": "Coste por hora de quien prepara las ofertas",
+    "valor": 22,
+    "unidad": "€/hora",
+    "bajo": 18,
+    "alto": 30,
+    "tipo": "supuesto",
+    "por": "Coste de empresa de un perfil administrativo en Canarias. Lo sabe la empresa."
+   },
+   {
+    "id": "S5",
+    "clave": "contrato_medio",
+    "nombre": "Contrato medio adjudicado en formación (CPV 80)",
+    "valor": 134000,
+    "unidad": "€",
+    "bajo": 134000,
+    "alto": 134000,
+    "tipo": "dato",
+    "por": "LicitaPilot, agregados de la Plataforma por CPV 80, consultado el 10 de diciembre de 2026 [12]."
+   },
+   {
+    "id": "S6",
+    "clave": "margen_contrato",
+    "nombre": "Margen neto de un contrato ganado",
+    "valor": 0.1,
+    "unidad": "fracción",
+    "bajo": 0.05,
+    "alto": 0.15,
+    "tipo": "supuesto",
+    "por": "Se sustituye por el escandallo de los contratos propios."
+   },
+   {
+    "id": "S7",
+    "clave": "credito_por_pliego",
+    "nombre": "Créditos de modelo por pliego leído y redactado",
+    "valor": 2,
+    "unidad": "€",
+    "bajo": 1,
+    "alto": 5,
+    "tipo": "supuesto",
+    "por": "Un pliego de 40 a 80 páginas leído y una memoria redactada con un modelo de pago por uso."
+   },
+   {
+    "id": "S8",
+    "clave": "horas_mantenimiento_mes",
+    "nombre": "Horas al mes de mantener la herramienta en uso propio",
+    "valor": 8,
+    "unidad": "horas",
+    "bajo": 4,
+    "alto": 16,
+    "tipo": "supuesto",
+    "por": "Revisar las fuentes, las carpetas y las firmas."
+   },
+   {
+    "id": "S9",
+    "clave": "precio_mes",
+    "nombre": "Precio del servicio por cliente y mes",
+    "valor": 250,
+    "unidad": "€/mes",
+    "bajo": 150,
+    "alto": 400,
+    "tipo": "supuesto",
+    "por": "Por encima de la búsqueda, que se vende desde 49 € al mes [4], porque incluye socios, caja y ejecución. Se prueba con los 2 clientes de la fase 1."
+   },
+   {
+    "id": "S10",
+    "clave": "pliegos_cliente_mes",
+    "nombre": "Pliegos al mes de cada cliente",
+    "valor": 2,
+    "unidad": "pliegos",
+    "bajo": 1,
+    "alto": 4,
+    "tipo": "supuesto",
+    "por": "Igual que la empresa propia en S1."
+   },
+   {
+    "id": "S11",
+    "clave": "horas_soporte_cliente_mes",
+    "nombre": "Horas de soporte por cliente y mes",
+    "valor": 2,
+    "unidad": "horas",
+    "bajo": 1,
+    "alto": 4,
+    "tipo": "supuesto",
+    "por": "Dudas, firmas y ajustes de su carpeta."
+   },
+   {
+    "id": "S12",
+    "clave": "dias_alta_cliente",
+    "nombre": "Días de montar la carpeta de un cliente nuevo",
+    "valor": 2,
+    "unidad": "días",
+    "bajo": 1,
+    "alto": 5,
+    "tipo": "supuesto",
+    "por": "Es el criterio para pasar la fase 1, una carpeta nueva en menos de 2 días."
+   },
+   {
+    "id": "S13",
+    "clave": "coste_fijo_ano",
+    "nombre": "Coste fijo del producto al año, media jornada de una persona",
+    "valor": 20000,
+    "unidad": "€/año",
+    "bajo": 15000,
+    "alto": 30000,
+    "tipo": "supuesto",
+    "por": "Unas 920 horas al año al coste de S4, más alojamiento. Lleva el producto y las fuentes; las altas de clientes van aparte, en S12."
+   },
+   {
+    "id": "S14",
+    "clave": "precio_mercado_busqueda",
+    "nombre": "Precio de la búsqueda con IA en el mercado",
+    "valor": 49,
+    "unidad": "€/mes",
+    "bajo": 49,
+    "alto": 49,
+    "tipo": "dato",
+    "por": "Plan Pro de LicitaIA [4]."
+   },
+   {
+    "id": "S15",
+    "clave": "horas_puesta_en_marcha",
+    "nombre": "Horas de poner la herramienta en marcha en la empresa",
+    "valor": 80,
+    "unidad": "horas",
+    "bajo": 40,
+    "alto": 160,
+    "tipo": "supuesto",
+    "por": "Las dos semanas de la fase 0. No incluye el sueldo de quien la lleve, que hace mucho más que esto."
+   },
+   {
+    "id": "S16",
+    "clave": "coste_captar_cliente",
+    "nombre": "Coste de captar un cliente del servicio",
+    "valor": 1000,
+    "unidad": "€",
+    "bajo": 500,
+    "alto": 2000,
+    "tipo": "supuesto",
+    "por": "Demos y seguimiento comercial hasta la firma. Se mide con los 2 clientes de la fase 1."
+   }
+  ],
+  "uso_propio": {
+   "horas_ahorradas": 480,
+   "ahorro": 10560,
+   "coste": 2160,
+   "neto": 8400,
+   "puesta_en_marcha": 1760,
+   "neto_primer_ano": 6640,
+   "pliegos_mas_mismo_equipo": 24,
+   "margen_contrato": 13400,
+   "contratos_para_pagar": 0.29,
+   "horas_por_pliego_para_pagar": 7.4
+  },
+  "servicio": {
+   "precio": 250,
+   "coste_fijo": 20000,
+   "variable_mes": 48,
+   "margen_mes": 202,
+   "alta": 1352,
+   "meses_recuperar_alta": 6.7,
+   "punto_muerto": 9,
+   "valor_cliente_ano": 10560,
+   "precio_sobre_valor_pct": 28
+  },
+  "a_precio_de_mercado": {
+   "precio": 49,
+   "coste_fijo": 20000,
+   "variable_mes": 48,
+   "margen_mes": 1,
+   "alta": 1352,
+   "meses_recuperar_alta": 1352.0,
+   "punto_muerto": 1667,
+   "valor_cliente_ano": 10560,
+   "precio_sobre_valor_pct": 6
+  },
+  "sensibilidad": {
+   "filas": [
+    {
+     "id": "S1",
+     "nombre": "Licitaciones que prepara la empresa al año",
+     "bajo": 12,
+     "alto": 48,
+     "neto_bajo": 3144,
+     "neto_alto": 18912,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    },
+    {
+     "id": "S2",
+     "nombre": "Horas de preparar un pliego hoy, de la lectura a presentar",
+     "bajo": 20,
+     "alto": 60,
+     "neto_bajo": 3120,
+     "neto_alto": 13680,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    },
+    {
+     "id": "S3",
+     "nombre": "Parte de ese tiempo que ahorra la herramienta",
+     "bajo": 0.25,
+     "alto": 0.6,
+     "neto_bajo": 3120,
+     "neto_alto": 10512,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    },
+    {
+     "id": "S4",
+     "nombre": "Coste por hora de quien prepara las ofertas",
+     "bajo": 18,
+     "alto": 30,
+     "neto_bajo": 6864,
+     "neto_alto": 11472,
+     "pm_bajo": 8,
+     "pm_alto": 9
+    },
+    {
+     "id": "S8",
+     "nombre": "Horas al mes de mantener la herramienta en uso propio",
+     "bajo": 4,
+     "alto": 16,
+     "neto_bajo": 9456,
+     "neto_alto": 6288,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    },
+    {
+     "id": "S7",
+     "nombre": "Créditos de modelo por pliego leído y redactado",
+     "bajo": 1,
+     "alto": 5,
+     "neto_bajo": 8424,
+     "neto_alto": 8328,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    },
+    {
+     "id": "S6",
+     "nombre": "Margen neto de un contrato ganado",
+     "bajo": 0.05,
+     "alto": 0.15,
+     "neto_bajo": 8400,
+     "neto_alto": 8400,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    },
+    {
+     "id": "S9",
+     "nombre": "Precio del servicio por cliente y mes",
+     "bajo": 150,
+     "alto": 400,
+     "neto_bajo": 8400,
+     "neto_alto": 8400,
+     "pm_bajo": 17,
+     "pm_alto": 5
+    },
+    {
+     "id": "S10",
+     "nombre": "Pliegos al mes de cada cliente",
+     "bajo": 1,
+     "alto": 4,
+     "neto_bajo": 8400,
+     "neto_alto": 8400,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    },
+    {
+     "id": "S11",
+     "nombre": "Horas de soporte por cliente y mes",
+     "bajo": 1,
+     "alto": 4,
+     "neto_bajo": 8400,
+     "neto_alto": 8400,
+     "pm_bajo": 8,
+     "pm_alto": 11
+    },
+    {
+     "id": "S12",
+     "nombre": "Días de montar la carpeta de un cliente nuevo",
+     "bajo": 1,
+     "alto": 5,
+     "neto_bajo": 8400,
+     "neto_alto": 8400,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    },
+    {
+     "id": "S13",
+     "nombre": "Coste fijo del producto al año, media jornada de una persona",
+     "bajo": 15000,
+     "alto": 30000,
+     "neto_bajo": 8400,
+     "neto_alto": 8400,
+     "pm_bajo": 7,
+     "pm_alto": 13
+    },
+    {
+     "id": "S15",
+     "nombre": "Horas de poner la herramienta en marcha en la empresa",
+     "bajo": 40,
+     "alto": 160,
+     "neto_bajo": 8400,
+     "neto_alto": 8400,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    },
+    {
+     "id": "S16",
+     "nombre": "Coste de captar un cliente del servicio",
+     "bajo": 500,
+     "alto": 2000,
+     "neto_bajo": 8400,
+     "neto_alto": 8400,
+     "pm_bajo": 9,
+     "pm_alto": 9
+    }
+   ],
+   "rejilla": {
+    "fijos": [
+     15000,
+     20000,
+     30000
+    ],
+    "precios": [
+     {
+      "precio": 49,
+      "puntos": [
+       1250,
+       1667,
+       2500
+      ]
+     },
+     {
+      "precio": 150,
+      "puntos": [
+       13,
+       17,
+       25
+      ]
+     },
+     {
+      "precio": 250,
+      "puntos": [
+       7,
+       9,
+       13
+      ]
+     },
+     {
+      "precio": 400,
+      "puntos": [
+       4,
+       5,
+       8
+      ]
+     }
+    ]
+   },
+   "pesimista": {
+    "supuestos": [
+     "S1",
+     "S2",
+     "S3"
+    ],
+    "neto": -816,
+    "neto_primer_ano": -2576
+   }
+  },
+  "texto": {
+   "horas_para_pagar": "unas 7 horas por pliego",
+   "neto": "unos 8.400 € al año",
+   "neto_primer_ano": "unos 6.600 € el primer año",
+   "pliegos_mas": "24 pliegos más al año con el mismo equipo",
+   "punto_muerto": "9 clientes de pago",
+   "margen_mes": "unos 200 € al mes",
+   "meses_alta": "unos 7 meses",
+   "mercado": "más de 1.600 clientes",
+   "margen_contrato": "13.400 € de margen",
+   "cada": "uno cada 3 o 4 años",
+   "s1": "de unos 3.100 € a unos 18.900 €",
+   "a150": "harían falta 17 clientes",
+   "s11": "con 4 horas de soporte por cliente, 11",
+   "pesimista": "pierde unos 800 € al año"
+  },
+  "gates": [
+   {
+    "id": "G1",
+    "fase": "0. PoC interno",
+    "vence": "2027-01-25",
+    "tipo": "pasa",
+    "que": "Requisitos sin cita literal en 10 pliegos reales",
+    "umbral": "0",
+    "demo": "citas",
+    "si_falla": "No se pasa a la fase 1. El lector se corrige antes de usarlo con clientes.",
+    "estado": "no vence aún, cumple en la demo",
+    "en_demo": "0 requisitos sin cita en los 4 pliegos de la demo"
+   },
+   {
+    "id": "G2",
+    "fase": "0. PoC interno",
+    "vence": "2027-01-25",
+    "tipo": "pasa",
+    "que": "Tiempo por pliego frente al actual (S2, S3)",
+    "umbral": "la mitad o menos",
+    "demo": null,
+    "si_falla": "El ahorro de uso propio se recalcula con lo medido. Si no llega a las horas que pagan la herramienta, se para.",
+    "estado": "no vence aún",
+    "en_demo": null
+   },
+   {
+    "id": "G3",
+    "fase": "0. PoC interno",
+    "vence": "2027-01-25",
+    "tipo": "para",
+    "que": "Requisitos que hay que corregir a mano",
+    "umbral": "más de 1 de cada 5",
+    "demo": null,
+    "si_falla": "Se para el proyecto. Leer bien es lo mínimo.",
+    "estado": "no vence aún",
+    "en_demo": null
+   },
+   {
+    "id": "G4",
+    "fase": "1. MVP con 2 clientes",
+    "vence": "2027-02-22",
+    "tipo": "pasa",
+    "que": "Carpeta de un cliente nuevo sin tocar el motor (S12)",
+    "umbral": "menos de 2 días",
+    "demo": "carpetas",
+    "si_falla": "Cada sector nuevo es un proyecto, no una carpeta, y el plan de SaaS no se sostiene.",
+    "estado": "no vence aún, cumple en la demo",
+    "en_demo": "4 sectores, cada uno en su carpeta, con el mismo motor"
+   },
+   {
+    "id": "G5",
+    "fase": "1. MVP con 2 clientes",
+    "vence": "2027-02-22",
+    "tipo": "pasa",
+    "que": "UTE iniciada con un socio propuesto",
+    "umbral": "al menos 1",
+    "demo": null,
+    "si_falla": "Socios de solvencia deja de ser diferencial y pasa a ser una consulta más.",
+    "estado": "no vence aún",
+    "en_demo": null
+   },
+   {
+    "id": "G6",
+    "fase": "1. MVP con 2 clientes",
+    "vence": "2027-02-22",
+    "tipo": "pasa",
+    "que": "Clientes piloto que aceptan el precio (S9)",
+    "umbral": "1 de 2",
+    "demo": null,
+    "si_falla": "Se repite el cálculo del punto muerto con el precio que sí aceptan, y si no hay ninguno, se para la venta.",
+    "estado": "no vence aún",
+    "en_demo": null
+   },
+   {
+    "id": "G7",
+    "fase": "2. De pago",
+    "vence": "2027-05-23",
+    "tipo": "pasa",
+    "que": "Clientes de pago",
+    "umbral": "3",
+    "demo": null,
+    "si_falla": "Se vuelve al uso propio, que se paga solo.",
+    "estado": "no vence aún",
+    "en_demo": null
+   },
+   {
+    "id": "G8",
+    "fase": "2. De pago",
+    "vence": "2027-05-23",
+    "tipo": "pasa",
+    "que": "Penalidades por obligaciones registradas",
+    "umbral": "0",
+    "demo": null,
+    "si_falla": "La ejecución trazable no protege, y deja de venderse como diferencial.",
+    "estado": "no vence aún",
+    "en_demo": null
+   },
+   {
+    "id": "G9",
+    "fase": "Año 1",
+    "vence": "2027-12-31",
+    "tipo": "pasa",
+    "que": "Clientes de pago frente al punto muerto",
+    "umbral": "9 o más",
+    "demo": null,
+    "si_falla": "El servicio no cubre su coste fijo. Se mantiene solo para uso propio.",
+    "estado": "no vence aún",
+    "en_demo": null
+   }
+  ]
  }
 }

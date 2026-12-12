@@ -34,6 +34,8 @@ Este repositorio es un caso de negocio con su prueba de concepto. Reúne datos, 
 8. **A qué sector venderle primero, con datos (nuevo).** Arquitectura e ingeniería, y después servicios a empresas, por número de clientes posibles, fragmentación, tamaño de contrato y presión de precio. La tabla está en el apartado 3.
 9. **El expediente es una carpeta (nuevo).** Cada licitación tiene una subcarpeta por etapa, del requisito a la justificación. La IA redacta dentro, con la herramienta que ya use la empresa, y una persona firma cada etapa antes de pasar a la siguiente. Es la disciplina de un expediente ante FUNDAE o el SEPE, aplicada a cualquier sector. El apartado 9 lo explica.
 10. **Se despliega en tres fases, cada una con un criterio para parar.** La primera fase dura dos semanas, y su éxito o fracaso se mide con 10 pliegos reales.
+11. **En uso propio, la herramienta se paga con poco (nuevo).** Basta con que ahorre unas 7 horas por pliego, de las 40 que suponemos que cuesta hoy. Con el ahorro supuesto, la mitad, el mismo equipo prepara 24 pliegos más al año.
+12. **Como servicio, el precio lo decide todo (nuevo).** A 250 € al mes hacen falta 9 clientes de pago para cubrir media jornada de una persona. Al precio de la búsqueda en el mercado, 49 € al mes, harían falta más de 1.600. El apartado 6 da el detalle y los 16 supuestos.
 
 ---
 
@@ -179,6 +181,43 @@ gantt
 | 1. MVP, 4 semanas | Una carpeta nueva en menos de 2 días y al menos 1 UTE iniciada | Cada sector nuevo pide cambiar el motor |
 | 2. De pago, 3 meses | 3 clientes de pago y 0 penalidades por obligaciones registradas | Los clientes solo usan la parte de búsqueda |
 
+### Los números del plan
+
+Cuánto tiene que pasar para que la herramienta se pague, en sus dos usos. Las cifras salen de [`bid/negocio.py`](bid/negocio.py) con los supuestos numerados de [`data/negocio.json`](data/negocio.json), y un test comprueba que las de este apartado coinciden con el código. Están redondeadas, porque vienen de supuestos.
+
+**Antes de creer ninguna cifra, hay tres datos que la empresa ya conoce:** cuántas licitaciones prepara al año (S1), cuántas horas le lleva cada una (S2) y cuánto cuesta esa hora (S4). Son lo primero que hay que preguntar.
+
+| Vista | Resultado | Qué lo decide |
+|---|---|---|
+| **Uso propio** | Se paga si ahorra **unas 7 horas por pliego**, de las 40 que suponemos. Con el ahorro supuesto, la mitad, deja **unos 8.400 € al año** en horas, unos 6.600 € el primer año contando la puesta en marcha | Pliegos al año (S1), horas por pliego (S2) y ahorro (S3) |
+| **Servicio** | **9 clientes de pago** a 250 € al mes cubren media jornada de una persona. Cada cliente deja unos 200 € al mes, y captarlo y darlo de alta se recupera en unos 7 meses | Precio (S9), soporte por cliente (S11) y coste fijo (S13) |
+| **Al precio del mercado** | A 49 € al mes, las 2 horas de soporte al mes casi se comen el precio. Harían falta **más de 1.600 clientes** | Por eso bid-desk no compite en la búsqueda |
+
+- **Las horas ahorradas no son caja.** Lo son si el equipo las usa en algo que se cobra. Aquí se leen como capacidad: 24 pliegos más al año con el mismo equipo.
+- **El coste del uso propio no incluye el sueldo de quien la lleve.** Ese puesto hace mucho más que esto. Sí incluye 80 horas de puesta en marcha, el mantenimiento y los créditos del modelo.
+- **Un contrato ganado de más deja 13.400 € de margen.** El uso propio se pagaría con uno cada 3 o 4 años. No se suma al ahorro, porque no se puede medir hasta tener un año de licitaciones con la herramienta.
+- **Moviendo un supuesto cada vez, el uso propio nunca pierde dinero.** El que más pesa es cuántos pliegos se preparan al año, de unos 3.100 € a unos 18.900 € de ahorro neto.
+- **Si los tres supuestos de volumen salen bajos a la vez, pierde unos 800 € al año.** Por eso la fase 0 mide el tiempo por pliego antes de seguir.
+- **El servicio depende sobre todo del precio y del soporte.** A 150 € al mes harían falta 17 clientes, y con 4 horas de soporte por cliente, 11.
+
+**Un criterio que estaba mal.** Antes de hacer las cuentas, pusimos como meta de la fase 2 tener 3 clientes de pago. El punto muerto es 9. Tres clientes prueban que alguien paga, pero no pagan el producto. Ahora cada criterio se fija después de calcular qué necesita el plan. La meta de 3 clientes sigue en la fase 2, y un criterio nuevo pide llegar al punto muerto antes de terminar el primer año.
+
+### Criterios con fecha
+
+Los criterios de cada fase están en [`data/negocio.json`](data/negocio.json) con su fecha. El estado se calcula con la fecha de hoy. Si algo ya se cumple en la demo, se dice, pero no cuenta como medido.
+
+| # | Fase | Qué se mide | Umbral | Vence |
+|---|---|---|---|---|
+| G1 | 0 | Requisitos sin cita literal en 10 pliegos reales | 0 | 25 ene 2027 |
+| G2 | 0 | Tiempo por pliego frente al actual | la mitad o menos | 25 ene 2027 |
+| G3 | 0 | Requisitos que hay que corregir a mano (para) | más de 1 de cada 5 | 25 ene 2027 |
+| G4 | 1 | Carpeta de un cliente nuevo sin tocar el motor | menos de 2 días | 22 feb 2027 |
+| G5 | 1 | UTE iniciada con un socio propuesto | al menos 1 | 22 feb 2027 |
+| G6 | 1 | Clientes piloto que aceptan el precio | 1 de 2 | 22 feb 2027 |
+| G7 | 2 | Clientes de pago | 3 | 23 may 2027 |
+| G8 | 2 | Penalidades por obligaciones registradas | 0 | 23 may 2027 |
+| G9 | Año 1 | Clientes de pago frente al punto muerto | 9 o más | 31 dic 2027 |
+
 ---
 
 ## 7. Dependencias y riesgos
@@ -219,6 +258,7 @@ gantt
 | ★ Acreditar a la plantilla | Cuando el pliego exige personal con certificado, quién puede acreditar su experiencia con el procedimiento oficial y si así se cierra la brecha | [`bid/acredita.py`](bid/acredita.py), [`data/acredita.json`](data/acredita.json) | Funciona con requisitos reales y plantilla ficticia |
 | Expediente en carpetas | Una subcarpeta por etapa con lo que lee, lo que produce y quién la aprueba. La firma guarda la huella de lo firmado, y una etapa sin firma bloquea las siguientes | [`bid/expediente.py`](bid/expediente.py), [`segments/formacion/expedientes/`](segments/formacion/expedientes/FOR-2027-014) | Funciona con firmas ficticias |
 | Aprendizajes | Lo que enseñó cada licitación perdida, que las etapas de encaje, decisión y oferta leen si el pliego trata ese punto | [`segments/formacion/empresa/aprendizajes.json`](segments/formacion/empresa/aprendizajes.json) | Funciona con lecciones ficticias |
+| Los números del plan | Dos vistas, uso propio y servicio, con 16 supuestos numerados, sensibilidad, punto muerto y criterios con fecha | [`bid/negocio.py`](bid/negocio.py), [`data/negocio.json`](data/negocio.json) | Funciona; las cifras del README se comprueban en un test |
 | A qué sector vender | Ranking de sectores con datos de adjudicaciones, pesos a la vista y prueba de sensibilidad | [`bid/sectores.py`](bid/sectores.py), [`data/sectores.json`](data/sectores.json) | Funciona |
 
 Tres de estos pasos (leer el pliego, comprobar el encaje y revisar la justificación) también existen como agentes evaluados en la biblioteca [Agents](https://github.com/ferdinandozcc/Agents), cada uno con un caso adversarial.

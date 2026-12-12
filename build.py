@@ -14,7 +14,21 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from bid import acredita, caja, execution, expediente, finalizacion, fundae, ledger, market, matrix, offer, sectores, watch
+from bid import (
+    acredita,
+    caja,
+    execution,
+    expediente,
+    finalizacion,
+    fundae,
+    ledger,
+    market,
+    matrix,
+    negocio,
+    offer,
+    sectores,
+    watch,
+)
 from bid.pliego import check, extract
 
 HOY = date.fromisoformat(os.getenv("BID_HOY", "2026-12-10"))
@@ -179,6 +193,11 @@ def main() -> int:
             entry["expedientes"].append({**expediente.construir(carpeta, view, entry.get("gasto"), aprend, texto),
                                          "carpeta": str(carpeta.relative_to(ROOT))})
         out["segmentos"][d.name] = entry
+    pliegos = [p for s in out["segmentos"].values() for p in s["pliegos"]]
+    sin_cita = sum(len(p["control_citas"].get("rechazados", [])) for p in pliegos)
+    demo = {"citas": f"{sin_cita} requisitos sin cita en los {len(pliegos)} pliegos de la demo" if not sin_cita else None,
+            "carpetas": f"{len(out['segmentos'])} sectores, cada uno en su carpeta, con el mismo motor"}
+    out["negocio"] = negocio.informe(HOY, demo)
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data/build.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     html = (ROOT / "bid/dashboard.html").read_text(encoding="utf-8")

@@ -22,3 +22,5 @@ jobs:
         run: python build.py
       - name: The bid files in the repo match what the code writes
         run: git diff --exit-code -- segments
+      - name: Las imágenes del README salen de las cifras del plan
+        run: pip install -r tools/requirements-art.txt && python tools/readme_art.py --check
